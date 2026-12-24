@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "qmech:textures/block/lab_tile.png",
+    "description": {
+      "translate": "advancements.qmech.research.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:laboratory_manual"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.qmech.research.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

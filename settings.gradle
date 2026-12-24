@@ -1,0 +1,15 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'qmech'
+
+// Pure-Java physics engine. Must never depend on Minecraft or NeoForge.
+include 'physics'
+include 'neoforge'

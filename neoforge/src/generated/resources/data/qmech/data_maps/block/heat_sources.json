@@ -1,0 +1,205 @@
+{
+  "values": {
+    "ae2:vibration_chamber": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "temperature_change": 15.0
+    },
+    "mekanism:fuelwood_heater": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "temperature_change": 30.0
+    },
+    "mekanism:resistive_heater": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "temperature_change": 40.0
+    },
+    "mekanism:superheating_element": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "temperature_change": 40.0
+    },
+    "mekanismgenerators:fusion_reactor_controller": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanismgenerators"
+        }
+      ],
+      "temperature_change": 40.0
+    },
+    "mekanismgenerators:heat_generator": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanismgenerators"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "minecraft:blast_furnace": {
+      "temperature_change": 20.0
+    },
+    "minecraft:blue_ice": {
+      "temperature_change": -25.0
+    },
+    "minecraft:campfire": {
+      "temperature_change": 20.0
+    },
+    "minecraft:fire": {
+      "temperature_change": 30.0
+    },
+    "minecraft:furnace": {
+      "temperature_change": 15.0
+    },
+    "minecraft:ice": {
+      "temperature_change": -10.0
+    },
+    "minecraft:lava": {
+      "temperature_change": 40.0
+    },
+    "minecraft:lava_cauldron": {
+      "temperature_change": 40.0
+    },
+    "minecraft:magma_block": {
+      "temperature_change": 15.0
+    },
+    "minecraft:packed_ice": {
+      "temperature_change": -15.0
+    },
+    "minecraft:powder_snow": {
+      "temperature_change": -5.0
+    },
+    "minecraft:smoker": {
+      "temperature_change": 15.0
+    },
+    "minecraft:snow_block": {
+      "temperature_change": -5.0
+    },
+    "minecraft:soul_campfire": {
+      "temperature_change": 20.0
+    },
+    "minecraft:soul_fire": {
+      "temperature_change": 30.0
+    },
+    "oritech:powered_furnace_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "temperature_change": 15.0
+    },
+    "oritech:reactor_double_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "temperature_change": 30.0
+    },
+    "oritech:reactor_quad_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "temperature_change": 30.0
+    },
+    "oritech:reactor_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "temperature_change": 30.0
+    },
+    "powah:magmator_basic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_blazing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_hardened": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_niotic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_nitro": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_spirited": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "powah:magmator_starter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "temperature_change": 20.0
+    },
+    "qmech:mineral_digester": {
+      "temperature_change": 15.0
+    }
+  }
+}

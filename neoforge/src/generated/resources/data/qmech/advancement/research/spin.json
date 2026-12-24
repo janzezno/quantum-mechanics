@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/matter_waves",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:spin"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.spin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:stern_gerlach_magnet"
+    },
+    "title": {
+      "translate": "research.qmech.spin"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

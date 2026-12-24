@@ -1,0 +1,17 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:sands"
+    },
+    {
+      "count": 1,
+      "tag": "minecraft:coals"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "qmech:silicon"
+  }
+}

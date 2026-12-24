@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "research": "qmech:mach_zehnder",
+  "result": {
+    "count": 1,
+    "id": "qmech:wave_plate"
+  }
+}

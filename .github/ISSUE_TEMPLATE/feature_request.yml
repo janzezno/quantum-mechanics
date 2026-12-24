@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a machine, an experiment, a mod integration or a change.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it let you do?
+      description: The problem it solves in your world or pack.
+    validations:
+      required: true
+  - type: textarea
+    id: physics
+    attributes:
+      label: Physics behind it
+      description: Optional. Every result in the mod comes from the simulation, so ideas built on real physics fit best.

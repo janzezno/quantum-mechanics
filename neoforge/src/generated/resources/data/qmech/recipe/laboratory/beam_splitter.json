@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:glass_panes/colorless"
+    },
+    {
+      "count": 1,
+      "tag": "c:gems/amethyst"
+    }
+  ],
+  "research": "qmech:matter_waves",
+  "result": {
+    "count": 1,
+    "id": "qmech:beam_splitter"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:double_slit",
+      "min_hits": 500,
+      "particle": "photon",
+      "slits": 2,
+      "visibility": {
+        "min": 0.8
+      },
+      "which_path": false
+    },
+    {
+      "type": "qmech:double_slit",
+      "min_hits": 500,
+      "particle": "photon",
+      "slits": 2,
+      "visibility": {
+        "max": 0.2
+      },
+      "which_path": true
+    }
+  ],
+  "icon": "qmech:detection_screen",
+  "prerequisites": [
+    "qmech:photoelectric_effect"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "values": {
+    "qmech:selenium_solar_cell": {
+      "band_gap": 1.95
+    },
+    "qmech:silicon_solar_cell": {
+      "band_gap": 1.12
+    }
+  }
+}

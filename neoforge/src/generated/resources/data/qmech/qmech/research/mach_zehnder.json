@@ -1,0 +1,17 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:interferometer",
+      "lossless": true,
+      "min_photons": 500,
+      "outputs": 2,
+      "share": {
+        "max": 0.05
+      }
+    }
+  ],
+  "icon": "qmech:beam_splitter",
+  "prerequisites": [
+    "qmech:matter_waves"
+  ]
+}

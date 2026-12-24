@@ -1,0 +1,211 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+    id 'idea'
+}
+
+version = mod_version
+group = 'qmech'
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main.resources {
+    // Resources produced by the data generators (runData). Committed to the repository.
+    srcDir('src/generated/resources')
+    exclude('**/*.bbmodel')
+    // Datagen's cache. Patterns are relative to the resource root, so this is '.cache', not 'src/generated/.../.cache'.
+    exclude('.cache/**')
+}
+
+repositories {
+    // GuideME and AE2 are published to the NeoForged Maven.
+    maven {
+        url = 'https://maven.neoforged.net/releases'
+        content {
+            includeGroup 'org.appliedenergistics'
+        }
+    }
+    // JEI is published to Jared's Maven, which modmaven mirrors, with its config library (mezz_config); Mekanism to modmaven.
+    maven {
+        url = 'https://modmaven.dev'
+        content {
+            includeGroup 'mezz.jei'
+            includeGroup 'net.mezzdev.config'
+            includeGroup 'mekanism'
+        }
+    }
+    // FTB Teams and FTB Library are published to FTB's Maven; Architectury, which they need, to its own.
+    maven {
+        url = 'https://maven.ftb.dev/releases'
+        content {
+            includeGroup 'dev.ftb.mods'
+        }
+    }
+    maven {
+        url = 'https://maven.architectury.dev'
+        content {
+            includeGroup 'dev.architectury'
+        }
+    }
+    maven {
+        url = 'https://maven.terraformersmc.com/releases'
+        content {
+            includeGroup 'dev.emi'
+        }
+    }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content {
+            includeModule 'curse.maven', 'jade-324717'
+        }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            // A fixed name gives a fixed offline UUID, so research and machine owners survive a relaunch.
+            // Without one, Minecraft names every launch PlayerNNN at random.
+            programArguments.addAll '--username', 'Dev'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // GuideME reads the guide pages from the source tree and reloads them as they are edited.
+            systemProperty 'guideme.qmech.guide.sources', file('src/main/resources/assets/qmech/guides/qmech/guide').absolutePath
+        }
+
+        // A second player for multiplayer playtests, run next to runClient. Its own folder keeps the two clients'
+        // options and logs apart.
+        client2 {
+            client()
+            gameDirectory = file('run/client2')
+            programArguments.addAll '--username', 'Dev2'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// 'localRuntime' holds mods that are present in dev runs but are not a dependency of the published mod
+// (for example the full Mekanism jar, while only its API is compiled against).
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // The physics engine: compiled against, embedded in the mod jar, and loaded in dev runs.
+    // On 1.21.1, a plain (non-mod) library also needs additionalRuntimeClasspath to load in runs.
+    implementation project(':physics')
+    jarJar project(':physics')
+    additionalRuntimeClasspath project(':physics')
+
+    // The in-game guide. A mod of its own, so players install it next to this one.
+    implementation "org.appliedenergistics:guideme:${guideme_version}"
+
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+
+    compileOnly "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}:api"
+
+    // Jade ships its API in the mod jar. Only qmech.compat.jade uses snownee.jade.api.
+    compileOnly("curse.maven:jade-324717:${jade_file}") { transitive = false }
+    localRuntime "curse.maven:jade-324717:${jade_file}"
+
+    // Dev runs have one recipe viewer: JEI, or EMI with -Pviewer=emi. With both, EMI would take over JEI's
+    // plugins (its JEMI layer) and qmech's JEI plugin would go untried.
+    if (providers.gradleProperty('viewer').getOrElse('jei') == 'emi') {
+        localRuntime "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}"
+    } else {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    }
+
+    // FTB Teams, an optional integration (qmech.compat.ftbteams). It publishes no API jar, so the full jar is
+    // compiled against without its dependencies, and only its api package is used. Dev runs have it with them.
+    compileOnly("dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}") { transitive = false }
+    localRuntime "dev.ftb.mods:ftb-teams-neoforge:${ftb_teams_version}"
+
+    // Mekanism: data only (QMMekanismRecipeProvider's conditional recipes), so nothing compiles against it. Dev runs
+    // have it, so GameTests run those recipes in its machines.
+    localRuntime "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
+    // Mekanism Generators and AE2: data only (heat and noise entries behind mod_loaded conditions). Dev runs have them,
+    // so GameTests check that every entry names a real block.
+    localRuntime "mekanism:Mekanism:${minecraft_version}-${mekanism_version}:generators"
+    localRuntime "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+}
+
+// Expands the ${} properties in src/main/templates (neoforge.mods.toml).
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            guideme_version_range  : guideme_version_range,
+            jei_version_range      : jei_version_range,
+            emi_version_range      : emi_version_range,
+            jade_version_range     : jade_version_range,
+            ftb_teams_version_range: ftb_teams_version_range,
+            mekanism_version_range : mekanism_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

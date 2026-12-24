@@ -1,0 +1,29 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:silicon"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "qmech:photoelectric_cell"
+  }
+}

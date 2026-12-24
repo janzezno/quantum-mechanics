@@ -1,0 +1,14 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 3,
+      "tag": "c:ingots/niobium"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 6,
+    "id": "qmech:niobium_cable"
+  }
+}

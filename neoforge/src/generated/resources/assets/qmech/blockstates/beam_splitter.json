@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/beam_splitter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/beam_splitter"
+    },
+    "facing=south": {
+      "model": "qmech:block/beam_splitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/beam_splitter",
+      "y": 270
+    }
+  }
+}

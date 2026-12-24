@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 1,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 1,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    }
+  ],
+  "research": "qmech:spin",
+  "result": {
+    "count": 4,
+    "id": "qmech:qubit_cell"
+  }
+}

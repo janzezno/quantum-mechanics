@@ -1,0 +1,55 @@
+name: Bug report
+description: Something is broken, crashes or doesn't match what the Laboratory Manual says.
+labels: [bug]
+body:
+  - type: input
+    id: mod-version
+    attributes:
+      label: Quantum Mechanics version
+      placeholder: 0.2.0-beta
+    validations:
+      required: true
+  - type: input
+    id: neoforge-version
+    attributes:
+      label: NeoForge version
+      placeholder: 21.1.268
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Dedicated server
+        - LAN or open-to-LAN world
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The modpack and its version, or the other mods you run. Write "none" if Quantum Mechanics and GuideME are the only ones.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Place a Qubit Storage next to a Cryocooler
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Upload `logs/latest.log` or the crash report to https://mclo.gs and paste the link.

@@ -1,0 +1,29 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:book"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "qmech:research_station"
+  }
+}

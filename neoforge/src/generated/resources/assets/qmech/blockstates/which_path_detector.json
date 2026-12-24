@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/which_path_detector",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/which_path_detector"
+    },
+    "facing=south": {
+      "model": "qmech:block/which_path_detector",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/which_path_detector",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:silicon_solar_cell"
+  }
+}

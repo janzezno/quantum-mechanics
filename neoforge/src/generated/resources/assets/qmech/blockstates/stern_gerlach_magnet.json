@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/stern_gerlach_magnet",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/stern_gerlach_magnet"
+    },
+    "facing=south": {
+      "model": "qmech:block/stern_gerlach_magnet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/stern_gerlach_magnet",
+      "y": 270
+    }
+  }
+}

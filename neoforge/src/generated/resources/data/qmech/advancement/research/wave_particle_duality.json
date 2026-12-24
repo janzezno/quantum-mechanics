@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/photoelectric_effect",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:wave_particle_duality"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.wave_particle_duality.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:detection_screen"
+    },
+    "title": {
+      "translate": "research.qmech.wave_particle_duality"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

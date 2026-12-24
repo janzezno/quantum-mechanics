@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=east": {
+      "model": "qmech:block/laser_emitter",
+      "y": 90
+    },
+    "active=false,facing=north": {
+      "model": "qmech:block/laser_emitter"
+    },
+    "active=false,facing=south": {
+      "model": "qmech:block/laser_emitter",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "qmech:block/laser_emitter",
+      "y": 270
+    },
+    "active=true,facing=east": {
+      "model": "qmech:block/laser_emitter_active",
+      "y": 90
+    },
+    "active=true,facing=north": {
+      "model": "qmech:block/laser_emitter_active"
+    },
+    "active=true,facing=south": {
+      "model": "qmech:block/laser_emitter_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "qmech:block/laser_emitter_active",
+      "y": 270
+    }
+  }
+}

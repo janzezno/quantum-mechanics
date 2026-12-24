@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:player_workstations/furnaces"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:silicon"
+    }
+  ],
+  "research": "qmech:matter_waves",
+  "result": {
+    "count": 1,
+    "id": "qmech:atom_oven"
+  }
+}

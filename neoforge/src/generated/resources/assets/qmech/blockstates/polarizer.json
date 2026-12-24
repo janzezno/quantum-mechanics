@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/polarizer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/polarizer"
+    },
+    "facing=south": {
+      "model": "qmech:block/polarizer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/polarizer",
+      "y": 270
+    }
+  }
+}

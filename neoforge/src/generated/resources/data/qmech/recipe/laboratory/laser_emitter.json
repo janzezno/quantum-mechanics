@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:gems/amethyst"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:silicon"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:laser_emitter"
+  }
+}

@@ -1,0 +1,74 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="guideme"
+    type="required"
+    versionRange="${guideme_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional: qmech.compat.jei adds the Laboratory Workbench's recipes when JEI is installed.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="${jei_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+# Optional: qmech.compat.emi adds the Laboratory Workbench's and Mineral Digester's recipes when EMI is installed.
+[[dependencies.${mod_id}]]
+    modId="emi"
+    type="optional"
+    versionRange="${emi_version_range}"
+    ordering="NONE"
+    side="CLIENT"
+
+# Optional on both sides. Jade discovers the tooltip plugin when installed.
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="${jade_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional: qmech.compat.ftbteams lets research be shared by FTB Teams parties (research.sharing = "team").
+[[dependencies.${mod_id}]]
+    modId="ftbteams"
+    type="optional"
+    versionRange="${ftb_teams_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional: recipes for Mekanism's Enrichment Chamber and Crusher that process niobium and monazite, loaded only with it.
+[[dependencies.${mod_id}]]
+    modId="mekanism"
+    type="optional"
+    versionRange="${mekanism_version_range}"
+    ordering="NONE"
+    side="BOTH"

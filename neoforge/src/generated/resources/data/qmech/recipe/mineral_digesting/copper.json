@@ -1,0 +1,15 @@
+{
+  "type": "qmech:mineral_digesting",
+  "byproduct": {
+    "count": 1,
+    "id": "qmech:selenium"
+  },
+  "mineral": {
+    "count": 4,
+    "tag": "c:raw_materials/copper"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:copper_ingot"
+  }
+}

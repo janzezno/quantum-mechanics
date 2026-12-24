@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 2,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "tag": "c:gems/amethyst"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 1,
+    "id": "qmech:bloch_viewer"
+  }
+}

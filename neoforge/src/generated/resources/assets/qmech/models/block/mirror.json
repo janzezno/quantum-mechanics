@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "qmech:block/mirror_top",
+    "east": "qmech:block/mirror_side",
+    "north": "qmech:block/mirror_side",
+    "particle": "qmech:block/mirror_side",
+    "south": "qmech:block/mirror_side",
+    "up": "qmech:block/mirror_top",
+    "west": "qmech:block/mirror_side"
+  }
+}

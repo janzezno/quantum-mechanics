@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "qmech:single_photon_detector"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "qmech:blocks/single_photon_detector"
+}

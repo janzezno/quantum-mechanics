@@ -1,0 +1,29 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:lantern"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "qmech:light_source"
+  }
+}

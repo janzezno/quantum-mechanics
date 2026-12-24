@@ -1,0 +1,18 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/niobium"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:slit_plate"
+  }
+}

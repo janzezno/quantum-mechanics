@@ -1,0 +1,29 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:stern_gerlach",
+      "filters": [
+        0
+      ],
+      "min_atoms": 500,
+      "polarization": {
+        "min": 0.9
+      }
+    },
+    {
+      "type": "qmech:stern_gerlach",
+      "filters": [
+        0,
+        90
+      ],
+      "min_atoms": 500,
+      "polarization": {
+        "max": 0.2
+      }
+    }
+  ],
+  "icon": "qmech:stern_gerlach_magnet",
+  "prerequisites": [
+    "qmech:matter_waves"
+  ]
+}

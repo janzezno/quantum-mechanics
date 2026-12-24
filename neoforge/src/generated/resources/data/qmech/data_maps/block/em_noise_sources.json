@@ -1,0 +1,703 @@
+{
+  "values": {
+    "ae2:cable_bus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 0.0
+    },
+    "ae2:charger": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:chest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:controller": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:creative_energy_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 0.0
+    },
+    "ae2:dense_energy_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 0.0
+    },
+    "ae2:drive": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:energy_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 0.0
+    },
+    "ae2:inscriber": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:interface": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:io_port": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:molecular_assembler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:pattern_provider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:quantum_link": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:quantum_ring": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:spatial_io_port": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:vibration_chamber": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "ae2:wireless_access_point": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "noise": 1.0
+    },
+    "mekanism:advanced_energy_cube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:advanced_induction_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:advanced_induction_provider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:advanced_universal_cable": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:basic_energy_cube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:basic_induction_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:basic_induction_provider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:basic_universal_cable": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:creative_energy_cube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:elite_energy_cube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:elite_induction_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:elite_induction_provider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:elite_universal_cable": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:induction_casing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:induction_port": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:ultimate_energy_cube": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:ultimate_induction_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:ultimate_induction_provider": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "mekanism:ultimate_universal_cable": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mekanism"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:creative_storage_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:energy_pipe": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:energy_pipe_connection": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:energy_pipe_duct_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:framed_energy_pipe": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:framed_energy_pipe_connection": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:framed_superconductor": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:framed_superconductor_connection": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:large_storage_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:small_storage_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:superconductor": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:superconductor_connection": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "oritech:superconductor_duct_block": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "oritech"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_basic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_blazing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_hardened": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_niotic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_nitro": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_spirited": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:ender_cell_starter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_basic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_blazing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_hardened": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_niotic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_nitro": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_spirited": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cable_starter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_basic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_blazing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_creative": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_hardened": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_niotic": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_nitro": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_spirited": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "powah:energy_cell_starter": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "powah"
+        }
+      ],
+      "noise": 0.0
+    },
+    "qmech:atom_oven": {
+      "noise": 1.0
+    },
+    "qmech:basic_generator": {
+      "noise": 1.0
+    },
+    "qmech:bloch_viewer": {
+      "noise": 1.0
+    },
+    "qmech:cryocooler": {
+      "noise": 1.0
+    },
+    "qmech:electron_gun": {
+      "noise": 1.0
+    },
+    "qmech:gate_station": {
+      "noise": 1.0
+    },
+    "qmech:laboratory_workbench": {
+      "noise": 1.0
+    },
+    "qmech:laser_emitter": {
+      "noise": 1.0
+    },
+    "qmech:light_source": {
+      "noise": 1.0
+    },
+    "qmech:measurement_chamber": {
+      "noise": 1.0
+    },
+    "qmech:mineral_digester": {
+      "noise": 1.0
+    },
+    "qmech:photonic_generator": {
+      "noise": 1.0
+    },
+    "qmech:power_laser": {
+      "noise": 1.0
+    },
+    "qmech:qubit_generator": {
+      "noise": 1.0
+    },
+    "qmech:qubit_storage": {
+      "noise": 1.0
+    },
+    "qmech:research_station": {
+      "noise": 1.0
+    },
+    "qmech:scanner_dock": {
+      "noise": 1.0
+    }
+  }
+}

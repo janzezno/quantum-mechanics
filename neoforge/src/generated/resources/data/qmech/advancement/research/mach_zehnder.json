@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/matter_waves",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:mach_zehnder"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.mach_zehnder.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:beam_splitter"
+    },
+    "title": {
+      "translate": "research.qmech.mach_zehnder"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "qmech:block/detection_screen",
+  "textures": {
+    "north": "qmech:block/detection_screen_icon",
+    "south": "qmech:block/detection_screen_icon"
+  }
+}

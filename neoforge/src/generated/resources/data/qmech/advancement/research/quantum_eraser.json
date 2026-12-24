@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/mach_zehnder",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:quantum_eraser"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.quantum_eraser.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:polarizer"
+    },
+    "title": {
+      "translate": "research.qmech.quantum_eraser"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

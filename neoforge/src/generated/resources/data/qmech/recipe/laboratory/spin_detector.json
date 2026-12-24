@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:comparator"
+    }
+  ],
+  "research": "qmech:matter_waves",
+  "result": {
+    "count": 1,
+    "id": "qmech:spin_detector"
+  }
+}

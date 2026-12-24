@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/niobium"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 1,
+    "id": "qmech:decoherence_shield"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "qmech:niobium_ore",
+    "qmech:deepslate_niobium_ore",
+    "qmech:monazite_ore",
+    "qmech:deepslate_monazite_ore",
+    "qmech:niobium_block",
+    "qmech:raw_niobium_block",
+    "qmech:raw_monazite_block"
+  ]
+}

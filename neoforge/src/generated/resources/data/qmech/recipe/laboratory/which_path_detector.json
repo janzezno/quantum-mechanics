@@ -1,0 +1,26 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 3,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:comparator"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:which_path_detector"
+  }
+}

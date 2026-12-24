@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "qmech:block/gate_station_front",
+    "side": "qmech:block/casing_t2_side",
+    "top": "qmech:block/casing_t2_top"
+  }
+}

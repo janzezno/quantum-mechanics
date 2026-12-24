@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.nbt binary
+*.jar binary
+# Datagen output is always written with LF.
+neoforge/src/generated/**/.cache/* text eol=lf
+neoforge/src/generated/**/*.json text eol=lf

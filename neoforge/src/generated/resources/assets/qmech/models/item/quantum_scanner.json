@@ -1,0 +1,200 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "qmech:item/quantum_scanner_01",
+      "predicate": {
+        "qmech:needle": 0.015625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_02",
+      "predicate": {
+        "qmech:needle": 0.046875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_03",
+      "predicate": {
+        "qmech:needle": 0.078125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_04",
+      "predicate": {
+        "qmech:needle": 0.109375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_05",
+      "predicate": {
+        "qmech:needle": 0.140625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_06",
+      "predicate": {
+        "qmech:needle": 0.171875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_07",
+      "predicate": {
+        "qmech:needle": 0.203125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_08",
+      "predicate": {
+        "qmech:needle": 0.234375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_09",
+      "predicate": {
+        "qmech:needle": 0.265625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_10",
+      "predicate": {
+        "qmech:needle": 0.296875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_11",
+      "predicate": {
+        "qmech:needle": 0.328125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_12",
+      "predicate": {
+        "qmech:needle": 0.359375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_13",
+      "predicate": {
+        "qmech:needle": 0.390625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_14",
+      "predicate": {
+        "qmech:needle": 0.421875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_15",
+      "predicate": {
+        "qmech:needle": 0.453125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_16",
+      "predicate": {
+        "qmech:needle": 0.484375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_17",
+      "predicate": {
+        "qmech:needle": 0.515625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_18",
+      "predicate": {
+        "qmech:needle": 0.546875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_19",
+      "predicate": {
+        "qmech:needle": 0.578125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_20",
+      "predicate": {
+        "qmech:needle": 0.609375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_21",
+      "predicate": {
+        "qmech:needle": 0.640625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_22",
+      "predicate": {
+        "qmech:needle": 0.671875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_23",
+      "predicate": {
+        "qmech:needle": 0.703125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_24",
+      "predicate": {
+        "qmech:needle": 0.734375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_25",
+      "predicate": {
+        "qmech:needle": 0.765625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_26",
+      "predicate": {
+        "qmech:needle": 0.796875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_27",
+      "predicate": {
+        "qmech:needle": 0.828125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_28",
+      "predicate": {
+        "qmech:needle": 0.859375
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_29",
+      "predicate": {
+        "qmech:needle": 0.890625
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_30",
+      "predicate": {
+        "qmech:needle": 0.921875
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_31",
+      "predicate": {
+        "qmech:needle": 0.953125
+      }
+    },
+    {
+      "model": "qmech:item/quantum_scanner_00",
+      "predicate": {
+        "qmech:needle": 0.984375
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "qmech:item/quantum_scanner_00"
+  }
+}

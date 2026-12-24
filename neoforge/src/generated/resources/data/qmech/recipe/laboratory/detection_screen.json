@@ -1,0 +1,26 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/glowstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:silicon"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:detection_screen"
+  }
+}

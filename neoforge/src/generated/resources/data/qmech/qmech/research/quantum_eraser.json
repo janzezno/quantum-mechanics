@@ -1,0 +1,34 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:interferometer",
+      "distinguishability": {
+        "min": 0.99
+      },
+      "eraser": false,
+      "lossless": true,
+      "min_photons": 500,
+      "outputs": 2,
+      "share": {
+        "max": 0.6,
+        "min": 0.4
+      }
+    },
+    {
+      "type": "qmech:interferometer",
+      "detected_share": {
+        "max": 0.05
+      },
+      "distinguishability": {
+        "min": 0.99
+      },
+      "eraser": true,
+      "min_detected": 500,
+      "outputs": 2
+    }
+  ],
+  "icon": "qmech:polarizer",
+  "prerequisites": [
+    "qmech:mach_zehnder"
+  ]
+}

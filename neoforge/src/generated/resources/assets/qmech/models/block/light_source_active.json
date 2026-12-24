@@ -1,0 +1,10 @@
+{
+  "parent": "qmech:block/orientable_glow",
+  "textures": {
+    "bottom": "qmech:block/casing_t0_top",
+    "front": "qmech:block/light_source_front_active",
+    "front_glow": "qmech:block/light_source_front_active_glow",
+    "side": "qmech:block/casing_t0_side",
+    "top": "qmech:block/casing_t0_top"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 2,
+      "item": "qmech:helium_canister"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:piston"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 1,
+    "id": "qmech:cryocooler"
+  }
+}

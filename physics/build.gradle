@@ -1,0 +1,34 @@
+plugins {
+    id 'java-library'
+}
+
+// The group id and artifact id identify this library when it is embedded (Jar-in-Jar) in the mod.
+group = 'qmech'
+version = mod_version
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        // A unique module name, so the embedded jar cannot clash with another mod's library.
+        attributes('Automatic-Module-Name': 'qmech.physics')
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

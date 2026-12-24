@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_blocks/colorless"
+    }
+  ],
+  "research": "qmech:wave_particle_duality",
+  "result": {
+    "count": 1,
+    "id": "qmech:power_laser"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:photoelectric",
+      "electrons": 0,
+      "intensity": {
+        "min": 100
+      },
+      "min_photons": 10000
+    },
+    {
+      "type": "qmech:photoelectric",
+      "electrons": {
+        "min": 100
+      },
+      "intensity": {
+        "max": 10
+      }
+    }
+  ],
+  "icon": "qmech:photoelectric_cell"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "qmech:selenium"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:nuggets/gold"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    }
+  ],
+  "research": "qmech:photoelectric_effect",
+  "result": {
+    "count": 1,
+    "id": "qmech:selenium_solar_cell"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/wave_particle_duality",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:matter_waves"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.matter_waves.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:electron_gun"
+    },
+    "title": {
+      "translate": "research.qmech.matter_waves"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

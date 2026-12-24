@@ -1,0 +1,29 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:cauldron"
+    },
+    {
+      "count": 1,
+      "tag": "c:player_workstations/furnaces"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 1,
+      "tag": "c:dusts/redstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "qmech:mineral_digester"
+  }
+}

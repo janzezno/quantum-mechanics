@@ -1,0 +1,30 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_blocks/colorless"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:observer"
+    }
+  ],
+  "research": "qmech:spin",
+  "result": {
+    "count": 1,
+    "id": "qmech:measurement_chamber"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 3,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 4,
+      "tag": "c:ingots/copper"
+    },
+    {
+      "count": 2,
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/niobium"
+    }
+  ],
+  "research": "qmech:matter_waves",
+  "result": {
+    "count": 1,
+    "id": "qmech:stern_gerlach_magnet"
+  }
+}

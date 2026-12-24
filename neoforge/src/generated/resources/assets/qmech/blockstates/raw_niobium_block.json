@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "qmech:block/raw_niobium_block"
+    }
+  }
+}

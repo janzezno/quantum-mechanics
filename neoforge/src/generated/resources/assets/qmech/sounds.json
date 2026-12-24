@@ -1,0 +1,47 @@
+{
+  "detector_click": {
+    "sounds": [
+      {
+        "name": "qmech:detector_click",
+        "volume": 0.25
+      }
+    ],
+    "subtitle": "subtitles.qmech.detector_click"
+  },
+  "machine_hum": {
+    "sounds": [
+      {
+        "name": "qmech:machine_hum",
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.qmech.machine_hum"
+  },
+  "measurement": {
+    "sounds": [
+      {
+        "name": "qmech:measurement",
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.qmech.measurement"
+  },
+  "scanner_find": {
+    "sounds": [
+      {
+        "name": "qmech:scanner_find",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.qmech.scanner_find"
+  },
+  "scanner_nothing": {
+    "sounds": [
+      {
+        "name": "qmech:scanner_nothing",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.qmech.scanner_nothing"
+  }
+}

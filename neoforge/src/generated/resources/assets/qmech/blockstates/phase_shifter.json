@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/phase_shifter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/phase_shifter"
+    },
+    "facing=south": {
+      "model": "qmech:block/phase_shifter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/phase_shifter",
+      "y": 270
+    }
+  }
+}

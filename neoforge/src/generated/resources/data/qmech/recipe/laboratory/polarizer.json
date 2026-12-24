@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:glass_panes/colorless"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "research": "qmech:mach_zehnder",
+  "result": {
+    "count": 1,
+    "id": "qmech:polarizer"
+  }
+}

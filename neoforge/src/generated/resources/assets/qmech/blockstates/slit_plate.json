@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/slit_plate",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/slit_plate"
+    },
+    "facing=south": {
+      "model": "qmech:block/slit_plate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/slit_plate",
+      "y": 270
+    }
+  }
+}

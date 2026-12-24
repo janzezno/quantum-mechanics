@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/root",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:photoelectric_effect"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.photoelectric_effect.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:photoelectric_cell"
+    },
+    "title": {
+      "translate": "research.qmech.photoelectric_effect"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "qmech:block/beam_splitter_top",
+    "east": "qmech:block/beam_splitter_side",
+    "north": "qmech:block/beam_splitter_side",
+    "particle": "qmech:block/beam_splitter_side",
+    "south": "qmech:block/beam_splitter_side",
+    "up": "qmech:block/beam_splitter_top",
+    "west": "qmech:block/beam_splitter_side"
+  }
+}

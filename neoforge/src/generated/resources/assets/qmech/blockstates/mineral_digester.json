@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=east": {
+      "model": "qmech:block/mineral_digester",
+      "y": 90
+    },
+    "active=false,facing=north": {
+      "model": "qmech:block/mineral_digester"
+    },
+    "active=false,facing=south": {
+      "model": "qmech:block/mineral_digester",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "qmech:block/mineral_digester",
+      "y": 270
+    },
+    "active=true,facing=east": {
+      "model": "qmech:block/mineral_digester_active",
+      "y": 90
+    },
+    "active=true,facing=north": {
+      "model": "qmech:block/mineral_digester_active"
+    },
+    "active=true,facing=south": {
+      "model": "qmech:block/mineral_digester_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "qmech:block/mineral_digester_active",
+      "y": 270
+    }
+  }
+}

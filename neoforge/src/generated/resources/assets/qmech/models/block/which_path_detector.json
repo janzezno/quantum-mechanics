@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "qmech:block/casing_t1_top",
+    "east": "qmech:block/casing_t1_side",
+    "north": "qmech:block/which_path_detector_front",
+    "particle": "qmech:block/casing_t1_side",
+    "south": "qmech:block/which_path_detector_front",
+    "up": "qmech:block/casing_t1_top",
+    "west": "qmech:block/casing_t1_side"
+  }
+}

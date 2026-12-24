@@ -1,0 +1,29 @@
+{
+  "parent": "qmech:research/spin",
+  "criteria": {
+    "completed": {
+      "conditions": {
+        "research": "qmech:superposition"
+      },
+      "trigger": "qmech:research_completed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "research.qmech.superposition.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "qmech:measurement_chamber"
+    },
+    "title": {
+      "translate": "research.qmech.superposition"
+    }
+  },
+  "requirements": [
+    [
+      "completed"
+    ]
+  ]
+}

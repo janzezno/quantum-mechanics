@@ -1,0 +1,18 @@
+{
+  "criteria": [
+    {
+      "type": "qmech:double_slit",
+      "min_hits": 500,
+      "particle": "electron",
+      "slits": 2,
+      "visibility": {
+        "min": 0.8
+      },
+      "which_path": false
+    }
+  ],
+  "icon": "qmech:electron_gun",
+  "prerequisites": [
+    "qmech:wave_particle_duality"
+  ]
+}
