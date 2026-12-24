@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "qmech:cryocooler"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:comparator"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 1,
+    "id": "qmech:dilution_refrigerator"
+  }
+}

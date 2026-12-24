@@ -38,6 +38,9 @@ public class QMBlockLootTables extends BlockLootSubProvider {
         dropSelf(QMBlocks.COPPER_CABLE.get());
         dropSelf(QMBlocks.NIOBIUM_CABLE.get());
         dropSelf(QMBlocks.DECOHERENCE_SHIELD.get());
+        dropSelf(QMBlocks.CRYOSTAT_CASING.get());
+        dropSelf(QMBlocks.MIXING_CHAMBER.get());
+        dropSelf(QMBlocks.DILUTION_REFRIGERATOR.get());
         dropSelf(QMBlocks.PHOTOELECTRIC_CELL.get());
         dropSelf(QMBlocks.SLIT_PLATE.get());
         dropSelf(QMBlocks.WHICH_PATH_DETECTOR.get());

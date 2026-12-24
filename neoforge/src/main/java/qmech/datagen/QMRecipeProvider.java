@@ -159,6 +159,7 @@ public class QMRecipeProvider extends RecipeProvider {
         interferometers(output);
         polarization(output);
         qubits(output);
+        refrigerator(output);
     }
 
     /** Like vanilla's {@code nineBlockStorageRecipes}, but by tag, so another mod's niobium packs too. */
@@ -249,6 +250,18 @@ public class QMRecipeProvider extends RecipeProvider {
         laboratory(output, "scanner_dock", new ItemStack(QMBlocks.SCANNER_DOCK.get()), Optional.of(QMResearch.SUPERPOSITION.location()),
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Items.HOPPER, 1), SizedIngredient.of(QMTags.Items.SILICON, 1));
+    }
+
+    private static void refrigerator(RecipeOutput output) {
+        Optional<ResourceLocation> sensing = Optional.of(QMResearch.SUPERPOSITION.location());
+        laboratory(output, "cryostat_casing", new ItemStack(QMBlocks.CRYOSTAT_CASING.get(), 4), sensing,
+                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 1),
+                SizedIngredient.of(QMBlocks.COPPER_CABLE.get(), 1));
+        laboratory(output, "mixing_chamber", new ItemStack(QMBlocks.MIXING_CHAMBER.get()), sensing,
+                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
+                SizedIngredient.of(QMItems.HELIUM_CANISTER.get(), 2));
+        laboratory(output, "dilution_refrigerator", new ItemStack(QMBlocks.DILUTION_REFRIGERATOR.get()), sensing,
+                SizedIngredient.of(QMBlocks.CRYOCOOLER.get(), 1), SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.COMPARATOR, 1));
     }
 
     private static void sternGerlach(RecipeOutput output) {

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "qmech:block/dilution_refrigerator_front",
+    "side": "qmech:block/cryostat_casing",
+    "top": "qmech:block/cryostat_casing"
+  }
+}

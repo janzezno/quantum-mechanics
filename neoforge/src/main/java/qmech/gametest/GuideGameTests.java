@@ -78,7 +78,7 @@ public class GuideGameTests {
     private static final Set<String> BLOCK_TAGS = Set.of("BlockImage", "Block");
     /** The tags the pages may use. GuideME shows any other as an error on the page. */
     private static final Set<String> KNOWN_TAGS = Set.of(RESEARCH_LOCKED, "RecipeFor", "RecipesFor", "Recipe", "ItemImage", "ItemLink", "BlockImage",
-            "Block", "GameScene", "IsometricCamera", "Row", "Column");
+            "Block", "GameScene", "DilutionRefrigerator", "IsometricCamera", "Row", "Column");
 
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
     public static void everyGuidePageParsesWithATitleAndAPlaceInTheNavigation(GameTestHelper helper) {
@@ -187,6 +187,20 @@ public class GuideGameTests {
                 }
             }
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void quantumSensingRevealsTheInteractiveRefrigeratorScene(GameTestHelper helper) {
+        ParsedGuidePage page = pages().get(QuantumMechanics.rl("qubits/dilution_refrigerator.md"));
+        List<Tag> previews = tags(page).stream().filter(tag -> tag.element().name().equals("DilutionRefrigerator")).toList();
+        helper.assertValueEqual(previews.size(), 1, "refrigerator previews");
+        List<MdxJsxElementFields> parents = previews.getFirst().enclosing();
+        helper.assertTrue(!parents.isEmpty() && parents.getLast().name().equals("GameScene"), "preview must be a direct child of GameScene");
+        MdxJsxAttribute interactive = parents.getLast().getAttribute("interactive");
+        helper.assertTrue(interactive != null && interactive.hasExpressionValue() && "true".equals(interactive.getExpressionValue()), "interactive preview");
+        helper.assertTrue(parents.stream().anyMatch(tag -> tag.name().equals(RESEARCH_LOCKED) && QMResearch.SUPERPOSITION.location().equals(lockedBehind(tag))),
+                "preview must sit behind Quantum Sensing");
         helper.succeed();
     }
 

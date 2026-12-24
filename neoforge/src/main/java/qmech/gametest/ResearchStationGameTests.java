@@ -432,7 +432,8 @@ public class ResearchStationGameTests {
                 List.of(QMItems.GATE_STATION.get(), QMItems.MEASUREMENT_CHAMBER.get(), QMItems.QUBIT_CELL.get(), QMItems.QUBIT_GENERATOR.get()),
                 "items Spin unlocks");
         helper.assertValueEqual(Research.unlocks(helper.getLevel().getRecipeManager(), SUPERPOSITION).stream().map(ItemStack::getItem).toList(),
-                List.of(QMItems.BLOCH_VIEWER.get(), QMItems.CRYOCOOLER.get(), QMItems.DECOHERENCE_SHIELD.get(), QMItems.NIOBIUM_CABLE.get(),
+                List.of(QMItems.BLOCH_VIEWER.get(), QMItems.CRYOCOOLER.get(), QMItems.CRYOSTAT_CASING.get(), QMItems.DECOHERENCE_SHIELD.get(),
+                        QMItems.DILUTION_REFRIGERATOR.get(), QMItems.MIXING_CHAMBER.get(), QMItems.NIOBIUM_CABLE.get(),
                         QMItems.QUANTUM_SCANNER.get(), QMItems.QUBIT_STORAGE.get(), QMItems.SCANNER_DOCK.get()),
                 "items Superposition unlocks");
         helper.assertValueEqual(Research.unlocks(helper.getLevel().getRecipeManager(), MACH_ZEHNDER).stream().map(ItemStack::getItem).toList(),

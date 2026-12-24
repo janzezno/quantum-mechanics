@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "qmech:block/dilution_refrigerator",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "qmech:block/dilution_refrigerator"
+    },
+    "facing=south": {
+      "model": "qmech:block/dilution_refrigerator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "qmech:block/dilution_refrigerator",
+      "y": 270
+    }
+  }
+}

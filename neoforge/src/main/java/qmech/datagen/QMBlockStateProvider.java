@@ -86,6 +86,10 @@ public class QMBlockStateProvider extends BlockStateProvider {
         machine(QMBlocks.SCANNER_DOCK.get(), "scanner_dock", tier2);
         machine(QMBlocks.CRYOCOOLER.get(), "cryocooler", tier2);
         simpleBlockWithItem(QMBlocks.DECOHERENCE_SHIELD.get(), cubeAll(QMBlocks.DECOHERENCE_SHIELD.get()));
+        simpleBlockWithItem(QMBlocks.CRYOSTAT_CASING.get(), cubeAll(QMBlocks.CRYOSTAT_CASING.get()));
+        simpleBlockWithItem(QMBlocks.MIXING_CHAMBER.get(), cubeAll(QMBlocks.MIXING_CHAMBER.get()));
+        ResourceLocation casing = modLoc("block/cryostat_casing");
+        horizontal(QMBlocks.DILUTION_REFRIGERATOR.get(), orientable("dilution_refrigerator", new Casing(casing, casing)));
         machine(QMBlocks.PHOTONIC_GENERATOR.get(), "photonic_generator", tier2.withTop(modLoc("block/photonic_generator_top")));
         machine(QMBlocks.POWER_LASER.get(), "power_laser", tier2);
         cable(QMBlocks.COPPER_CABLE.get(), "copper_cable");

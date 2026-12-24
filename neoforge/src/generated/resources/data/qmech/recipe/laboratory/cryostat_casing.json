@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 4,
+      "tag": "c:ingots/iron"
+    },
+    {
+      "count": 1,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 1,
+      "item": "qmech:copper_cable"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 4,
+    "id": "qmech:cryostat_casing"
+  }
+}
