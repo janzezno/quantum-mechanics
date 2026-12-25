@@ -474,8 +474,8 @@ public class MeasurementChamberGameTests {
         LaboratoryWorkbenchBlockEntity bench = helper.getBlockEntity(CHAMBER);
         bench.setOwner(owner);
         bench.energy().setEnergy(LaboratoryWorkbenchBlockEntity.CAPACITY);
-        ItemStack[] ingredients = {new ItemStack(Items.IRON_INGOT, 4), new ItemStack(QMItems.NIOBIUM_INGOT.get(), 2), new ItemStack(Items.GLASS),
-                new ItemStack(QMItems.SILICON.get(), 2), new ItemStack(Items.OBSERVER)};
+        ItemStack[] ingredients = {QMItems.QUANTUM_ANALYZER.toStack(), new ItemStack(QMItems.NIOBIUM_INGOT.get(), 2), new ItemStack(Items.GLASS),
+                new ItemStack(Items.OBSERVER)};
         for (int slot = 0; slot < ingredients.length; slot++) {
             bench.inventory().setStackInSlot(slot, ingredients[slot]);
         }

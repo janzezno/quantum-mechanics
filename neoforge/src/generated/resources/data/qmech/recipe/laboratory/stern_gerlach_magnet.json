@@ -2,7 +2,11 @@
   "type": "qmech:laboratory",
   "ingredients": [
     {
-      "count": 3,
+      "count": 1,
+      "item": "qmech:slit_plate"
+    },
+    {
+      "count": 1,
       "tag": "c:ingots/iron"
     },
     {
@@ -12,10 +16,6 @@
     {
       "count": 2,
       "tag": "c:dusts/redstone"
-    },
-    {
-      "count": 1,
-      "tag": "c:ingots/niobium"
     }
   ],
   "research": "qmech:matter_waves",

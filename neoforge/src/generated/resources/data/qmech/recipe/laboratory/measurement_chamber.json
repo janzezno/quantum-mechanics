@@ -2,8 +2,8 @@
   "type": "qmech:laboratory",
   "ingredients": [
     {
-      "count": 4,
-      "tag": "c:ingots/iron"
+      "count": 1,
+      "item": "qmech:quantum_analyzer"
     },
     {
       "count": 2,
@@ -12,10 +12,6 @@
     {
       "count": 1,
       "tag": "c:glass_blocks/colorless"
-    },
-    {
-      "count": 2,
-      "tag": "c:silicon"
     },
     {
       "count": 1,

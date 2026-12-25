@@ -2,20 +2,12 @@
   "type": "qmech:laboratory",
   "ingredients": [
     {
-      "count": 4,
-      "tag": "c:ingots/iron"
-    },
-    {
-      "count": 2,
-      "tag": "c:glass_blocks/colorless"
-    },
-    {
-      "count": 2,
-      "tag": "c:ingots/copper"
-    },
-    {
       "count": 1,
-      "tag": "c:dusts/redstone"
+      "item": "qmech:photoelectric_cell"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/iron"
     }
   ],
   "research": "qmech:photoelectric_effect",

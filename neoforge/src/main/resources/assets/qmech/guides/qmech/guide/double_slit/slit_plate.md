@@ -35,6 +35,9 @@ Analyzer will tell you when that happens and what to change.
 Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
 [source](../beamline/beamlines.md).
 
+Once you've finished with double slits, the plate goes into the recipe for the [Stern–Gerlach
+Magnet](../spin/stern_gerlach_magnet.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:slit_plate" />

@@ -30,6 +30,9 @@ A run keeps going until the light changes. It survives the chunk unloading and p
 the cell ends it. The cell counts the whole time the lamp is on, so press **Record** by hand before you change the
 lamp's settings.
 
+Once you've finished the experiment, the cell goes into the recipe for the [Photonic
+Generator](photonic_generator.md), which is a photoelectric cell built to make power.
+
 ## Recipe
 
 <RecipeFor id="qmech:photoelectric_cell" />

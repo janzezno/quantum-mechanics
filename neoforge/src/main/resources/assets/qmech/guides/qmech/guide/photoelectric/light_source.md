@@ -24,6 +24,9 @@ of air or glass.
 
 The lamp can be switched on and off with redstone control. The filter and intensity have to be set by hand.
 
+Once you've finished the experiment, the lamp goes into the recipe for the [Laser
+Emitter](../double_slit/laser_emitter.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:light_source" />

@@ -34,6 +34,9 @@ Place it so it touches a [Detection Screen](detection_screen.md) and open it. It
 There's nothing to automate here. Let the beam run until you have enough samples, and press **Record** by hand before
 you change the setup.
 
+Once you've finished with double slits, the analyzer goes into the recipe for the [Measurement
+Chamber](../qubits/measurement_chamber.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:quantum_analyzer" />

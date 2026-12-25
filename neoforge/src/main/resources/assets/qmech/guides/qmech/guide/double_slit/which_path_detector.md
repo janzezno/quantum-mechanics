@@ -29,6 +29,9 @@ If you put two detectors on the same beam, they add up: the fringes only keep th
 Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
 [source](../beamline/beamlines.md).
 
+Once you've finished with double slits, the detector goes into the recipe for the [Spin
+Detector](../spin/spin_detector.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:which_path_detector" />

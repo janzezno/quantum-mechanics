@@ -31,6 +31,8 @@ It fires one electron per tick out of its front and uses 40 FE per tick.
 
 Connect FE to an energy input and use redstone control to switch the beam. It doesn't need any items.
 
+Once you've finished the experiment, the gun goes into the recipe for the [Atom Oven](../spin/atom_oven.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:electron_gun" />

@@ -524,8 +524,7 @@ public class SternGerlachGameTests {
         LaboratoryWorkbenchBlockEntity workbench = helper.getBlockEntity(CENTER);
         workbench.energy().setEnergy(LaboratoryWorkbenchBlockEntity.CAPACITY);
         workbench.setOwner(owner);
-        ItemStack[] ingredients = {new ItemStack(Items.IRON_INGOT, 4), new ItemStack(Items.FURNACE), new ItemStack(Items.COPPER_INGOT, 2),
-                new ItemStack(Items.REDSTONE, 2), new ItemStack(QMItems.SILICON.get())};
+        ItemStack[] ingredients = {QMItems.ELECTRON_GUN.toStack(), new ItemStack(Items.FURNACE)};
         for (int slot = 0; slot < ingredients.length; slot++) {
             workbench.inventory().setStackInSlot(slot, ingredients[slot]);
         }

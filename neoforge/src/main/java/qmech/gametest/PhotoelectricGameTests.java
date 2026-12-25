@@ -388,8 +388,8 @@ public class PhotoelectricGameTests {
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3, timeoutTicks = 300)
     public static void theLaserEmitterNeedsPhotoelectricEffect(GameTestHelper helper) {
         UUID owner = UUID.randomUUID();
-        LaboratoryWorkbenchBlockEntity workbench = workbench(helper, owner, new ItemStack(Items.IRON_INGOT, 4), new ItemStack(Items.LAPIS_LAZULI, 2),
-                new ItemStack(Items.GLASS), new ItemStack(Items.REDSTONE, 2), new ItemStack(QMItems.SILICON.get()));
+        LaboratoryWorkbenchBlockEntity workbench = workbench(helper, owner, QMItems.LIGHT_SOURCE.toStack(), new ItemStack(Items.LAPIS_LAZULI, 2),
+                new ItemStack(QMItems.SILICON.get()));
 
         helper.startSequence()
                 .thenExecuteAfter(10, () -> {

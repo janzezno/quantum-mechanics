@@ -53,6 +53,9 @@ This is a beta. Expect bugs and balance changes, and back up your world before u
 - Working setups draw their beams, as bright as the simulated light.
 - An experiment that fails a check names the cause (a setup fault, too weak a signal or too few samples) and one thing
   to do about it.
+- The first experiments' parts go into the recipes of the machines that follow, so none is left over: the Light
+  Source into the Laser Emitter, the Photoelectric Cell into the Photonic Generator, and the double-slit parts and the
+  Electron Gun into the Stern–Gerlach, interferometer and qubit machines.
 
 ### Qubits
 

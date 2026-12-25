@@ -43,6 +43,7 @@ import qmech.common.laboratory.LaboratoryRecipe;
 import qmech.common.materials.MineralDigestingRecipe;
 import qmech.common.registries.QMBlocks;
 import qmech.common.registries.QMItems;
+import qmech.common.registries.QMRecipeTypes;
 import qmech.common.research.DoubleSlitCriterion;
 import qmech.common.research.ExperimentCriterion;
 import qmech.common.research.InterferometerCriterion;
@@ -153,6 +154,33 @@ public class ProgressionGameTests {
         });
         helper.assertTrue(stuck.isEmpty(), "no survival player can finish " + String.join("; ", stuck));
         helper.assertTrue(definitions.size() >= 3, "only " + definitions.size() + " research definitions were checked");
+        helper.succeed();
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void theFirstExperimentsApparatusGoesIntoTheMachinesThatFollow(GameTestHelper helper) {
+        Map<Item, Item> successors = Map.of(
+                QMItems.LIGHT_SOURCE.get(), QMItems.LASER_EMITTER.get(),
+                QMItems.PHOTOELECTRIC_CELL.get(), QMItems.PHOTONIC_GENERATOR.get(),
+                QMItems.SLIT_PLATE.get(), QMItems.STERN_GERLACH_MAGNET.get(),
+                QMItems.WHICH_PATH_DETECTOR.get(), QMItems.SPIN_DETECTOR.get(),
+                QMItems.DETECTION_SCREEN.get(), QMItems.SINGLE_PHOTON_DETECTOR.get(),
+                QMItems.QUANTUM_ANALYZER.get(), QMItems.MEASUREMENT_CHAMBER.get(),
+                QMItems.ELECTRON_GUN.get(), QMItems.ATOM_OVEN.get());
+        List<LaboratoryRecipe> recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(QMRecipeTypes.LABORATORY.get()).stream()
+                .map(RecipeHolder::value)
+                .toList();
+        List<String> missing = new ArrayList<>();
+        successors.forEach((apparatus, successor) -> {
+            ItemStack stack = new ItemStack(apparatus);
+            boolean taken = recipes.stream()
+                    .filter(recipe -> recipe.result().is(successor))
+                    .anyMatch(recipe -> recipe.ingredients().stream().anyMatch(ingredient -> ingredient.ingredient().test(stack)));
+            if (!taken) {
+                missing.add(BuiltInRegistries.ITEM.getKey(apparatus) + " -> " + BuiltInRegistries.ITEM.getKey(successor));
+            }
+        });
+        helper.assertTrue(missing.isEmpty(), "no Laboratory recipe for the successor takes the apparatus: " + missing);
         helper.succeed();
     }
 

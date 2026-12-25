@@ -28,6 +28,9 @@ previous run, which the [Quantum Analyzer](quantum_analyzer.md) shows behind the
 Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
 [source](../beamline/beamlines.md).
 
+Once you've finished with double slits, one screen makes two [Single-Photon
+Detectors](../interferometry/single_photon_detector.md).
+
 ## Recipe
 
 <RecipeFor id="qmech:detection_screen" />

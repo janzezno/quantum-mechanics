@@ -122,12 +122,9 @@ public class QMRecipeProvider extends RecipeProvider {
 
         Optional<ResourceLocation> photoelectric = Optional.of(QMResearch.PHOTOELECTRIC_EFFECT.location());
         laboratory(output, "laser_emitter", new ItemStack(QMBlocks.LASER_EMITTER.get()), photoelectric,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(Tags.Items.GEMS_LAPIS, 2),
-                SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2),
-                SizedIngredient.of(QMTags.Items.SILICON, 1));
+                SizedIngredient.of(QMBlocks.LIGHT_SOURCE.get(), 1), SizedIngredient.of(Tags.Items.GEMS_LAPIS, 2), SizedIngredient.of(QMTags.Items.SILICON, 1));
         laboratory(output, "photonic_generator", new ItemStack(QMBlocks.PHOTONIC_GENERATOR.get()), photoelectric,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 2),
-                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 2), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 1));
+                SizedIngredient.of(QMBlocks.PHOTOELECTRIC_CELL.get(), 1), SizedIngredient.of(Tags.Items.INGOTS_IRON, 2));
         laboratory(output, "silicon_solar_cell", new ItemStack(QMItems.SILICON_SOLAR_CELL.get()), photoelectric,
                 SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Tags.Items.INGOTS_COPPER, 1),
                 SizedIngredient.of(Tags.Items.GLASS_PANES_COLORLESS, 1));
@@ -199,9 +196,8 @@ public class QMRecipeProvider extends RecipeProvider {
         laboratory(output, "phase_shifter", new ItemStack(QMBlocks.PHASE_SHIFTER.get()), matterWaves,
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 2), SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1),
                 SizedIngredient.of(QMTags.Items.SILICON, 1), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2));
-        laboratory(output, "single_photon_detector", new ItemStack(QMBlocks.SINGLE_PHOTON_DETECTOR.get()), matterWaves,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 2), SizedIngredient.of(Tags.Items.GLASS_PANES_COLORLESS, 1),
-                SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.COMPARATOR, 1));
+        laboratory(output, "single_photon_detector", new ItemStack(QMBlocks.SINGLE_PHOTON_DETECTOR.get(), 2), matterWaves,
+                SizedIngredient.of(QMBlocks.DETECTION_SCREEN.get(), 1), SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.COMPARATOR, 2));
     }
 
     private static void polarization(RecipeOutput output) {
@@ -226,8 +222,8 @@ public class QMRecipeProvider extends RecipeProvider {
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Tags.Items.GEMS_AMETHYST, 2), SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.COMPARATOR, 1));
         laboratory(output, "measurement_chamber", new ItemStack(QMBlocks.MEASUREMENT_CHAMBER.get()), spin,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
-                SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1), SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.OBSERVER, 1));
+                SizedIngredient.of(QMBlocks.QUANTUM_ANALYZER.get(), 1), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
+                SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1), SizedIngredient.of(Items.OBSERVER, 1));
         laboratory(output, "bloch_viewer", new ItemStack(QMBlocks.BLOCH_VIEWER.get()), Optional.of(QMResearch.SUPERPOSITION.location()),
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 2), SizedIngredient.of(QMTags.Items.SILICON, 2),
@@ -267,15 +263,13 @@ public class QMRecipeProvider extends RecipeProvider {
     private static void sternGerlach(RecipeOutput output) {
         Optional<ResourceLocation> matterWaves = Optional.of(QMResearch.MATTER_WAVES.location());
         laboratory(output, "atom_oven", new ItemStack(QMBlocks.ATOM_OVEN.get()), matterWaves,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(Tags.Items.PLAYER_WORKSTATIONS_FURNACES, 1),
-                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 2), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2),
-                SizedIngredient.of(QMTags.Items.SILICON, 1));
+                SizedIngredient.of(QMBlocks.ELECTRON_GUN.get(), 1), SizedIngredient.of(Tags.Items.PLAYER_WORKSTATIONS_FURNACES, 1));
         laboratory(output, "stern_gerlach_magnet", new ItemStack(QMBlocks.STERN_GERLACH_MAGNET.get()), matterWaves,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 3), SizedIngredient.of(Tags.Items.INGOTS_COPPER, 4),
-                SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 1));
+                SizedIngredient.of(QMBlocks.SLIT_PLATE.get(), 1), SizedIngredient.of(Tags.Items.INGOTS_IRON, 1),
+                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 4), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2));
         laboratory(output, "spin_detector", new ItemStack(QMBlocks.SPIN_DETECTOR.get()), matterWaves,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 2), SizedIngredient.of(Tags.Items.GLASS_PANES_COLORLESS, 1),
-                SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Tags.Items.INGOTS_COPPER, 1), SizedIngredient.of(Items.COMPARATOR, 1));
+                SizedIngredient.of(QMBlocks.WHICH_PATH_DETECTOR.get(), 1), SizedIngredient.of(Tags.Items.GLASS_PANES_COLORLESS, 1),
+                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 1));
     }
 
     private static void laboratory(RecipeOutput output, String name, ItemStack result, SizedIngredient... ingredients) {

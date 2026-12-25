@@ -2,20 +2,12 @@
   "type": "qmech:laboratory",
   "ingredients": [
     {
-      "count": 4,
-      "tag": "c:ingots/iron"
+      "count": 1,
+      "item": "qmech:light_source"
     },
     {
       "count": 2,
       "tag": "c:gems/lapis"
-    },
-    {
-      "count": 1,
-      "tag": "c:glass_blocks/colorless"
-    },
-    {
-      "count": 2,
-      "tag": "c:dusts/redstone"
     },
     {
       "count": 1,
