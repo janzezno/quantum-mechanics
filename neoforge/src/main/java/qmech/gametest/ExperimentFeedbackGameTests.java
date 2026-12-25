@@ -147,17 +147,17 @@ public class ExperimentFeedbackGameTests {
         assertLabels(helper, bright.checks(green), QMLang.CHECK_INTENSITY, QMLang.CHECK_PHOTONS, QMLang.CHECK_ELECTRONS);
         assertFailed(helper, bright.checks(green), QMLang.CHECK_PHOTONS);
         helper.assertValueEqual(bright.checks(green).get(2).needs(), QMLang.CHECK_NONE.translate(), "the electrons a dark run may have");
-        assertFailed(helper, bright.checks(new PhotoelectricResult(LightFilter.BLUE, 100, 20_000, 37, 0.2)), QMLang.CHECK_ELECTRONS);
+        assertFailed(helper, bright.checks(new PhotoelectricResult(LightFilter.BLUE, 100, 60_000, 37, 0.2)), QMLang.CHECK_ELECTRONS);
         assertLabels(helper, dim.checks(green), QMLang.CHECK_INTENSITY, QMLang.CHECK_ELECTRONS);
         assertFailed(helper, dim.checks(green), QMLang.CHECK_INTENSITY, QMLang.CHECK_ELECTRONS);
-        assertFailed(helper, dim.checks(new PhotoelectricResult(LightFilter.BLUE, 10, 5_000, 120, 0.4)));
+        assertFailed(helper, dim.checks(new PhotoelectricResult(LightFilter.BLUE, 10, 6_000, 320, 0.4)));
         helper.succeed();
     }
 
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
     public static void aCriterionRefusesAResultOfAnotherKind(GameTestHelper helper) {
         ExperimentCriterion fringes = criteria(helper, DUALITY).get(0);
-        PhotoelectricResult light = new PhotoelectricResult(LightFilter.GREEN, 100, 20_000, 0, 0);
+        PhotoelectricResult light = new PhotoelectricResult(LightFilter.GREEN, 100, 60_000, 0, 0);
         helper.assertFalse(fringes.test(light), "a photoelectric run counts as fringes");
         try {
             fringes.checks(light);
@@ -207,8 +207,8 @@ public class ExperimentFeedbackGameTests {
                 ResearchGameTests.measured(BeamParticle.ELECTRON, 2, 0, 600, 0.95, 0.03, true),
                 ResearchGameTests.measured(BeamParticle.PHOTON, 2, 0, 499, 0.97, 0.03, true),
                 ResearchGameTests.measured(BeamParticle.PHOTON, 2, 1, 600, 0.05, 0.05, false),
-                new PhotoelectricResult(LightFilter.GREEN, 100, 12_000, 0, 0),
-                new PhotoelectricResult(LightFilter.BLUE, 10, 3_000, 150, 0.3),
+                new PhotoelectricResult(LightFilter.GREEN, 100, 60_000, 0, 0),
+                new PhotoelectricResult(LightFilter.BLUE, 10, 6_000, 320, 0.32),
                 new PhotoelectricResult(LightFilter.BLUE, 100, 12_000, 800, 0.3));
         int passes = 0;
         for (ResearchProgress player : players) {
@@ -240,7 +240,7 @@ public class ExperimentFeedbackGameTests {
         ResearchProgress everything = ResearchProgress.NONE.complete(PHOTOELECTRIC).complete(DUALITY).complete(MATTER_WAVES);
         helper.assertValueEqual(ResearchChecklist.of(definitions, everything, fringes), new ResearchChecklist(List.of(), List.of(), 2),
                 "a finished player's checklist");
-        helper.assertValueEqual(ResearchChecklist.of(definitions, everything, new PhotoelectricResult(LightFilter.GREEN, 100, 12_000, 0, 0)),
+        helper.assertValueEqual(ResearchChecklist.of(definitions, everything, new PhotoelectricResult(LightFilter.GREEN, 100, 60_000, 0, 0)),
                 new ResearchChecklist(List.of(), List.of(), 1), "a finished player's photoelectric checklist");
         helper.succeed();
     }
@@ -248,7 +248,7 @@ public class ExperimentFeedbackGameTests {
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
     public static void theChecklistShowsOnlyResultsOfTheRunsKind(GameTestHelper helper) {
         Map<ResourceLocation, ResearchDefinition> shipped = Research.definitions(helper.getLevel().registryAccess());
-        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.GREEN, 100, 12_000, 0, 0);
+        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.GREEN, 100, 60_000, 0, 0);
         ResearchChecklist light = ResearchChecklist.of(shipped, ResearchProgress.NONE, dark);
         helper.assertValueEqual(light.open().stream().map(ResearchChecklist.Entry::research).toList(), List.of(PHOTOELECTRIC), "open research");
         helper.assertValueEqual(light.locked(), List.of(), "locked research with no photoelectric result");

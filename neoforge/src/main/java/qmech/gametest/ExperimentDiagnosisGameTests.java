@@ -169,20 +169,20 @@ public class ExperimentDiagnosisGameTests {
         // Light at 10 % efficiency leaves none of 88 photons unconverted with odds below 10⁻⁴.
         helper.assertValueEqual(PhotoelectricCriterion.EMISSION_EVIDENT_PHOTONS, 88L, "photons that make emission evident");
 
-        assertDiagnosis(helper, bright, new PhotoelectricResult(LightFilter.GREEN, 50, 10_000, 0, 0), Diagnosis.Cause.SETUP_FAULT,
+        assertDiagnosis(helper, bright, new PhotoelectricResult(LightFilter.GREEN, 50, 50_000, 0, 0), Diagnosis.Cause.SETUP_FAULT,
                 QMLang.ACTION_SET_INTENSITY);
         assertAction(helper, bright, new PhotoelectricResult(LightFilter.GREEN, 100, 4_000, 0, 0), Diagnosis.Cause.TOO_FEW_SAMPLES,
-                QMLang.ACTION_MORE_PHOTONS.translate(NumberFormat.getIntegerInstance().format(6_000)));
-        assertDiagnosis(helper, bright, new PhotoelectricResult(LightFilter.VIOLET, 100, 10_000, 5, 0), Diagnosis.Cause.SETUP_FAULT,
+                QMLang.ACTION_MORE_PHOTONS.translate(NumberFormat.getIntegerInstance().format(46_000)));
+        assertDiagnosis(helper, bright, new PhotoelectricResult(LightFilter.VIOLET, 100, 50_000, 5, 0), Diagnosis.Cause.SETUP_FAULT,
                 QMLang.ACTION_LONGER_WAVELENGTH);
 
         assertAction(helper, dim, new PhotoelectricResult(LightFilter.VIOLET, 10, 87, 0, 0), Diagnosis.Cause.TOO_FEW_SAMPLES,
-                QMLang.ACTION_MORE_ELECTRONS.translate("100"));
+                QMLang.ACTION_MORE_ELECTRONS.translate("300"));
         assertDiagnosis(helper, dim, new PhotoelectricResult(LightFilter.GREEN, 10, 88, 0, 0), Diagnosis.Cause.SETUP_FAULT,
                 QMLang.ACTION_SHORTER_WAVELENGTH);
         assertAction(helper, dim, new PhotoelectricResult(LightFilter.VIOLET, 10, 400, 40, 0), Diagnosis.Cause.TOO_FEW_SAMPLES,
-                QMLang.ACTION_MORE_ELECTRONS.translate("60"));
-        assertPasses(helper, dim, new PhotoelectricResult(LightFilter.VIOLET, 10, 1_000, 100, 0));
+                QMLang.ACTION_MORE_ELECTRONS.translate("260"));
+        assertPasses(helper, dim, new PhotoelectricResult(LightFilter.VIOLET, 10, 4_000, 300, 0));
         helper.succeed();
     }
 

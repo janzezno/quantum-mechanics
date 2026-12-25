@@ -122,7 +122,7 @@ public class QMRecipeProvider extends RecipeProvider {
 
         Optional<ResourceLocation> photoelectric = Optional.of(QMResearch.PHOTOELECTRIC_EFFECT.location());
         laboratory(output, "laser_emitter", new ItemStack(QMBlocks.LASER_EMITTER.get()), photoelectric,
-                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(Tags.Items.GEMS_AMETHYST, 2),
+                SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(Tags.Items.GEMS_LAPIS, 2),
                 SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 2),
                 SizedIngredient.of(QMTags.Items.SILICON, 1));
         laboratory(output, "photonic_generator", new ItemStack(QMBlocks.PHOTONIC_GENERATOR.get()), photoelectric,

@@ -330,21 +330,21 @@ public class PhotoelectricGameTests {
 
         PhotoelectricCellBlockEntity cell = cellAt(helper, CENTER, Direction.NORTH);
         cell.seedNextRun(SEED);
-        cell.receive(helper.getLevel(), new LightSetup(LightFilter.GREEN, 100), 10_000);
+        cell.receive(helper.getLevel(), new LightSetup(LightFilter.GREEN, 100), 50_000);
         PhotoelectricResult green = PhotoelectricResult.of(cell);
-        cell.receive(helper.getLevel(), new LightSetup(LightFilter.BLUE, 10), 2_000);
+        cell.receive(helper.getLevel(), new LightSetup(LightFilter.BLUE, 10), 8_000);
         PhotoelectricResult blue = PhotoelectricResult.of(cell);
         helper.assertTrue(bright.test(green), "bright green light that ejected nothing doesn't count: " + green);
         helper.assertFalse(dim.test(green), "bright green light counts as dim light: " + green);
         helper.assertTrue(dim.test(blue), "dim blue light that ejected electrons doesn't count: " + blue);
         helper.assertFalse(bright.test(blue), "dim blue light counts as bright: " + blue);
 
-        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.GREEN, 100, 9_999, 0, 0)), "9,999 photons count");
-        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.GREEN, 90, 10_000, 0, 0)), "90 % counts as full intensity");
-        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.BLUE, 100, 10_000, 1, 0.001)), "one electron counts as none");
-        helper.assertTrue(dim.test(new PhotoelectricResult(LightFilter.BLUE, 10, 1_000, 100, 0.1)), "100 electrons at 10 % don't count");
-        helper.assertFalse(dim.test(new PhotoelectricResult(LightFilter.BLUE, 20, 1_000, 150, 0.15)), "20 % counts as dim");
-        helper.assertFalse(dim.test(new PhotoelectricResult(LightFilter.BLUE, 10, 1_000, 99, 0.099)), "99 electrons count");
+        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.GREEN, 100, 49_999, 0, 0)), "49,999 photons count");
+        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.GREEN, 90, 50_000, 0, 0)), "90 % counts as full intensity");
+        helper.assertFalse(bright.test(new PhotoelectricResult(LightFilter.BLUE, 100, 50_000, 1, 0.001)), "one electron counts as none");
+        helper.assertTrue(dim.test(new PhotoelectricResult(LightFilter.BLUE, 10, 5_000, 300, 0.3)), "300 electrons at 10 % don't count");
+        helper.assertFalse(dim.test(new PhotoelectricResult(LightFilter.BLUE, 20, 5_000, 350, 0.35)), "20 % counts as dim");
+        helper.assertFalse(dim.test(new PhotoelectricResult(LightFilter.BLUE, 10, 5_000, 299, 0.299)), "299 electrons count");
         helper.assertFalse(bright.test(ResearchGameTests.measured(BeamParticle.PHOTON, 2, 0, 600, 0.97, 0.03, true)), "a double-slit run counts");
         ExperimentCriterion fringes = definition(helper, QMResearch.WAVE_PARTICLE_DUALITY.location()).criteria().get(0);
         helper.assertFalse(fringes.test(green), "a photoelectric run counts as fringes");
@@ -359,8 +359,8 @@ public class PhotoelectricGameTests {
         helper.assertTrue(Research.isAvailable(server, player, PHOTOELECTRIC), "Photoelectric Effect isn't open from the start");
         helper.assertFalse(Research.isAvailable(server, player, duality), "Wave–Particle Duality is open before Photoelectric Effect");
 
-        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.YELLOW, 100, 10_000, 0, 0);
-        PhotoelectricResult dim = new PhotoelectricResult(LightFilter.VIOLET, 10, 1_200, 110, 0.11);
+        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.YELLOW, 100, 50_000, 0, 0);
+        PhotoelectricResult dim = new PhotoelectricResult(LightFilter.VIOLET, 10, 4_000, 310, 0.31);
         helper.assertValueEqual(Research.submit(server, player, dark), List.of(new Research.Credit(PHOTOELECTRIC, 0, false)), "credits for bright light");
         helper.assertValueEqual(Research.submit(server, player, dim), List.of(new Research.Credit(PHOTOELECTRIC, 1, true)), "credits for dim light");
         helper.assertTrue(Research.isComplete(helper.getLevel(), player, PHOTOELECTRIC), "Photoelectric Effect isn't complete");
@@ -375,7 +375,7 @@ public class PhotoelectricGameTests {
         ResearchStationBlockEntity station = helper.getBlockEntity(CENTER);
         station.energy().setEnergy(ResearchStationBlockEntity.CAPACITY);
         station.setOwner(owner);
-        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.GREEN, 100, 10_000, 0, 0);
+        PhotoelectricResult dark = new PhotoelectricResult(LightFilter.GREEN, 100, 50_000, 0, 0);
         station.inventory().setStackInSlot(ResearchStationBlockEntity.INPUT_SLOT, ResearchDataItem.create(new ResearchData(dark, owner, "test")));
 
         helper.succeedWhen(() -> {
@@ -388,7 +388,7 @@ public class PhotoelectricGameTests {
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3, timeoutTicks = 300)
     public static void theLaserEmitterNeedsPhotoelectricEffect(GameTestHelper helper) {
         UUID owner = UUID.randomUUID();
-        LaboratoryWorkbenchBlockEntity workbench = workbench(helper, owner, new ItemStack(Items.IRON_INGOT, 4), new ItemStack(Items.AMETHYST_SHARD, 2),
+        LaboratoryWorkbenchBlockEntity workbench = workbench(helper, owner, new ItemStack(Items.IRON_INGOT, 4), new ItemStack(Items.LAPIS_LAZULI, 2),
                 new ItemStack(Items.GLASS), new ItemStack(Items.REDSTONE, 2), new ItemStack(QMItems.SILICON.get()));
 
         helper.startSequence()

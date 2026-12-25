@@ -62,5 +62,8 @@ several lines charges the cell to the stopping voltage of its highest.
 
 The research that shows the threshold asks for a run in which no electron reached the anode. That proves nothing
 until enough photons fell on the cathode, so the criterion also sets a minimum photon count. At $\eta = 10\,\%$, 88
-photons above the threshold leave none behind with probability $0.9^{88} < 10^{-4}$, and the research asks for 10,000
+photons above the threshold leave none behind with probability $0.9^{88} < 10^{-4}$, and the research asks for 50,000
 ([Statistics](statistics.md)).
+
+The dim run asks for 300 electrons. An anode at the stopping voltage turns every electron back, so a run counts at most
+about $K_{max}/\text{step}$ of them: 480 under the blue line, the weakest that ejects any.

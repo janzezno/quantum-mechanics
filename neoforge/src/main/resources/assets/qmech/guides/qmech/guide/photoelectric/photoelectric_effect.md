@@ -30,12 +30,12 @@ only needs Overworld materials and no earlier research.
 
 Open the Photoelectric Cell. Its checklist shows the two results the research needs.
 
-For the first run, set the lamp to the green or yellow filter at 100 % intensity. Wait for at least 10,000 photons,
-which takes about 5 seconds. You'll see that not a single electron comes out, no matter how bright the light is.
+For the first run, set the lamp to the green or yellow filter at 100 % intensity. Wait for at least 50,000 photons,
+which takes about 25 seconds. You'll see that not a single electron comes out, no matter how bright the light is.
 Record the run.
 
-For the second run, set the lamp to the blue, violet or ultraviolet filter at 10 % intensity. Wait until at least 100
-electrons have come out, which only takes a few seconds, and record that one too.
+For the second run, set the lamp to the blue, violet or ultraviolet filter at 10 % intensity. Wait until at least 300
+electrons have come out, which takes about 20 seconds, and record that one too.
 
 Changing the filter or intensity starts a new run, so make sure you record before you change anything.
 

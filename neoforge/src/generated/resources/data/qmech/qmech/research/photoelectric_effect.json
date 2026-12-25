@@ -6,12 +6,12 @@
       "intensity": {
         "min": 100
       },
-      "min_photons": 10000
+      "min_photons": 50000
     },
     {
       "type": "qmech:photoelectric",
       "electrons": {
-        "min": 100
+        "min": 300
       },
       "intensity": {
         "max": 10

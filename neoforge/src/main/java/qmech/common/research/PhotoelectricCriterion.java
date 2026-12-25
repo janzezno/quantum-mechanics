@@ -86,7 +86,7 @@ public record PhotoelectricCriterion(MinMaxBounds.Ints intensity, int minPhotons
         return (int) Math.min(count, Integer.MAX_VALUE);
     }
 
-    /** For example "Photoelectric: full intensity, at least 10,000 photons, no electrons". */
+    /** For example "Photoelectric: full intensity, at least 50,000 photons, no electrons". */
     @Override
     public Component describe() {
         NumberFormat format = NumberFormat.getIntegerInstance();

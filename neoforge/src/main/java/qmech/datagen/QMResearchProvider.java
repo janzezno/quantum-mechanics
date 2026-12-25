@@ -32,10 +32,10 @@ public class QMResearchProvider extends DatapackBuiltinEntriesProvider {
     public static final double FRINGES_GONE = 0.2;
     public static final int FULL_INTENSITY = 100;
     /** Photons enough that no electron among them means none were ejected. */
-    public static final int MIN_DARK_PHOTONS = 10_000;
+    public static final int MIN_DARK_PHOTONS = 50_000;
     public static final int DIM_INTENSITY = 10;
-    /** Electrons enough to show emission beyond doubt. */
-    public static final int MIN_ELECTRONS = 100;
+    /** Electrons enough to show emission beyond doubt, and fewer than the 480 that charge the cell to the blue line's stopping voltage. */
+    public static final int MIN_ELECTRONS = 300;
     public static final int MIN_ATOMS = 500;
     public static final double SPIN_CERTAIN = 0.9;
     public static final double SPIN_RANDOM = 0.2;

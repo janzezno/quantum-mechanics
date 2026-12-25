@@ -40,7 +40,7 @@ research asks for.
 | Research | Sample | Limit | Margin |
 |---|---|---|---|
 | Wave–Particle Duality, Matter Waves | 500 hits | fringes visible at ≥ 0.8, gone at ≤ 0.2 | the fit's own error, at most 0.1 |
-| Photoelectric Effect | 10,000 photons at full intensity; 100 electrons at the lowest | no electron; electrons | [Photoelectric effect](photoelectric.md) |
+| Photoelectric Effect | 50,000 photons at full intensity; 300 electrons at the lowest | no electron; electrons | [Photoelectric effect](photoelectric.md) |
 | Spin | 500 atoms | repeated z: $\lvert P\rvert \ge 0.9$; z, x, z: $\lvert P\rvert \le 0.2$ | 0.2 is 4.5σ of a 50/50 polarization |
 | Superposition | 300 measurements | $\lvert\langle X\rangle\rvert \ge 0.9$ for $\lvert+\rangle$; $\lvert\langle Z\rangle\rvert \le 0.2$ | 0.2 is 3.5σ: a fair $\lvert+\rangle$ misses it in 0.04 % of runs (exact binomial) |
 | Mach–Zehnder | 500 photons | dark port share ≤ 0.05 | without interference the port gets 0.5, 20σ away |
