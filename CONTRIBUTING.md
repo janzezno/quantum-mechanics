@@ -15,7 +15,8 @@ You need Java 21. The Gradle wrapper downloads everything else.
 ./gradlew :neoforge:runData            # regenerate neoforge/src/generated/resources
 ```
 
-A change should leave `build` and `runGameTestServer` green.
+A change should leave `build` and `runGameTestServer` green. CI runs both on every push and pull request, and also
+fails when the committed generated resources differ from what `runData` writes.
 
 ## How the code is laid out
 

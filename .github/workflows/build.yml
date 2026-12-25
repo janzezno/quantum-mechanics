@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: gradle/actions/wrapper-validation@v6
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Build
+        id: build
+        run: ./gradlew build
+
+      - name: GameTests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ./gradlew :neoforge:runGameTestServer
+
+      # Regenerates every datagen file from scratch, so stale, missing and hand-edited files all show up.
+      - name: Generated resources are up to date
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          rm -rf neoforge/src/generated/resources
+          ./gradlew :neoforge:runData
+          if [ -n "$(git status --porcelain -- neoforge/src/generated)" ]; then
+            git status --short -- neoforge/src/generated
+            git diff --stat -- neoforge/src/generated
+            echo "::error::neoforge/src/generated differs from runData's output. Run ./gradlew :neoforge:runData and commit the result."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ steps.build.outcome == 'success' }}
+        with:
+          name: qmech-${{ github.sha }}
+          path: neoforge/build/libs/*.jar
+          retention-days: 14
