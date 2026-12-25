@@ -26,7 +26,7 @@ item_ids:
 Niobium is a grey metal that becomes a superconductor once it's cold enough. You'll need it for the Slit Plate and the
 Electron Gun, and later on for qubits as well.
 
-The ore generates in stone and deepslate between Y −48 and Y 48, and is most common around Y 0. Mining it drops Raw
+The ore generates in stone and deepslate between Y −64 and Y 64, and is most common around Y 0. Mining it drops Raw
 Niobium, with more if you use Fortune. Smelt it into ingots in a furnace, or in a blast furnace if you want it twice as
 fast.
 

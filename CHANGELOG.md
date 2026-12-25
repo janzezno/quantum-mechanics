@@ -26,7 +26,7 @@ This is a beta. Expect bugs and balance changes, and back up your world before u
 
 ### Materials
 
-- Niobium ore (Y −48 to 48) and monazite ore (Y −32 to 64, rarer) in the Overworld, with raw ores, raw-ore blocks,
+- Niobium ore (Y −64 to 64) and monazite ore (Y −32 to 64, rarer) in the Overworld, with raw ores, raw-ore blocks,
   Niobium Ingots, a Block of Niobium and Niobium Dust.
 - Laboratory Workbench: a powered machine that makes the lab's parts from shapeless recipes with ingredient counts.
 - Mineral Digester: cracks Raw Monazite into Rare Earth Oxide and fills Gas Canisters with helium, and makes Selenium
