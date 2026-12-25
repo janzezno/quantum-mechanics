@@ -8,24 +8,30 @@ item_ids:
   - qmech:electron_gun
 ---
 
-# Electron Gun
+# The Electron Gun
 
 <BlockImage id="qmech:electron_gun" scale="4" />
 
-Replace the Laser Emitter with an electron beam for [Beam Control](matter_waves.md).
+The Electron Gun takes the place of the Laser Emitter when you want an electron beam instead of light, which is what
+[Beam Control](matter_waves.md) asks for.
 
-[Theory · Double slits and matter waves](../theory/interference.md)
+See also: [Double slits and matter waves](../theory/interference.md)
 
 <ResearchLocked research="qmech:wave_particle_duality">
 
-- **Energy:** 10 eV to 10 keV. The screen also shows the electrons' wavelength.
-- **Status:** whether the beam reaches a Detection Screen through a Slit Plate, and how far behind the slits the screen
-  is.
+It fires one electron per tick out of its front and uses 40 FE per tick.
 
-It fires one electron per tick out of its front and needs 40 FE per tick.
+## Settings
 
-**Automation** — Connect FE through an energy input and use redstone control to switch the beam.
-The source needs no item feed.
+- **Energy** goes from 10 eV to 10 keV. The screen also shows the electrons' wavelength.
+- **Status** shows whether the beam reaches a Detection Screen through a Slit Plate, and how far behind the slits the
+  screen is.
+
+## Automation
+
+Connect FE to an energy input and use redstone control to switch the beam. It doesn't need any items.
+
+## Recipe
 
 <RecipeFor id="qmech:electron_gun" />
 

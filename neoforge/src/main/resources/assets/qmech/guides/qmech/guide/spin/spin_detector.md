@@ -8,29 +8,33 @@ item_ids:
   - qmech:spin_detector
 ---
 
-# Spin Detector
+# The Spin Detector
 
 <BlockImage id="qmech:spin_detector" scale="4" />
 
-A plate that catches the atoms and counts the two spots the last magnet makes.
+The Spin Detector is a plate that catches the atoms and counts how many land in each of the two spots made by the last
+magnet.
 
-[Theory · Spin and the Stern–Gerlach experiment](../theory/spin.md)
+See also: [Spin and the Stern–Gerlach experiment](../theory/spin.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-Place it at the end of the beam, facing the oven, and open it. It needs no power.
+Put it at the end of the beam facing the oven, and open it. It doesn't need power.
 
-- **Magnets:** the magnets the atoms pass, in order: each one's angle and what it passes.
-- **Spin up and spin down:** how many atoms landed in each spot of the last magnet. With no magnet, the atoms land in
-  one spot.
-- **Polarization:** the balance of the two spots, with its uncertainty. More atoms make the uncertainty smaller.
-- **Checklist:** what the run does for your research.
-- **Clear:** clears the counts and starts the run again.
-- **Record:** gives you the run as Research Data.
+## The GUI
 
-The detector keeps one run: the atoms of one setup. Changing any magnet, or adding or removing one, starts a new run.
+- **Magnets** lists the magnets the atoms pass through, in order, with each one's angle and what it lets through.
+- **Spin up** and **spin down** count the atoms that landed in each spot of the last magnet. With no magnet at all, the
+  atoms all land in one spot.
+- **Polarization** is the balance between the two spots, with its uncertainty. More atoms make the uncertainty smaller.
+- The **checklist** shows what the run does for your research.
+- **Clear** resets the counts and restarts the run.
+- **Record** gives you the run as Research Data.
 
-**Automation** — Let the beam run to collect samples. Press **Record** by hand before changing the setup.
+The detector holds one run, meaning all the atoms from one setup. Changing a magnet, or adding or removing one, starts
+a new run. So let the beam run until you have enough samples, and press **Record** by hand before you change anything.
+
+## Recipe
 
 <RecipeFor id="qmech:spin_detector" />
 

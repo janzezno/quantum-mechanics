@@ -8,17 +8,26 @@ item_ids:
   - qmech:basic_generator
 ---
 
-# Basic Generator
+# The Basic Generator
 
 <BlockImage id="qmech:basic_generator" scale="4" />
 
-Burns anything a furnace burns and turns it into power, 40 FE per tick. One coal lasts 80 seconds and gives 64,000 FE.
+The Basic Generator burns anything a furnace can burn and makes 40 FE per tick while it does. A piece of coal lasts
+80 seconds, which works out to 64,000 FE.
 
-The generator powers the machines it touches, and those a [Copper Cable](copper_cable.md) reaches, up to 80 FE per
-tick in all, and stores 40,000 FE. It stops burning when full and idle.
+It powers any machine touching it, plus anything connected through [Copper Cable](copper_cable.md), up to 80 FE per
+tick in total. It has an internal buffer of 40,000 FE and stops burning fuel once that's full and nothing is drawing
+power.
 
-**Automation** — Feed fuel with a hopper. If you burn lava, pull the empty buckets out through an item output.
-Set the energy faces that touch cables or machines to **Out** in [Side Config](machine_configuration.md).
-Machines also accept standard FE from other mods.
+Machines from other mods that take regular FE can be powered by it too.
+
+## Automation
+
+Fuel can be fed in with a hopper. If you're burning lava, pull the empty buckets back out through a face set to item
+output.
+
+Set the energy faces that touch your cables or machines to **Out** in [Side Config](machine_configuration.md).
+
+## Recipe
 
 <RecipeFor id="qmech:basic_generator" />

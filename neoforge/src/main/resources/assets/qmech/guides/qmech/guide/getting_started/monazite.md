@@ -24,12 +24,15 @@ item_ids:
   <ItemImage id="qmech:monazite_dust" scale="3" />
 </Row>
 
-Crack Raw Monazite in the [Mineral Digester](mineral_digester.md) for Rare Earth Oxide and helium for cooling.
+Monazite is a mineral you crack in the [Mineral Digester](mineral_digester.md) to get Rare Earth Oxide and helium for
+cooling.
 
-Its ore is rarer than niobium. It lies between Y −32 and Y 64 and is most common around Y 16, in stone and deepslate.
-Mining it gives Raw Monazite, more with Fortune. Nine Raw Monazite pack into a Block of Raw Monazite. With Mekanism,
-the Enrichment Chamber turns one ore into two Monazite Dust, three Raw Monazite into four, and a Block of Raw Monazite
-into twelve. The digester takes the dust just as it takes Raw Monazite.
+It's rarer than niobium. The ore generates in stone and deepslate between Y −32 and Y 64 and is most common around
+Y 16. Mining it drops Raw Monazite, with more if you use Fortune, and nine Raw Monazite pack into a Block of Raw
+Monazite.
+
+If you have Mekanism, the Enrichment Chamber turns one ore into two Monazite Dust, three Raw Monazite into four, and a
+Block of Raw Monazite into twelve. The digester accepts the dust the same as Raw Monazite.
 
 ## Rare earths and helium
 
@@ -39,15 +42,15 @@ into twelve. The digester takes the dust just as it takes Raw Monazite.
   <ItemImage id="qmech:helium_canister" scale="3" />
 </Row>
 
-A furnace would only let the helium escape. The [Mineral Digester](mineral_digester.md) cracks the mineral in hot
-acid, collects the helium it releases in a Gas Canister, and leaves the rare earths behind as Rare Earth Oxide. Four
-Raw Monazite fill one canister.
+Smelting monazite in a furnace would just let the helium escape. Instead, the [Mineral Digester](mineral_digester.md)
+cracks it in hot acid, catches the helium that comes out in a Gas Canister, and leaves the rare earths behind as Rare
+Earth Oxide. It takes four Raw Monazite to fill one canister.
 
 <Recipe id="qmech:mineral_digesting/monazite" />
 
-Gas Canisters are steel bottles with a copper valve, made at the [Laboratory Workbench](laboratory_workbench.md). Full
-ones carry a brown band, the colour gas suppliers use for helium.
+Gas Canisters are steel bottles with a copper valve, made in the [Laboratory Workbench](laboratory_workbench.md). Full
+ones have a brown band on them, which is the colour gas suppliers use for helium.
 
 <RecipeFor id="qmech:gas_canister" />
 
-[Theory · Helium cooling and shielding](../theory/cooling.md)
+See also: [Helium cooling and shielding](../theory/cooling.md)

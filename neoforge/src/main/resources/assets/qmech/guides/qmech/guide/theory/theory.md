@@ -7,7 +7,8 @@ navigation:
 
 # Theory
 
-Every topic here is open from the start. Follow the link at the end of a topic to try it in the lab.
+This chapter explains the physics behind the machines. None of it is locked behind research, so you can read ahead
+whenever you like. Each topic ends with a link to the part of the lab where you can try it out.
 
 ## Power and cooling
 

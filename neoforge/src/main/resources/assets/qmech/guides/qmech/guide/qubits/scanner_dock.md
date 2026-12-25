@@ -8,39 +8,44 @@ item_ids:
   - qmech:scanner_dock
 ---
 
-# Scanner Dock
+# The Scanner Dock
 
-The Scanner Dock reloads a [Quantum Scanner](quantum_scanner.md) from a hopper or pipe and returns its empty
-[Qubit Cells](qubit_cell.md). The dock needs no FE.
+The Scanner Dock reloads a [Quantum Scanner](quantum_scanner.md) from a hopper or pipe and sends its empty
+[Qubit Cells](qubit_cell.md) back out. It doesn't need FE.
 
-[Theory · Ramsey sensing](../theory/scanner.md)
+See also: [Ramsey sensing](../theory/scanner.md)
 
 <ResearchLocked research="qmech:superposition">
 
-Put the scanner in the middle slot. Feed prepared |+⟩ cells into the left slot and take empty cells from the right
-in stacks of up to 16. Only you can move the scanner. The dock loads one cell per tick while the magazine has room.
-One more can wait in the input. Every 36 loaded cells give you a scan, up to seven scans.
+The scanner goes in the middle slot. Prepared |+⟩ cells go in the left slot, and empty cells come out of the right slot
+in stacks of up to 16. Only players can put the scanner in or take it out.
+
+While the magazine has room, the dock loads one cell per tick, and one more can wait in the input slot. Every 36 cells
+loaded is one scan, up to seven scans.
 
 ## Automatic refill
 
-Arrange these four blocks in a square, viewed from above. Point the hopper into the Qubit Generator.
+Set up these four blocks in a square (as seen from above), with the hopper pointing into the Qubit Generator:
 
 | Left | Right |
 |---|---|
 | Qubit Generator | Gate Station |
 | Hopper | Scanner Dock |
 
-1. Power the [Qubit Generator](qubit_generator.md) and [Gate Station](gate_station.md). Set the gate to **H**.
-2. In [Side Config](../getting_started/machine_configuration.md), turn **Eject** on for all three machines.
-   Set one item face on each to **Out**. The generator points to the gate, the gate to the dock, and the dock
-   to the hopper. Set each receiving face to **In** to keep cells moving in one direction.
-3. Put empty cells in the hopper for the first fill. After a trip, dock the scanner again. Its spent shells
-   go through the hopper, the generator prepares |0⟩ and the gate turns it into |+⟩.
-4. Take the scanner when **Scans ready** shows enough for your trip. Cells keep aging in the dock, so fill it
-   just before you leave.
+1. Power the [Qubit Generator](qubit_generator.md) and the [Gate Station](gate_station.md), and set the gate to **H**.
+2. In [Side Config](../getting_started/machine_configuration.md), turn **Eject** on for all three machines and set one
+   item face on each to **Out**: the generator's toward the gate, the gate's toward the dock, and the dock's toward the
+   hopper. Set each receiving face to **In** so the cells only go around one way.
+3. For the first fill, put empty cells in the hopper. After that, just dock the scanner when you get back from a trip.
+   Its spent cells go through the hopper, the generator prepares them in |0⟩, and the gate turns them into |+⟩.
+4. Take the scanner once **Scans ready** shows enough for your trip. Cells keep aging while they sit in the dock, so
+   it's best to fill it right before you leave.
 
-If the magazine is full of spent cells and the right slot fills up, make room for the empty cells to leave.
-The dock accepts any prepared state. Check the gate setting if the scanner reports the wrong state.
+If the magazine is full of spent cells and the right slot fills up, make some room so the empty cells can leave. The
+dock will accept cells in any prepared state, so if the scanner complains about the wrong state, check what the gate is
+set to.
+
+## Recipe
 
 <RecipeFor id="qmech:scanner_dock" />
 

@@ -8,31 +8,35 @@ item_ids:
   - qmech:single_photon_detector
 ---
 
-# Single-Photon Detector
+# The Single-Photon Detector
 
 <BlockImage id="qmech:single_photon_detector" scale="4" />
 
-Count photons at one output and record the result as Research Data.
+The Single-Photon Detector counts the photons coming out of one output and can record the result as Research Data.
 
-[Theory · The Mach–Zehnder interferometer](../theory/interferometers.md)
+See also: [The Mach–Zehnder interferometer](../theory/interferometers.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-Place the detector facing the incoming beam. Open it to see the number of photons sent by the laser, the
-number that hit this detector and its share of the total. When polarizers absorb photons, it also shows this
-detector's share of the photons that reached any detector.
+Place it facing the incoming beam. When you open it, it shows how many photons the laser has sent, how many hit this
+detector, and what share of the total that is. If polarizers are absorbing photons, it also shows this detector's share
+of the photons that made it to any detector.
 
-The second line says how well the polarizations of the last two beams to meet mark their paths (**which-path**), and
-whether every detector sees the beam through the same polarization (**eraser**), as the
-[Quantum Eraser](quantum_eraser.md) needs.
+The second line tells you how well the polarizations of the last two beams to meet mark their paths (**which-path**),
+and whether every detector sees the beam through the same polarization (**eraser**). The
+[Quantum Eraser](quantum_eraser.md) needs both.
 
-Its checklist shows the research this output can count toward. Press **Record** to take the output's run as
-Research Data for the [Mach–Zehnder experiment](mach_zehnder.md) or the [Quantum Eraser](quantum_eraser.md).
+Its checklist shows which research this output can count toward. Press **Record** to take the output's run as Research
+Data for the [Mach–Zehnder experiment](mach_zehnder.md) or the [Quantum Eraser](quantum_eraser.md).
 
-**Clear** resets every counter on this laser. Changing the optical layout, phase or wavelength also starts
-a new run. Counts stay with the laser when it runs out of power. Keep its chunk loaded to read them.
+**Clear** resets every counter on this laser. Changing the layout of the optics, the phase or the wavelength also
+starts a new run. If the laser runs out of power the counts stay with it, but its chunk needs to be loaded for you to
+read them.
 
-**Automation** — Let the beam run to collect samples. Press **Record** by hand before changing the setup.
+There's nothing to automate here. Let the beam run until you have enough samples, and press **Record** by hand before
+you change the setup.
+
+## Recipe
 
 <RecipeFor id="qmech:single_photon_detector" />
 

@@ -10,69 +10,75 @@ item_ids:
 
 # Research
 
-Run an experiment, press **Record** and put the Research Data in your [Research Station](research_station.md).
-For Photonic Power you'll need two records, one with bright light and one with dim light.
+Most of the mod is locked behind research, and research is done by actually running experiments. Once an experiment
+is running properly you press **Record**, which gives you Research Data, and put that in your
+[Research Station](research_station.md). Photonic Power, for example, needs two records: one taken with bright light
+and one with dim light.
 
-Each research you complete also shows in the **Quantum Mechanics** advancement tab, laid out as the research tree. The
-advancement stays as long as the research counts for you.
+Completed research also shows up in the **Quantum Mechanics** advancement tab, which is laid out like the research
+tree. You keep the advancement for as long as the research counts for you.
 
 ## Recording a run
 
-Open the Photoelectric Cell, Quantum Analyzer, Spin Detector, Measurement Chamber or Single-Photon Detector.
-The checklist shows which results count and what to do next. Use the row colour to diagnose a failed check.
+The Photoelectric Cell, Quantum Analyzer, Spin Detector, Measurement Chamber and Single-Photon Detector all have a
+checklist in their screen. It shows which results count toward research and what to do next. If a check fails, the
+colour of its row tells you why:
 
-- **Red, a setup fault:** the apparatus isn't the one the research asks for, such as a Which-Path Detector left in the
-  beam. Change what the row says.
-- **Gold, a weak signal:** the setup is right and the run has enough samples, but the effect is weaker than the research
-  needs, such as a dark port that isn't dark. Tune what the row says.
-- **Grey, too few samples:** the run hasn't counted enough yet, or its reading sits too close to the limit to tell from
-  bad luck. Keep it going.
+- **Red** means something is wrong with the setup. The apparatus isn't what the research asks for, for example a
+  Which-Path Detector was left in the beam. Change whatever the row says.
+- **Gold** means the signal is too weak. The setup is right and there are enough samples, but the effect isn't strong
+  enough, like a dark port that isn't completely dark. Adjust whatever the row says.
+- **Grey** means there aren't enough samples yet, or the reading is too close to the limit to rule out bad luck. Just
+  let it keep running.
 
-A correct setup almost never fails by bad luck. Hover over a row to see every check.
+A correct setup will pretty much never fail by bad luck. Hover over a row to see all of its checks.
 
-When a row says the run passes, press **Record**. You get **Research Data** holding the run's numbers, recorded in your
-name. Recording costs nothing.
+Once a row says the run passes, press **Record**. You get **Research Data** with the run's numbers in it, recorded in
+your name. Recording is free.
 
-## Counting the data
+## Turning data into research
 
-Put the Research Data into your [Research Station](research_station.md). It analyses the data and counts it toward each
-research it passes. Once a research has all its results, it is complete: you get a message, and the machines it unlocks
-can be made at your workbenches.
+Put the Research Data in your [Research Station](research_station.md). The station analyses it and counts it toward
+every research it passes. When a research has all the results it needs, it's complete. You'll get a message, and the
+machines it unlocks can now be made in your workbenches.
 
-Data counts only toward research you can work on now. The station hands back data that proves nothing new, such as a
-result for a research whose prerequisites you haven't completed. Record that run again later.
+Data only counts toward research you can currently work on. If the data doesn't prove anything new, for example a
+result for a research whose prerequisites you haven't done yet, the station gives it back. You'll have to record that
+run again later.
 
 ## Sharing research
 
-By default a station counts only data its owner recorded. To share a research you have completed, write a **Research Paper** about
-it at your station. Another player who studies the paper at their own station completes that research, as long as they
-have completed its prerequisites. Studying uses the paper up.
+By default a station only counts data its own owner recorded. To pass on a research you've finished, write a
+**Research Paper** about it at your station. Another player can study the paper at their own station to complete that
+research, as long as they've done its prerequisites. Studying a paper uses it up.
 
-A server can also share research for you. With research shared by team, an FTB Teams party researches together: what
-one member completes counts for all of them, and a station takes data any member recorded. The research belongs to the
-party, so a player who joins gets all of it and one who leaves keeps none. With research shared by server, everyone has
-the same research. The server's settings say which applies.
+Servers can also share research automatically. When research is shared by team, an FTB Teams party researches
+together. Anything one member completes counts for everyone, and a station accepts data from any member. The research
+belongs to the party, so someone who joins gets all of it, and someone who leaves keeps none of it. When research is
+shared by server, everyone has the same research. Which of these applies depends on the server's settings.
 
 ## Power and beamlines
 
-Work down this list. Each step opens the next experiment.
+Go through these in order, since each one unlocks the next experiment.
 
-1. [Photonic Power](../photoelectric/photoelectric_effect.md) opens the Photonic Generator, both solar cells
-   and the photon double-slit kit.
-2. [Beamed Power](../double_slit/double_slit.md) opens the Power Laser and Electron Gun.
-3. [Beam Control](../matter_waves/matter_waves.md) opens the atom beamline and the interferometer parts.
-   You can now follow either branch below.
+1. [Photonic Power](../photoelectric/photoelectric_effect.md) unlocks the Photonic Generator, both solar cells and the
+   parts for the photon double slit.
+2. [Beamed Power](../double_slit/double_slit.md) unlocks the Power Laser and the Electron Gun.
+3. [Beam Control](../matter_waves/matter_waves.md) unlocks the atom beamline and the interferometer parts. After this
+   you can go down either of the two branches below.
 
 ## Ore scanning
 
-1. [Qubit Control](../spin/stern_gerlach.md) opens Qubit Cells, the Qubit Generator, Gate Station and Measurement Chamber.
-2. [Quantum Sensing](../qubits/superposition.md) opens the Quantum Scanner, Scanner Dock, Bloch Viewer,
-   Qubit Storage, Cryocooler, Decoherence Shield and Niobium Cable.
+1. [Qubit Control](../spin/stern_gerlach.md) unlocks Qubit Cells, the Qubit Generator, the Gate Station and the
+   Measurement Chamber.
+2. [Quantum Sensing](../qubits/superposition.md) unlocks the Quantum Scanner, Scanner Dock, Bloch Viewer, Qubit
+   Storage, Cryocooler, Decoherence Shield and Niobium Cable.
 
 ## Optics
 
-1. [Polarization Control](../interferometry/mach_zehnder.md) opens the Polarizer and Wave Plate.
-2. [Path Erasure](../interferometry/quantum_eraser.md) completes the optics branch. There are no further recipes.
+1. [Polarization Control](../interferometry/mach_zehnder.md) unlocks the Polarizer and the Wave Plate.
+2. [Path Erasure](../interferometry/quantum_eraser.md) is the last research in the optics branch and doesn't unlock any
+   more recipes.
 
-If your server turns research gates off, you can use every recipe and read every setup immediately.
-The station still tracks progress.
+If the server has research gates turned off, every recipe and every setup in this manual is available straight away.
+The station still keeps track of progress.

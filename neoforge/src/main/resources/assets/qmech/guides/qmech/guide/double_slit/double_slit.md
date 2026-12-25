@@ -7,11 +7,11 @@ navigation:
 
 # Beamed Power: Double Slit
 
-Record the **photon double-slit experiment** twice, with and without a Which-Path Detector, to research
-Beamed Power. It unlocks the [Power Laser](../photoelectric/power_laser.md), which sends FE across a gap,
-and the Electron Gun.
+Beamed Power unlocks the [Power Laser](../photoelectric/power_laser.md), which sends FE across a gap, and the Electron
+Gun. To get it you record the **photon double-slit experiment** twice, once without a Which-Path Detector and once
+with one.
 
-[Theory · Double slits and matter waves](../theory/interference.md)
+See also: [Double slits and matter waves](../theory/interference.md)
 
 <ResearchLocked research="qmech:photoelectric_effect">
 
@@ -26,24 +26,25 @@ and the Electron Gun.
 </GameScene>
 
 1. Place a [Laser Emitter](laser_emitter.md) next to a generator.
-2. Place a [Slit Plate](slit_plate.md) right in front of it.
-3. Place a [Detection Screen](detection_screen.md) 8 blocks past the Slit Plate, with 7 blocks of air between them,
-   facing the laser.
+2. Place a [Slit Plate](slit_plate.md) directly in front of it.
+3. Place a [Detection Screen](detection_screen.md) 8 blocks past the Slit Plate, facing the laser, so there are 7
+   blocks of air in between.
 4. Place a [Quantum Analyzer](quantum_analyzer.md) next to the screen.
 
-The Laser Emitter's status should say "Screen 8 m behind the slits". Keep the laser at 650 nm and the Slit Plate as it
-comes: two slits 20 µm wide and 70 µm apart. The fringes on the screen are then 7.4 cm apart, wide enough to see.
+The Laser Emitter's status should now say "Screen 8 m behind the slits". Leave the laser at 650 nm and the Slit Plate
+on its default settings, which are two slits 20 µm wide and 70 µm apart. That gives fringes 7.4 cm apart on the
+screen, wide enough to see easily.
 
 ## The two runs
 
-**Fringes.** Let 500 photons hit the screen, which takes 25 seconds. Open the Analyzer: it shows the stripes and their
-visibility, close to 1. Record the run once its checklist says it passes.
+First, the fringes. Let 500 photons hit the screen, which takes 25 seconds, then open the Analyzer. It shows the
+stripes and their visibility, which should be close to 1. Record the run once the checklist says it passes.
 
-**No fringes.** Place a [Which-Path Detector](which_path_detector.md) between the Slit Plate and the screen, at full
-strength. A new run starts. After 500 hits the stripes are gone and the visibility is close to 0, while the previous run
-still shows in grey behind the new one. Record this run too.
+Then, no fringes. Put a [Which-Path Detector](which_path_detector.md) between the Slit Plate and the screen and set it
+to full strength. This starts a new run. After 500 hits the stripes are gone and the visibility is close to 0, with
+the previous run still showing in grey behind it. Record this run as well.
 
-Analyse both records at your Research Station. Try the Power Laser or use the Electron Gun for
+Analyse both records at your Research Station. After that you can try out the Power Laser, or use the Electron Gun for
 [Beam Control](../matter_waves/matter_waves.md).
 
 </ResearchLocked>

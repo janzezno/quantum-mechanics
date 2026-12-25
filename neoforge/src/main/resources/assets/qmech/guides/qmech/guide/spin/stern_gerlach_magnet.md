@@ -8,27 +8,34 @@ item_ids:
   - qmech:stern_gerlach_magnet
 ---
 
-# Stern–Gerlach Magnet
+# The Stern–Gerlach Magnet
 
 <BlockImage id="qmech:stern_gerlach_magnet" scale="4" />
 
-Split an atom beam into two or filter out one spin direction.
+The Stern–Gerlach Magnet splits an atom beam in two, or filters out one spin direction.
 
-[Theory · Spin and the Stern–Gerlach experiment](../theory/spin.md)
+See also: [Spin and the Stern–Gerlach experiment](../theory/spin.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-Place it in the beam with its gap along the beam: facing the oven or away from it. It needs no power.
+Place it in the beam so its gap runs along the beam, facing either toward the oven or away from it. It doesn't need
+power.
 
-- **Angle:** the field's direction across the beam, as seen from the oven, from 0° to 165° in steps of 15°. 0° is
-  vertical (z), 90° is horizontal (x), pointing to the right.
-- **Passes:** spin up, spin down or both beams. A magnet that passes one beam is a filter: it stops the atoms of the
-  other. The last magnet before a Spin Detector passes both beams, so the detector sees its two spots.
+## Settings
 
-A magnet measures even when it passes both beams. Put two magnets one after the other, and the second sees atoms whose
-spin the first has already set.
+- **Angle** is the direction of the field across the beam, as seen from the oven. It goes from 0° to 165° in steps of
+  15°. 0° is vertical (z) and 90° is horizontal (x), pointing to the right.
+- **Passes** can be spin up, spin down or both beams. A magnet that passes only one beam works as a filter and stops
+  the atoms in the other. The last magnet before a Spin Detector should pass both beams, so the detector gets its two
+  spots.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Keep in mind that a magnet measures the atoms even when it lets both beams through. If you put two magnets in a row,
+the second one sees atoms whose spin the first has already set.
+
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:stern_gerlach_magnet" />
 

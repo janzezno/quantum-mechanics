@@ -8,68 +8,72 @@ item_ids:
   - qmech:quantum_scanner
 ---
 
-# Quantum Scanner
+# The Quantum Scanner
 
 <ItemImage id="qmech:quantum_scanner" scale="4" />
 
-Find ore within 20 blocks and follow the needle toward it. Each scan spends 36 prepared
-[Qubit Cells](qubit_cell.md) and leaves the empty cells in the magazine.
+The Quantum Scanner is a handheld tool that tells you whether there's ore within 20 blocks of you, and points a needle
+toward it. Each scan uses up 36 prepared [Qubit Cells](qubit_cell.md) and leaves the empty cells behind in its
+magazine.
 
-[Theory · Ramsey sensing](../theory/scanner.md)
+See also: [Ramsey sensing](../theory/scanner.md)
 
 <ResearchLocked research="qmech:superposition">
 
 ## Using it
 
-1. Prepare |+⟩ cells, as [Qubits](qubits.md) shows: a Qubit Generator, then a Gate Station set to **H**.
-2. Sneak and use the scanner to open its screen, and pick the target.
-3. Press **Load**. The scanner takes the prepared cells from your inventory, up to 252 cells in all: seven scans. For
-   each cell it takes, it leaves a spent, empty cell in that slot while it still holds one.
-4. Use the scanner. It reads all round you, so it doesn't matter which way you face. Each scan spends exactly 36 cells.
-   If fewer prepared cells are loaded, it spends nothing and says so.
+1. Prepare some |+⟩ cells the way [Qubits](qubits.md) shows, with a Qubit Generator followed by a Gate Station set to
+   **H**.
+2. Sneak and use the scanner to open its screen, then pick a target.
+3. Press **Load**. The scanner takes the prepared cells from your inventory, up to 252 cells, which is seven scans. For
+   every cell it takes, it puts a spent empty cell back in that slot, as long as it still has spent cells to give.
+4. Use the scanner. It reads all around you, so it doesn't matter which way you're facing. Each scan uses exactly 36
+   cells. If there are fewer than that loaded, it doesn't use any and tells you so.
 
-**Unload** gives back the prepared cells, then the empty ones, as far as your inventory has room. Refill the empty
-cells at your Qubit Generator, or use a [Scanner Dock](scanner_dock.md) to refill the scanner automatically.
+**Unload** gives you back the prepared cells first and then the empty ones, as far as your inventory has room. Empty
+cells can be refilled at your Qubit Generator, or you can use a [Scanner Dock](scanner_dock.md) to refill the scanner
+automatically.
 
-A scan answers in plain words:
+The result of a scan is written out in plain words:
 
-- **Niobium Ore within 20 blocks**, above you, below you or level with you. The needle points the way.
-- **No Niobium Ore within 20 blocks** means the scan found none. Move on more than 20 blocks before you scan again.
-- **Can't tell: the cells have lost coherence**: your cells are too old. Load fresher cells.
-- **Can't read: the cells aren't in |+⟩**: you loaded cells in another state, such as |−⟩.
+- **Niobium Ore within 20 blocks** means it found some, and says whether it's above you, below you or level with you.
+  The needle points the way.
+- **No Niobium Ore within 20 blocks** means there's none in range. Move more than 20 blocks before you scan again.
+- **Can't tell: the cells have lost coherence** means your cells are too old. Load some fresher ones.
+- **Can't read: the cells aren't in |+⟩** means you loaded cells in some other state, like |−⟩.
 
-Hover over the reading on the scanner's screen for the numbers behind it.
+Hover over the reading on the scanner's screen to see the numbers behind it.
 
 ## Targets
 
-The scanner looks for one kind of ore at a time; pick it with the arrows on its screen. It knows every ore by its
-common tag: coal, copper, iron, gold, redstone, lapis, emerald, diamond, nether quartz and ancient debris, niobium and
-monazite, and other mods' ores such as osmium, tin or uranium when a mod in your pack adds them. Each counts its
-deepslate and nether forms too. A new scanner starts on niobium.
+The scanner looks for one kind of ore at a time, which you pick with the arrows on its screen. It recognizes ores by
+their common tag. That covers coal, copper, iron, gold, redstone, lapis, emerald, diamond, nether quartz, ancient
+debris, niobium and monazite, plus ores like osmium, tin or uranium if a mod in your pack adds them. Deepslate and
+nether variants count too. A new scanner starts out set to niobium.
 
-Coal, iron and copper lie within 20 blocks almost everywhere underground, so a scan for them nearly always finds some.
-The needle then points along the pull of every block in range together, usually towards the nearest or largest vein.
-Rare ores are where the scanner earns its cells.
+Coal, iron and copper are within 20 blocks almost anywhere underground, so scanning for them nearly always finds
+something. The needle then points along the combined pull of every block in range, which usually means toward the
+nearest or biggest vein. The scanner is really worth its cells when you're looking for rare ores.
 
 ## Homing in
 
-After a find, the needle points towards the ore, whether the ore lies level with you or deep below. Turn until it
-points straight ahead, and the ore lies in front of you, above, below or level as the scan said. The needle turns with you, but
-it remembers the direction from the spot where you scanned. Its bearing is good to about 30°. Scan again after
-moving to get a new bearing.
+After a find, the needle points toward the ore, whether it's level with you or far below. Turn until the needle points
+straight ahead, and the ore is in front of you, above, below or level, as the scan said. The needle turns as you turn,
+but it always shows the direction measured from the spot where you scanned. That direction is accurate to about 30°,
+so scan again after moving to get a fresh one.
 
-Walk about six blocks along the bearing and scan again. Expect three to five scans from the edge of the range.
-Take shorter steps when the reading says the ore is below you. If the needle points back the way you came,
-look for a vein beneath your last few steps. Ore above you works the same way.
+A good rhythm is to walk about six blocks in the needle's direction and scan again. From the edge of the range, it
+usually takes three to five scans. Take shorter steps if the reading says the ore is below you. If the needle suddenly
+points back the way you came, the vein is probably under your last few steps. Ore above you works the same way.
 
-Right above or below the ore the needle may swing wide: there is no direction left to show. After a scan that found
-nothing, it spins. Every vein in range pulls on the needle. Nearby blocks pull hardest, so it usually points
-toward the closest vein.
+When you're right above or below the ore, the needle may swing around wildly, because there's no horizontal direction
+left to show. After a scan that found nothing, it spins. Every vein in range pulls on the needle, but nearby blocks
+pull the hardest, so it usually points toward the closest one.
 
-## How often it finds ore
+## How reliable it is
 
-These times assume the default [coherence times](../theory/decoherence.md) in quiet plains. If your pack doubles T₂,
-the 10-minute row applies after 20 minutes.
+These numbers assume the default [coherence times](../theory/decoherence.md) in quiet plains. If your pack doubles T₂,
+the 10-minute row applies after 20 minutes instead.
 
 | Cells | A single ore block within 20 blocks | Over bare rock |
 |---|---|---|
@@ -77,15 +81,19 @@ the 10-minute row applies after 20 minutes.
 | 10 minutes warm | found about 1 scan in 2 | mostly "lost coherence" |
 | 20 minutes warm | found about 1 scan in 8 | mostly "lost coherence" |
 
-Over bare rock a scan claims ore that isn't there about once in 265 scans. The next scan shows it: a false find rarely
-repeats. A scan rarely says "none" when ore lies within range, even with warm cells: at most 3 scans in 100.
+Over bare rock, about one scan in 265 claims there's ore when there isn't. Scanning again sorts it out, since a false
+find rarely happens twice in a row. Going the other way, a scan almost never says "none" when there is ore in range,
+even with warm cells: at most 3 scans in 100.
 
-## Keep the cells fresh
+## Keeping the cells fresh
 
-A cell carried around in plains loses its coherence over about 20 minutes, just like one left warm in a Qubit
-Storage. After 20 minutes a scan mostly says the cells have lost coherence. Cells kept in a
+A cell you carry around in plains loses its coherence over about 20 minutes, the same as one left warm in a Qubit
+Storage. After 20 minutes, scans mostly come back saying the cells have lost coherence. Cells kept in a
 [Qubit Storage](qubit_storage.md) with a [Cryocooler](cryocooler.md) and a [Decoherence Shield](decoherence_shield.md)
-stay fresh for hours, so load them just before you set out. Cells in the scanner decohere at the spot where you stand.
+stay fresh for hours, so load them right before you head out. Once they're in the scanner, they decohere according to
+wherever you're standing.
+
+## Recipe
 
 <RecipeFor id="qmech:quantum_scanner" />
 

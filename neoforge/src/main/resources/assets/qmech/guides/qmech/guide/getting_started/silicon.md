@@ -12,9 +12,9 @@ item_ids:
 
 <ItemImage id="qmech:silicon" scale="3" />
 
-Silicon goes into most of the lab's electronics: the Photoelectric Cell, the Research Station, the Laser Emitter and
-more. The [Laboratory Workbench](laboratory_workbench.md) makes it the way industry does, by heating silica with
-carbon, which takes the oxygen away. Sand or quartz is the silica, coal or charcoal the carbon. Quartz gives twice as
-much.
+Silicon is used in most of the lab's electronics, like the Photoelectric Cell, the Research Station and the Laser
+Emitter. The [Laboratory Workbench](laboratory_workbench.md) makes it the same way it's made industrially, by heating
+silica with carbon so the carbon pulls the oxygen out. Sand or quartz works as the silica and coal or charcoal as the
+carbon. Quartz gives twice as much silicon.
 
 <RecipesFor id="qmech:silicon" />

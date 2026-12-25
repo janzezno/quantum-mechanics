@@ -8,23 +8,27 @@ item_ids:
   - qmech:polarizer
 ---
 
-# Polarizer
+# The Polarizer
 
 <BlockImage id="qmech:polarizer" scale="4" />
 
-Filter the beam by polarization. Use one on each output for [Path Erasure](quantum_eraser.md).
+The Polarizer filters a beam by its polarization. [Path Erasure](quantum_eraser.md) needs one on each output.
 
-[Theory · Polarization and the quantum eraser](../theory/polarization.md)
+See also: [Polarization and the quantum eraser](../theory/polarization.md)
 
 <ResearchLocked research="qmech:mach_zehnder">
 
-The laser's light is polarized vertically. Face the polarizer along the beam, then open it and step its axis from 0° to
-165° in steps of 15°. The angle is read looking at its front, clockwise from straight up. From behind, the same axis
-looks mirrored, so a polarizer turned around at 45° passes what one facing forward would pass at 135°.
+The laser's light starts out vertically polarized. Place the polarizer along the beam, open it, and set its axis
+anywhere from 0° to 165° in steps of 15°. The angle is measured looking at its front, clockwise from straight up.
+Seen from behind, the same axis is mirrored, so a polarizer turned around and set to 45° passes the same light as a
+forward-facing one at 135°.
 
-Photons it absorbs count as absorbed at every detector of the laser.
+Photons absorbed by a polarizer show up as absorbed on every detector of that laser.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:polarizer" />
 

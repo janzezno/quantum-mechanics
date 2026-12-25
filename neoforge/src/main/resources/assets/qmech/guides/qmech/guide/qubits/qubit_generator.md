@@ -8,23 +8,29 @@ item_ids:
   - qmech:qubit_generator
 ---
 
-# Qubit Generator
+# The Qubit Generator
 
 <BlockImage id="qmech:qubit_generator" scale="4" p:active="true" />
 
 The Qubit Generator prepares a qubit in the state |0⟩.
 
-[Theory · Qubits and gates](../theory/qubits.md)
+See also: [Qubits and gates](../theory/qubits.md)
 
 <ResearchLocked research="qmech:spin">
 
-Supply power and place a [Qubit Cell](qubit_cell.md) on the left. The machine uses 100 FE and moves the cell to the
-right. Take it to a [Gate Station](gate_station.md) to apply a gate.
+Give it power and put a [Qubit Cell](qubit_cell.md) in the left slot. It uses 100 FE to prepare the cell and moves it
+to the right slot. From there, take it to a [Gate Station](gate_station.md) to apply a gate.
 
-**A used cell loses its previous state.** Send it through again when you want to repeat a preparation from scratch.
+If you put in a used cell, whatever state it had before is wiped. That's also how you start a preparation over from
+scratch: just send the cell through again.
 
-**Automation** — Feed empty or used cells with a hopper. Set the face toward the hopper to **In** so prepared
-cells stay out of it. Set the face toward a Gate Station to **Out** and enable [Eject](../getting_started/machine_configuration.md).
+## Automation
+
+Empty or used cells can be fed in with a hopper. Set the face toward the hopper to **In** so prepared cells don't go
+back into it. Set the face toward a Gate Station to **Out** and turn on
+[Eject](../getting_started/machine_configuration.md).
+
+## Recipe
 
 <RecipeFor id="qmech:qubit_generator" />
 

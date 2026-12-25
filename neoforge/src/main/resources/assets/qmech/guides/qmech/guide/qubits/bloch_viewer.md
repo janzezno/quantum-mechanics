@@ -8,23 +8,25 @@ item_ids:
   - qmech:bloch_viewer
 ---
 
-# Bloch Viewer
+# The Bloch Viewer
 
 <BlockImage id="qmech:bloch_viewer" scale="4" p:active="true" />
 
-Plot the average state of a batch of identically prepared cells on a holographic sphere.
+The Bloch Viewer measures a batch of cells that were all prepared the same way, and plots their average state on a
+holographic sphere.
 
-[Theory · Superposition and measurement](../theory/measurement.md)
+See also: [Superposition and measurement](../theory/measurement.md)
 
 <ResearchLocked research="qmech:superposition">
 
-**Automation** — Feed prepared cells by hopper at 50 FE per cell. Collect measured cells below and return
-them to the Qubit Generator. Keep the space above the Viewer clear.
+It takes prepared cells from a hopper and uses 50 FE per cell. The measured cells come out the bottom, ready to go back
+to the Qubit Generator. Keep the space above the Viewer clear, since that's where the hologram goes.
 
-## Find |+⟩ on the sphere
+## Finding |+⟩ on the sphere
 
-Use the [Superposition experiment](superposition.md) hopper line with two changes. Replace the Measurement Chamber
-with a Bloch Viewer. Move the Basic Generator above it to the side of the Viewer so the hologram has room.
+Use the hopper line from the [Superposition experiment](superposition.md) with two changes: swap the Measurement
+Chamber for a Bloch Viewer, and move the Basic Generator that was above it to the Viewer's side so the hologram has
+room.
 
 <GameScene zoom="2" interactive={true}>
   <Block id="minecraft:chest" x="0" y="6" z="0" />
@@ -40,16 +42,19 @@ with a Bloch Viewer. Move the Basic Generator above it to the side of the Viewer
   <Block id="minecraft:chest" x="2" y="0" z="0" />
 </GameScene>
 
-1. Fuel both generators. Set the [Gate Station](gate_station.md) to **H** and put a chestful of cells at the top.
-2. Open the Viewer. It measures one cell along X, the next along Y, then Z, and repeats.
-   After three fresh cells the first estimate appears. Expect it to move a lot at first.
-3. Return the bottom chest's cells to the top several times. Watch the marker settle toward **+X** in the
-   display and above the block. Walk around the hologram to see it from the side.
+1. Fuel both generators, set the [Gate Station](gate_station.md) to **H**, and put a chest full of cells at the top.
+2. Open the Viewer. It measures one cell along X, the next along Y, the next along Z, and then starts over. The first
+   estimate shows up after three fresh cells, and it'll jump around a lot at first.
+3. Move the cells from the bottom chest back to the top a few times. The marker settles toward **+X**, both on the
+   screen and above the block. You can walk around the hologram to look at it from the side.
 
-Each measurement collapses its cell. Sending it straight back through the Viewer adds to **Not counted**.
-Pass it through the [Qubit Generator](qubit_generator.md) and the same gates again for a fresh sample.
+Each measurement collapses its cell, so sending a cell straight back through the Viewer just adds to **Not counted**.
+To get a fresh sample, run it through the [Qubit Generator](qubit_generator.md) and the same gates again.
 
-**Clear** before changing preparations. Try the identity gate **I** in place of H. The point should now approach **+Z**.
+Press **Clear** before you change what you're preparing. Try the identity gate **I** instead of H, for example, and
+the point should head toward **+Z** instead.
+
+## Recipe
 
 <RecipeFor id="qmech:bloch_viewer" />
 

@@ -23,11 +23,12 @@ item_ids:
   <ItemImage id="qmech:niobium_ingot" scale="3" />
 </Row>
 
-Niobium is a grey metal that turns superconducting when it is cold enough. The Slit Plate and the Electron Gun need it,
-and later the lab's qubits will too.
+Niobium is a grey metal that becomes a superconductor once it's cold enough. You'll need it for the Slit Plate and the
+Electron Gun, and later on for qubits as well.
 
-Its ore lies between Y −48 and Y 48 and is most common around Y 0, in stone and deepslate. Mining it gives Raw
-Niobium, more with Fortune. Smelt that into ingots, or use a blast furnace, which is twice as fast.
+The ore generates in stone and deepslate between Y −48 and Y 48, and is most common around Y 0. Mining it drops Raw
+Niobium, with more if you use Fortune. Smelt it into ingots in a furnace, or in a blast furnace if you want it twice as
+fast.
 
 <Recipe id="qmech:niobium_ingot_from_smelting_raw_niobium" />
 
@@ -39,11 +40,12 @@ Niobium, more with Fortune. Smelt that into ingots, or use a blast furnace, whic
   <ItemImage id="qmech:niobium_dust" scale="3" />
 </Row>
 
-Nine ingots or nine Raw Niobium pack into a block and come back out at a crafting table. Niobium carries the shared
-material tags, so storage and ore processing from other mods handle it. With Mekanism, the Enrichment Chamber turns one
-ore into two Niobium Dust, three Raw Niobium into four, and a Block of Raw Niobium into twelve. The Crusher grinds an
-ingot into dust. Smelt the dust into ingots.
+Nine ingots or nine Raw Niobium can be packed into a block, and unpacked again in a crafting table. Niobium uses the
+common material tags, so storage and ore processing from other mods will work with it.
+
+If you have Mekanism, the Enrichment Chamber turns one ore into two Niobium Dust, three Raw Niobium into four, and a
+Block of Raw Niobium into twelve. The Crusher grinds ingots into dust, and the dust smelts back into ingots.
 
 <Recipe id="qmech:niobium_block" />
 
-[Theory · Resistance and superconductivity](../theory/cables.md)
+See also: [Resistance and superconductivity](../theory/cables.md)

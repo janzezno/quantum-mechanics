@@ -8,30 +8,32 @@ navigation:
 
 # Solar cells and laser power
 
-A solar cell has a minimum photon energy called its **band gap**. In the generator model, photons below
-that energy pass through. The cell absorbs each photon above the gap, keeps the gap energy and loses the
-rest as heat.
+Every solar cell has a minimum photon energy it can use, called its **band gap**. In the generator's model, photons
+with less energy than that just pass through. Photons with more get absorbed, and the cell keeps the band gap's worth
+of energy from each one and loses the rest as heat.
 
 ## Why selenium goes on top
 
-Silicon's narrow gap of 1.12 eV catches much of the solar spectrum. Selenium's wider gap of 1.95 eV
-lets red and infrared light through but keeps more energy from each photon it catches.
+Silicon has a narrow gap of 1.12 eV, so it catches a lot of the sun's spectrum. Selenium's gap is wider, 1.95 eV. It
+lets red and infrared light through, but gets more energy out of each photon it does catch.
 
-With selenium on top, photons above the selenium gap deliver 1.95 eV each. The silicon underneath can still collect
-1.12 eV from many of the others. Reverse the stack and silicon absorbs every photon that selenium could use.
+With selenium on top, every photon above selenium's gap gives 1.95 eV, and the silicon underneath still collects
+1.12 eV from a lot of the photons that got through. Put them the other way round and the silicon absorbs every photon
+the selenium could have used.
 
-This ideal model gives silicon alone about 44 % of the incident power and the pair about 57 % under sunlight.
-Real cells have additional losses. The generator scales these ideal results to FE.
+In this ideal model, silicon alone turns about 44 % of the sunlight's power into electricity, and the pair together
+about 57 %. Real cells lose a bit more than that. The generator takes these ideal numbers and scales them to FE.
 
 ## Matching the laser
 
-A laser supplies one photon energy, E = hc/λ. Shorter wavelengths carry more energy. Compare two settings
-on a selenium receiver.
+A laser only has one photon energy, E = hc/λ, and shorter wavelengths carry more energy. Here's what that means for a
+selenium cell at two settings:
 
-- **630 nm** gives 1.97 eV per photon. Selenium keeps 1.95 eV, about 99 % of the light's energy.
-- **640 nm** gives 1.94 eV. Every photon passes through to the next cell.
+- At **630 nm** each photon has 1.97 eV. Selenium keeps 1.95 eV of it, which is about 99 % of the light's energy.
+- At **640 nm** each photon has 1.94 eV. That's just under the gap, so every photon goes straight through to the next
+  cell.
 
-The Power Laser spends half its input as heat before the beam even leaves the source. Even a perfectly
-matched receiver could only return half the FE put in. Sunlight supplies the generator's extra power.
+The Power Laser loses half its input as heat before the beam even leaves it. So even a perfectly matched receiver can
+only give back half the FE you put in. Any extra power a generator makes comes from sunlight.
 
-[Open Photonic Generator](../photoelectric/photonic_generator.md)
+To try this in the lab, see the [Photonic Generator](../photoelectric/photonic_generator.md).

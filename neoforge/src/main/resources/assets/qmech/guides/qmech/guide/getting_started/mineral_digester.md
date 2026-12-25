@@ -8,25 +8,29 @@ item_ids:
   - qmech:mineral_digester
 ---
 
-# Mineral Digester
+# The Mineral Digester
 
 <BlockImage id="qmech:mineral_digester" scale="4" />
 
-Process minerals for solar cells and cooling equipment. Each batch needs 20 FE/t for 10 seconds.
-A power cut or a full output pauses the batch.
+The Mineral Digester dissolves ores in hot acid to get at the materials used for solar cells and cooling. Each batch
+takes 10 seconds at 20 FE/t. It pauses if the power runs out or the output is full.
 
 | Input | Out 1 | Out 2 |
 |---|---|---|
 | 4 Raw Copper | 4 Copper Ingots | 1 [Selenium](selenium.md) |
 | 4 Raw Monazite and 1 [Gas Canister](monazite.md) | 2 Rare Earth Oxide | 1 Helium Canister |
 
-**Automation** — Feed minerals and empty canisters through an **In** face. They sort into separate slots.
-In [Side Config](machine_configuration.md), point **Out 1** and **Out 2** at separate chests and enable **Eject**.
-Use **Out** for a single pipe carrying both products.
+The digester runs hot. Just like a furnace, a running digester warms up the blocks around it, and that shortens the
+coherence of any qubits you keep nearby.
 
-The digester runs hot. Like a furnace, a running digester warms the blocks around it, which shortens the coherence of
-qubits kept nearby.
+## Automation
+
+Minerals and empty canisters both go in through an **In** face and get sorted into their own slots. In
+[Side Config](machine_configuration.md) you can point **Out 1** and **Out 2** at two different chests and turn on
+**Eject**, or use plain **Out** if one pipe should carry both products.
+
+## Recipe
 
 <RecipeFor id="qmech:mineral_digester" />
 
-[Theory · Helium cooling and shielding](../theory/cooling.md)
+See also: [Helium cooling and shielding](../theory/cooling.md)

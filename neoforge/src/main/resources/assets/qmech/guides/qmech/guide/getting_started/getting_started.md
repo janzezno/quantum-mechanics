@@ -9,23 +9,25 @@ item_ids:
 
 # Getting Started
 
-A lab needs power, a Laboratory Workbench to make its parts, and the materials the parts are made of. Everything in
-this chapter uses Overworld materials.
+Before you can do any experiments you'll need some power, a Laboratory Workbench to make parts with, and the materials
+those parts are made of. Everything in this chapter can be found in the Overworld.
 
-1. Craft a [Basic Generator](basic_generator.md) and feed it coal.
-2. Craft a [Laboratory Workbench](laboratory_workbench.md) and place it next to the generator, or run
-   [Copper Cable](copper_cable.md) from the generator to it.
-   Each machine's faces can be set to let items and power in, out or not at all: see
-   [Machine Configuration](machine_configuration.md).
-3. Make [silicon](silicon.md) from sand and coal at the workbench.
-4. Build a [Research Station](../research/research_station.md), then the
+A rough order to go in:
+
+1. Craft a [Basic Generator](basic_generator.md) and throw some coal in it.
+2. Craft a [Laboratory Workbench](laboratory_workbench.md) and put it next to the generator, or run some
+   [Copper Cable](copper_cable.md) between the two. You can choose which faces of a machine let items and power in or
+   out, see [Machine Configuration](machine_configuration.md).
+3. Make [silicon](silicon.md) out of sand and coal in the workbench.
+4. Build a [Research Station](../research/research_station.md) and then set up the
    [photoelectric experiment](../photoelectric/photoelectric_effect.md).
-5. Mine [niobium](niobium.md) on the way. The beamline parts that come after the first research need it.
-6. Mine [monazite](monazite.md) too, and crack it in a [Mineral Digester](mineral_digester.md) for rare earths and
-   helium. Cryogenics will need them.
+5. Pick up some [niobium](niobium.md) while you're mining. You'll need it for the beamline parts after the first
+   research.
+6. Grab [monazite](monazite.md) as well and crack it in a [Mineral Digester](mineral_digester.md) to get rare earths
+   and helium. These are used for cryogenics later on.
 
 ## Laboratory Tile
 
-A clean white block for the floors and walls of your lab. It does nothing else.
+A clean white block for building the floors and walls of your lab. It's purely decorative.
 
 <RecipeFor id="qmech:lab_tile" />

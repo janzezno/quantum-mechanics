@@ -8,24 +8,28 @@ item_ids:
   - qmech:which_path_detector
 ---
 
-# Which-Path Detector
+# The Which-Path Detector
 
 <BlockImage id="qmech:which_path_detector" scale="4" />
 
-A coil that marks each particle with the slit it went through.
+The Which-Path Detector is a coil that tags each particle with the slit it went through.
 
-[Theory · Double slits and matter waves](../theory/interference.md)
+See also: [Double slits and matter waves](../theory/interference.md)
 
 <ResearchLocked research="qmech:photoelectric_effect">
 
-Place it between the Slit Plate and the Detection Screen, lying along the beam. Before the slits there is only one path,
-so there it learns nothing. It needs no power.
+It goes between the Slit Plate and the Detection Screen, lying along the beam. In front of the slits there's only one
+path, so a detector there doesn't learn anything. It doesn't need power.
 
-- **Strength:** 0 to 100 %, from no marking to fully marked. Check the predicted visibility on the screen.
+Its one setting is **Strength**, from 0 to 100 %, which goes from not marking anything to marking every particle. The
+screen shows the visibility you can expect.
 
-Two detectors on one beam work together: the fringes keep only the visibility both of them leave.
+If you put two detectors on the same beam, they add up: the fringes only keep the visibility that both of them leave.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:which_path_detector" />
 

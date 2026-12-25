@@ -8,27 +8,30 @@ item_ids:
   - qmech:photoelectric_cell
 ---
 
-# Photoelectric Cell
+# The Photoelectric Cell
 
 <BlockImage id="qmech:photoelectric_cell" scale="4" />
 
-Face the cell toward a [Light Source](light_source.md) to collect Research Data for
-[Photonic Power](photoelectric_effect.md). It needs no FE.
+The Photoelectric Cell is the detector for the [Photonic Power](photoelectric_effect.md) experiment. Point it at a
+[Light Source](light_source.md) and it collects the data you need. It doesn't use any FE.
 
-**Automation** — The cell counts while the lamp runs. Press **Record** by hand before changing the lamp.
+## The GUI
 
-- **Light:** the filter and intensity of the light that reaches it.
-- **Photons and electrons:** how many photons have arrived in this run, and how many electrons the electrometer has
-  collected.
-- **Electrometer:** the voltage the collected electrons have built up. It climbs toward the stopping voltage and settles
-  there.
-- **Discharge:** empties the electrometer and starts a new run.
-- **Record:** gives you the run as Research Data.
-- **Checklist:** which Photonic Power results count.
+- **Light** is the filter and intensity of the light reaching the cell.
+- **Photons and electrons** count how many photons have arrived during this run and how many electrons the
+  electrometer has collected.
+- **Electrometer** is the voltage built up by the collected electrons. It climbs toward the stopping voltage and then
+  levels off.
+- **Discharge** empties the electrometer and starts a new run.
+- **Record** gives you the run as Research Data.
+- The **checklist** shows which Photonic Power results count.
 
-A run lasts until the light changes. It survives the chunk unloading and carries on where it left off, but breaking
-the cell ends it.
+A run keeps going until the light changes. It survives the chunk unloading and picks up where it left off, but breaking
+the cell ends it. The cell counts the whole time the lamp is on, so press **Record** by hand before you change the
+lamp's settings.
+
+## Recipe
 
 <RecipeFor id="qmech:photoelectric_cell" />
 
-[Theory · The photoelectric effect](../theory/photoelectric.md)
+See also: [The photoelectric effect](../theory/photoelectric.md)

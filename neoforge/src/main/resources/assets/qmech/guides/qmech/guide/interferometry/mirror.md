@@ -8,20 +8,24 @@ item_ids:
   - qmech:mirror
 ---
 
-# Mirror
+# The Mirror
 
 <BlockImage id="qmech:mirror" scale="4" />
 
-A mirror turns a horizontal beam through a right angle.
+The Mirror turns a horizontal beam by 90°.
 
-[Theory · The Mach–Zehnder interferometer](../theory/interferometers.md)
+See also: [The Mach–Zehnder interferometer](../theory/interferometers.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-The stripe on top shows the reflecting surface. Both sides work. Right-click to flip the diagonal.
-With the stripe running northwest to southeast, an eastbound beam turns south and a southbound beam turns east.
+The stripe on top shows which way the reflecting surface runs, and both sides of it reflect. Right-click to flip the
+diagonal. With the stripe running from northwest to southeast, a beam going east turns south and a beam going south
+turns east.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:mirror" />
 

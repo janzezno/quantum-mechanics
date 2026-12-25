@@ -8,10 +8,10 @@ navigation:
 
 # Path Erasure: Quantum Eraser
 
-Restore a dark output after marking one arm of the interferometer. The **quantum eraser** experiment
-finishes this research branch. It adds no new recipes.
+In the **quantum eraser** experiment you mark one arm of the interferometer so the dark output disappears, and then
+get the dark output back by erasing the mark. It's the last research in this branch and doesn't add any new recipes.
 
-[Theory · Polarization and the quantum eraser](../theory/polarization.md)
+See also: [Polarization and the quantum eraser](../theory/polarization.md)
 
 <ResearchLocked research="qmech:mach_zehnder">
 
@@ -32,27 +32,27 @@ finishes this research branch. It adds no new recipes.
   <Block id="qmech:single_photon_detector" x="4" y="0" z="6" p:facing="north" />
 </GameScene>
 
-1. Build the square on the [Interferometers](interferometers.md) page, with the Phase Shifter at 0°, but put each
-   [Single-Photon Detector](single_photon_detector.md) two blocks from the second splitter instead of one, still facing
-   it. Leave the block between them empty for now.
+1. Build the square from the [Interferometers](interferometers.md) page with the Phase Shifter at 0°, except put each
+   [Single-Photon Detector](single_photon_detector.md) two blocks away from the second splitter instead of one, still
+   facing it. Leave the block in between empty for now.
 2. Put a [Wave Plate](wave_plate.md) one block east of the Phase Shifter, facing west. Switch it to **half-wave** and
    set its axis to **45°**.
 
-## First result: the mark
+## First result: marking the path
 
-Power the laser and open either detector. It reads **which-path: 100% · eraser: off**, and its share settles near half,
-at any phase. After 500 photons, about 25 seconds, the first Path Erasure row of the checklist passes. Press
-**Record**.
+Power the laser and open either detector. It should read **which-path: 100% · eraser: off**, and its share settles at
+about half no matter what the phase is. After 500 photons, about 25 seconds, the first Path Erasure row on the
+checklist passes. Press **Record**.
 
-## Second result: the erasure
+## Second result: erasing the mark
 
-1. Put a [Polarizer](polarizer.md) in each empty block, facing the second splitter like the detectors.
+1. Put a [Polarizer](polarizer.md) in each of the empty blocks, facing the second splitter like the detectors.
 2. Set the eastern polarizer to **45°** and the southern one to **135°**. The detectors now read **eraser: on**.
-3. Half of the photons are absorbed, and the southern detector stays dark. Its share of the detected photons is 0%.
-4. After 500 detected photons, about 1,000 sent or 50 seconds, the second row passes. Press **Record** at the
+3. Half the photons get absorbed, and the southern detector stays dark, with 0% of the detected photons.
+4. After 500 detected photons, which is about 1,000 sent or 50 seconds, the second row passes. Press **Record** at the
    southern detector.
 
-Analyse both Research Data at your Research Station to complete Path Erasure. Then turn the eastern polarizer to
-135° and the southern one to 45°: now the eastern detector is the dark one.
+Analyse both Research Data at your Research Station to complete Path Erasure. If you then swap the polarizers, eastern
+to 135° and southern to 45°, the eastern detector becomes the dark one instead.
 
 </ResearchLocked>

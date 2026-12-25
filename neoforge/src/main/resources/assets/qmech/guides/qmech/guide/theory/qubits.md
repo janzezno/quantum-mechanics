@@ -8,30 +8,31 @@ navigation:
 
 # Qubits and gates
 
-A qubit has two possible answers to a measurement, just like the spin of a silver atom. Call those answers 0 and 1.
-The states that give them with certainty along Z are written **|0⟩** and **|1⟩**.
+A qubit has two possible answers when you measure it, the same as the spin of a silver atom. These answers are called
+0 and 1, and the states that give them for certain along Z are written **|0⟩** and **|1⟩**.
 
-A gate changes the state without measuring it. The Hadamard gate, written **H**, takes |0⟩ to **|+⟩**. This is a
-superposition. Measure along Z and either answer is equally likely.
-Measure along X and the result is |+⟩ with certainty for an ideal preparation.
+A gate changes the state without measuring it. The Hadamard gate, written **H**, turns |0⟩ into **|+⟩**, which is a
+superposition. If you measure |+⟩ along Z, both answers are equally likely. If you measure it along X, an ideal
+preparation gives |+⟩ every single time.
 
-A Qubit Cell carries one qubit. You can repeat a known preparation, but no machine can make an exact copy of
-an unknown quantum state.
+A Qubit Cell carries one qubit. You can repeat a preparation you know, but no machine can make an exact copy of a
+quantum state it doesn't know.
 
 ## What the gates do
 
-- **H** exchanges |0⟩ with |+⟩ and |1⟩ with |−⟩.
-- **X**, **Y** and **Z** turn the qubit by 180° about the corresponding axis. X swaps |0⟩ and |1⟩.
-- **Rx**, **Ry** and **Rz** let you choose how far to turn about each axis.
+- **H** swaps |0⟩ with |+⟩ and |1⟩ with |−⟩.
+- **X**, **Y** and **Z** turn the qubit 180° around their axis. X swaps |0⟩ and |1⟩.
+- **Rx**, **Ry** and **Rz** let you pick how far to turn around each axis.
 - **P** shifts the phase of |1⟩ relative to |0⟩. **S** shifts it by 90° and **T** by 45°.
-- **I** leaves the state unchanged.
+- **I** does nothing to the state.
 
-Try H, then Z, then H on |0⟩. Z changes |+⟩ to |−⟩. The final H turns that phase change into a bit flip, giving |1⟩.
+As an example, try H, then Z, then H on |0⟩. Z turns |+⟩ into |−⟩, and the last H turns that phase change into a bit
+flip, so you end up with |1⟩.
 
 ## Why apply H twice?
 
-Imagine flipping a coin to choose between |0⟩ and |1⟩, then applying H. Either starting state gives even odds along Z.
-But apply H to |+⟩ and the two contributions to |1⟩ cancel out. You get |0⟩ every time. This interference is what
-distinguishes a superposition from a random choice.
+Suppose you flipped a coin to pick between |0⟩ and |1⟩ and then applied H. Either way you'd get even odds along Z. But
+apply H to |+⟩ and the two contributions to |1⟩ cancel each other out, so you get |0⟩ every time. That interference is
+the difference between a superposition and a random choice.
 
-[Open Qubits](../qubits/qubits.md)
+To try this in the lab, see [Qubits](../qubits/qubits.md).

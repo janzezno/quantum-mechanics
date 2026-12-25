@@ -9,26 +9,32 @@ item_ids:
 
 # Laboratory Manual
 
-Generate FE from sunlight, send it across a gap and load a handheld scanner for an ore hunt.
-Hold **G** over any Quantum Mechanics item to open its page.
+This is the manual for Quantum Mechanics. Early on you'll be making FE from sunlight and sending it across gaps, and
+later loading qubits into a handheld scanner to hunt for ore. You can hold **G** over any item from the mod to jump to
+its page.
 
-## Build your first line
+## Your first line
 
-1. [Set up the lab](getting_started/getting_started.md) with a generator and a Laboratory Workbench.
-2. Run the two light tests for [Photonic Power](photoelectric/photoelectric_effect.md).
-   Press **Record** after each one and feed both records to your [Research Station](research/research_station.md).
-3. Put solar cells in a [Photonic Generator](photoelectric/photonic_generator.md).
-   Send its power through [cables](getting_started/copper_cable.md) or research [Beamed Power](double_slit/double_slit.md).
+1. [Set up your lab](getting_started/getting_started.md) with a generator and a Laboratory Workbench.
+2. Do the two light tests for [Photonic Power](photoelectric/photoelectric_effect.md). Press **Record** after each one
+   and put both records in a [Research Station](research/research_station.md).
+3. Put solar cells in a [Photonic Generator](photoelectric/photonic_generator.md). You can move its power with
+   [cables](getting_started/copper_cable.md), or research [Beamed Power](double_slit/double_slit.md) and send it as a
+   laser beam.
 
-## Choose a project
+## Where to go from there
 
-- **Find ore.** Follow the [research tree](research/research.md) to Quantum Sensing.
-  Build a [Scanner Dock](qubits/scanner_dock.md) to refill the [Quantum Scanner](qubits/quantum_scanner.md).
-- **Keep probes fresh.** Fit a [Qubit Storage](qubits/qubit_storage.md) with cooling and shielding.
-- **Steer light.** Build an [interferometer](interferometry/interferometers.md) and switch which detector lights up.
+- If you want to find ores, follow the [research tree](research/research.md) to Quantum Sensing. A
+  [Scanner Dock](qubits/scanner_dock.md) keeps the [Quantum Scanner](qubits/quantum_scanner.md) topped up.
+- Qubits go stale over time. A [Qubit Storage](qubits/qubit_storage.md) with cooling and shielding keeps them fresh for
+  longer.
+- If you'd rather play with light, build an [interferometer](interferometry/interferometers.md) and control which
+  detector the photons end up in.
 
-## Look things up
+## Reference
 
-[Machine Configuration](getting_started/machine_configuration.md) covers pipes, hoppers and automatic output.
-[Beamlines](beamline/beamlines.md) covers alignment and blocked paths.
-[Theory](theory/theory.md) explains the physics and stays open at every stage.
+[Machine Configuration](getting_started/machine_configuration.md) explains how to hook machines up to pipes and hoppers
+and how auto-output works. [Beamlines](beamline/beamlines.md) is about lining up beam parts and what blocks a beam.
+
+If you want to know what's actually going on, the [Theory](theory/theory.md) chapter explains the physics. It's never
+locked behind research.

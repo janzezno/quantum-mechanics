@@ -8,24 +8,27 @@ item_ids:
   - qmech:detection_screen
 ---
 
-# Detection Screen
+# The Detection Screen
 
 <BlockImage id="qmech:detection_screen" scale="4" />
 
-A phosphor screen, one metre wide, that lights up where each particle lands.
+The Detection Screen is a phosphor screen one metre wide that lights up wherever a particle lands on it.
 
-[Theory · Double slits and matter waves](../theory/interference.md)
+See also: [Double slits and matter waves](../theory/interference.md)
 
 <ResearchLocked research="qmech:photoelectric_effect">
 
-Place it at the end of the beam, facing the source. It needs no power. The hits build up dot by dot, and the pattern
-they make comes from the physics alone.
+Put it at the end of the beam, facing the source. It doesn't need power. Hits build up one dot at a time, and the
+pattern they end up making is purely down to the physics.
 
-The screen keeps one run: the hits of one setup. Changing anything about the beam, such as the wavelength, the slits,
-the distance or a detector, clears the screen and starts a new run. The screen also keeps the previous run, which the
-[Quantum Analyzer](quantum_analyzer.md) shows behind the new one.
+The screen holds one run, meaning all the hits from one setup. If you change anything about the beam, like the
+wavelength, the slits, the distance or a detector, the screen clears and a new run starts. It also remembers the
+previous run, which the [Quantum Analyzer](quantum_analyzer.md) shows behind the new one.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:detection_screen" />
 

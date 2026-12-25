@@ -8,32 +8,35 @@ item_ids:
   - qmech:laboratory_workbench
 ---
 
-# Laboratory Workbench
+# The Laboratory Workbench
 
 <BlockImage id="qmech:laboratory_workbench" scale="4" />
 
-Use the workbench to craft parts and machines. Put one recipe's ingredients anywhere in the nine input slots
-and supply FE. Most recipes take 10 seconds at 20 FE per tick. Each recipe in this manual
-shows its ingredients, time and power.
+The Laboratory Workbench is where almost every part and machine in the mod gets made. Put the ingredients for a recipe
+anywhere in its nine input slots and give it FE. Most recipes take 10 seconds at 20 FE per tick, and every recipe shown
+in this manual lists its ingredients, time and power.
 
-Some recipes need research. The workbench checks the research of the player who placed it, not of whoever has it open,
-so hoppers and pipes can feed it too. Until its owner completes the research, the recipe shows a cross over the arrow.
-Hover over the cross to see which research it needs.
+Some recipes are locked behind research. The workbench goes by the research of whoever placed it, not whoever has it
+open, which means hoppers and pipes can feed it too. Until the owner finishes the research, the recipe shows a cross
+over the arrow. Hover over the cross to see what research is missing.
 
 ## Automation
 
-Feed one recipe at a time through an **In** face. Set the face toward a chest to **Out**
-and turn on [Eject](machine_configuration.md).
+Feed it one recipe at a time through an **In** face, set the face pointing at your output chest to **Out**, and turn on
+[Eject](machine_configuration.md).
 
-For an AE2 Pattern Provider, set the face touching it to **In+Out** and turn **Eject** on.
-The provider sends ingredients and receives the result on that same face. Set other item faces to
-**In** or **Off** to keep the result from going elsewhere.
+With an AE2 Pattern Provider, set the face touching the provider to **In+Out** and turn **Eject** on. The provider
+sends the ingredients and gets the result back on that same face. Set the other item faces to **In** or **Off** so the
+result doesn't end up somewhere else.
 
-The workbench refuses the whole stack that would complete a recipe its owner has yet to unlock.
-Earlier deliveries stay in the grid. To see which research is missing, put the last ingredient in by hand
-and hover over the cross. Check for stray items too. The workbench accepts them, but they prevent a match.
+If the owner hasn't unlocked a recipe yet, the workbench refuses the whole stack that would complete it. Anything that
+was delivered before that stays in the grid. To find out which research is missing, put the last ingredient in by hand
+and hover over the cross. Also check for stray items: the workbench will accept them, but they stop the recipe from
+matching.
 
-Delivery order can matter. Two iron ingots and a glass pane already make a Mirror. If the owner
-has yet to unlock it, send the book first when automating a Research Station.
+The order things arrive in can matter. Two iron ingots and a glass pane are already a Mirror, so if the owner hasn't
+unlocked the Mirror yet, send the book first when you automate a Research Station recipe.
+
+## Recipe
 
 <RecipeFor id="qmech:laboratory_workbench" />

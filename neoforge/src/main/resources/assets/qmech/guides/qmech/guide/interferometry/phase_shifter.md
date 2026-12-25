@@ -8,20 +8,23 @@ item_ids:
   - qmech:phase_shifter
 ---
 
-# Phase Shifter
+# The Phase Shifter
 
 <BlockImage id="qmech:phase_shifter" scale="4" />
 
-Turn the dial to redirect photons between the two outputs of an interferometer.
+The Phase Shifter is the dial that decides which of an interferometer's two outputs the photons go to.
 
-[Theory · The Mach–Zehnder interferometer](../theory/interferometers.md)
+See also: [The Mach–Zehnder interferometer](../theory/interferometers.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-Face either end along the beam. Open the dial and use the minus and plus buttons to step from 0° to 345°
-in steps of 15°. Each change starts fresh counts when the laser next fires.
+Place it with either end along the beam. Open it and use the minus and plus buttons to set the phase anywhere from 0°
+to 345°, in steps of 15°. Every change resets the counts the next time the laser fires.
 
-This part runs without FE. Switch the beam at the [source](../beamline/beamlines.md).
+Like the other parts in the middle of a beamline, it runs without FE. The beam is switched at the
+[source](../beamline/beamlines.md).
+
+## Recipe
 
 <RecipeFor id="qmech:phase_shifter" />
 

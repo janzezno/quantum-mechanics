@@ -7,14 +7,15 @@ navigation:
 
 # Interferometers
 
-Route a laser around a square and switch between two detectors with a phase dial. Use this build for
-[Polarization Control](mach_zehnder.md) and adapt it for [Path Erasure](quantum_eraser.md).
+An interferometer sends a laser around a square and lets you switch which of two detectors the light ends up in by
+turning a phase dial. You build one for [Polarization Control](mach_zehnder.md), and then change it a bit for
+[Path Erasure](quantum_eraser.md).
 
-[Theory · The Mach–Zehnder interferometer](../theory/interferometers.md)
+See also: [The Mach–Zehnder interferometer](../theory/interferometers.md)
 
 <ResearchLocked research="qmech:matter_waves">
 
-## Build a square
+## Building the square
 
 <GameScene zoom="1.5" interactive={true}>
   <Block id="qmech:basic_generator" x="0" y="0" z="0" />
@@ -28,31 +29,35 @@ Route a laser around a square and switch between two detectors with a phase dial
   <Block id="qmech:single_photon_detector" x="4" y="0" z="5" p:facing="north" />
 </GameScene>
 
-1. Aim a [Laser Emitter](../double_slit/laser_emitter.md) east. Place a [Beam Splitter](beam_splitter.md)
-   immediately in front of it. This is the northwest corner of the square.
-2. Place a [Mirror](mirror.md) three blocks east of the splitter and another three blocks south of it.
-   Place a second splitter at the southeast corner, three blocks south of the eastern mirror.
-3. Look down from above. Right-click each mirror and splitter as needed so **all four stripes run northwest to southeast**.
-4. Put a [Phase Shifter](phase_shifter.md) one block east of the first splitter, facing west. Leave it at 0°.
-5. Put a [Single-Photon Detector](single_photon_detector.md) immediately east of the second splitter and another
-   immediately south of it. Both fronts must face that splitter. Power the laser.
+1. Point a [Laser Emitter](../double_slit/laser_emitter.md) east and place a [Beam Splitter](beam_splitter.md)
+   directly in front of it. This is the northwest corner of the square.
+2. Place a [Mirror](mirror.md) three blocks east of the splitter and another one three blocks south of it. Then place
+   a second splitter at the southeast corner, three blocks south of the eastern mirror.
+3. Look down at the setup from above. Right-click the mirrors and splitters until **all four stripes run from
+   northwest to southeast**.
+4. Put a [Phase Shifter](phase_shifter.md) one block east of the first splitter, facing west, and leave it at 0°.
+5. Put a [Single-Photon Detector](single_photon_detector.md) directly east of the second splitter and another one
+   directly south of it, both facing the splitter. Then power the laser.
 
-## Compare the outputs
+## Comparing the outputs
 
-To see the beams at the outputs, move both detectors one block farther from the second splitter, keeping them
-facing it. Leave the two gaps empty.
+If you want to actually see the beams at the outputs, move both detectors one block further away from the second
+splitter, still facing it, and leave the gaps empty.
 
-- At **0°** only the eastern gap lights up. Open the southern detector. The number sent climbs while its hits stay at zero.
-- Set the Phase Shifter to **90°**. Both beams look equally bright. Give the counters time to settle near half each.
-- At **180°** only the southern gap lights up. Now the eastern detector stays at zero hits.
+- At **0°** only the eastern gap lights up. If you open the southern detector, the number of photons sent keeps
+  climbing while its hits stay at zero.
+- At **90°** both beams look equally bright. Give the counters a bit of time and they settle at about half each.
+- At **180°** only the southern gap lights up, and now it's the eastern detector that gets zero hits.
 
-Record the dark port in the [Mach–Zehnder experiment](mach_zehnder.md) to complete **Polarization Control**.
+Recording that dark port is the [Mach–Zehnder experiment](mach_zehnder.md), which completes **Polarization Control**.
 
 ## If the counts stop
 
-Check the laser's status. Keep all paths level, with air or clear glass between parts. Follow each route for at
-most 32 blocks from the laser, including turns and the detector. Every output needs a detector, up to eight in all.
-A loop, a blocked or unloaded branch, or a backwards detector pauses the whole run. Use one laser per setup.
-The laser still draws power while it searches for a complete path.
+First check the laser's status. All the paths have to be level, with only air or clear glass between the parts. Each
+route can be at most 32 blocks long counted from the laser, including the turns and the detector. Every output needs a
+detector, up to eight in total.
+
+A loop, a branch that's blocked or unloaded, or a detector facing the wrong way pauses the whole run. Only use one
+laser per setup. Note that the laser keeps drawing power while it's looking for a complete path.
 
 </ResearchLocked>
