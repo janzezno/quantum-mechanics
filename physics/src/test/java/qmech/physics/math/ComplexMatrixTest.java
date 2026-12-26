@@ -48,6 +48,16 @@ class ComplexMatrixTest {
     }
 
     @Test
+    void conjugateKeepsTheShapeAndNegatesImaginaryParts() {
+        ComplexMatrix rect = ComplexMatrix.of(1, 2, new Complex(1, 1), new Complex(2, -3));
+        ComplexMatrix conjugate = rect.conjugate();
+        assertEquals(1, conjugate.rows());
+        assertEquals(2, conjugate.cols());
+        assertEquals(new Complex(1, -1), conjugate.get(0, 0));
+        assertEquals(new Complex(2, 3), conjugate.get(0, 1));
+    }
+
+    @Test
     void traceSumsTheDiagonal() {
         assertTrue(new Complex(-1, 3).approxEquals(A.trace(), EPS));
     }

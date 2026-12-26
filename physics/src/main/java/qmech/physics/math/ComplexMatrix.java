@@ -118,6 +118,15 @@ public final class ComplexMatrix {
         return new ComplexMatrix(cols, rows, outRe, outIm);
     }
 
+    /** {@code M*}, entry by entry. */
+    public ComplexMatrix conjugate() {
+        double[] outIm = new double[im.length];
+        for (int i = 0; i < im.length; i++) {
+            outIm[i] = -im[i];
+        }
+        return new ComplexMatrix(rows, cols, re.clone(), outIm);
+    }
+
     public Complex trace() {
         requireSquare();
         double sumRe = 0;

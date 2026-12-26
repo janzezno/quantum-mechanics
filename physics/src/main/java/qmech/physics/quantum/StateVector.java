@@ -122,18 +122,7 @@ public final class StateVector {
     }
 
     public StateVector applyControlled(Gate gate, int[] controls, int target) {
-        requireQubit(target);
-        int controlMask = 0;
-        for (int control : controls) {
-            requireQubit(control);
-            int bit = 1 << control;
-            if (control == target || (controlMask & bit) != 0) {
-                throw new IllegalArgumentException("Control and target qubits must all differ, got controls "
-                        + Arrays.toString(controls) + " and target " + target);
-            }
-            controlMask |= bit;
-        }
-        GateKernels.applySingle(re, im, target, controlMask, gate.matrix());
+        GateKernels.applySingle(re, im, target, GateKernels.controlMask(qubitCount, controls, target), gate.matrix());
         return this;
     }
 
@@ -150,11 +139,7 @@ public final class StateVector {
     }
 
     public StateVector swap(int a, int b) {
-        requireQubit(a);
-        requireQubit(b);
-        if (a == b) {
-            throw new IllegalArgumentException("SWAP needs two different qubits, got " + a + " twice");
-        }
+        GateKernels.requireTwoQubits(qubitCount, a, b);
         GateKernels.swap(re, im, a, b);
         return this;
     }
@@ -312,8 +297,6 @@ public final class StateVector {
     }
 
     private void requireQubit(int qubit) {
-        if (qubit < 0 || qubit >= qubitCount) {
-            throw new IndexOutOfBoundsException("Qubit " + qubit + " is outside a " + qubitCount + "-qubit register");
-        }
+        GateKernels.requireQubit(qubitCount, qubit);
     }
 }

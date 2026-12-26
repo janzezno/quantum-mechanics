@@ -8,7 +8,9 @@ Code: [`BlochVector`](../../physics/src/main/java/qmech/physics/quantum/BlochVec
 [`Gates`](../../physics/src/main/java/qmech/physics/quantum/Gates.java),
 [`MeasurementBasis`](../../physics/src/main/java/qmech/physics/quantum/MeasurementBasis.java),
 [`StateVector`](../../physics/src/main/java/qmech/physics/quantum/StateVector.java),
-[`GateKernels`](../../physics/src/main/java/qmech/physics/quantum/GateKernels.java).
+[`GateKernels`](../../physics/src/main/java/qmech/physics/quantum/GateKernels.java),
+[`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java),
+[`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java).
 
 ## The Bloch ball
 
@@ -113,3 +115,42 @@ out, gives its Bloch vector, which is shorter than 1 exactly when that qubit is 
 
 `StateVector` allows up to 30 qubits, the most whose index still fits an `int`. Memory doubles with every qubit, so the
 server config caps machines far lower: `maxQubits` is 16 by default (1 MiB) and at most 20 (16 MiB).
+
+## Bell states
+
+The four maximally entangled states of two qubits are
+
+$$|\Phi^\pm\rangle = \frac{|00\rangle \pm |11\rangle}{\sqrt2}, \qquad |\Psi^\pm\rangle = \frac{|01\rangle \pm |10\rangle}{\sqrt2}$$
+
+Each half on its own is maximally mixed (Bloch vector 0), yet the pair is pure. A Hadamard on qubit 0 followed by
+CNOT(0, 1) makes them from $|00\rangle$, $|01\rangle$, $|10\rangle$ and $|11\rangle$ (in that order, up to a global
+phase, with the index read as $2q_1 + q_0$). Running that circuit backwards and measuring both qubits in Z is a Bell
+measurement: the two bits name the Bell state.
+
+## Noisy registers
+
+A state vector holds only pure states. Once each qubit of an entangled pair decays on its own, the pair is mixed, so a
+noisy register keeps its full density matrix
+([`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java)): $4^n$ complex entries, up
+to 6 qubits (64 kB). Entry $\rho_{rc}$ sits at index $(r \ll n) \,|\, c$, so the row is the high half of the bits and
+the column the low half.
+
+- **Gates.** $\rho \to U\rho U^\dagger$ is $U$ acting on the row index and $U^*$ on the column index. Seen as a vector
+  of $4^n$ entries, that is two passes of the same stride kernel as a state vector, one on bit $k + n$ with $U$ and
+  one on bit $k$ with $U^*$. Controls shift the same way.
+- **Decay of one qubit.** The [decay law](decoherence.md#the-decay-law) of a single qubit is a linear map on 2×2
+  matrices. Writing $P = e^{-t/T_1}$, $C = e^{-t/T_2}$ and $p_0^{eq} = (1 + z_{eq})/2$:
+
+  $$m_{00} \to P\,m_{00} + (1 - P)\,p_0^{eq}\,(m_{00} + m_{11}), \qquad m_{01} \to C\,m_{01}$$
+
+  and $m_{11}$ likewise with $p_1^{eq} = 1 - p_0^{eq}$. On a register it acts on every 2×2 block of the decaying
+  qubit, $|a\rangle\langle b| \otimes$ (the rest), which is the channel $\Phi \otimes \mathrm{id}$. For a lone qubit it
+  is the Bloch equations exactly. It keeps the trace of every block, so the other qubits' reduced states don't change:
+  decay of one half of a pair sends nothing to the other half.
+- **Measurement.** The outcome probability is the sum of the diagonal entries with the qubit's bit set. Collapse keeps
+  the entries whose row and column both agree with the outcome and divides them by its probability. The draw is the
+  same as a state vector's, so for a pure state and one seed both give the same outcomes.
+
+A dephased $|\Phi^+\rangle$ shows the difference between entanglement and correlation. With its coherences gone it is
+$\tfrac12(|00\rangle\langle00| + |11\rangle\langle11|)$: Z outcomes still always agree, but X outcomes agree only half
+the time. A classical mixture like this can't violate a Bell inequality.

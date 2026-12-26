@@ -6,7 +6,7 @@ changing the code. The in-game Laboratory Manual covers how to *play* with the s
 
 | Page | What it covers |
 |---|---|
-| [Qubits](qubits.md) | The Bloch ball, gates, the Born rule and collapse, tomography, multi-qubit registers |
+| [Qubits](qubits.md) | The Bloch ball, gates, the Born rule and collapse, tomography, multi-qubit registers, Bell states, noisy registers |
 | [Randomness](randomness.md) | Seeded runs, why each draw has its own generator, why clients never see a state |
 | [Decoherence](decoherence.md) | T₁ and T₂, the thermal bath, the environment a qubit sees, cryocoolers and shields |
 | [Double slit](double-slit.md) | The Fraunhofer pattern, de Broglie wavelengths, exact binning, complementarity, the visibility fit |
@@ -39,7 +39,7 @@ positions, settings, temperatures), calls `:physics`, and applies the result.
 | Package | Contents |
 |---|---|
 | [`qmech.physics.math`](../../physics/src/main/java/qmech/physics/math) | Complex numbers, small dense matrices, the sine integral |
-| [`qmech.physics.quantum`](../../physics/src/main/java/qmech/physics/quantum) | Bloch vectors, gates, state vectors, decoherence, Stern–Gerlach, Ramsey sensing |
+| [`qmech.physics.quantum`](../../physics/src/main/java/qmech/physics/quantum) | Bloch vectors, gates, state vectors and density matrices, decoherence, Stern–Gerlach, Ramsey sensing |
 | [`qmech.physics.optics`](../../physics/src/main/java/qmech/physics/optics) | Slit patterns, optical modes, photoelectric effect, photovoltaics |
 | [`qmech.physics.thermal`](../../physics/src/main/java/qmech/physics/thermal) | Cryostat cooling and warming |
 | [`qmech.physics.electric`](../../physics/src/main/java/qmech/physics/electric) | Cable attenuation, superconducting lines, energy splitting |

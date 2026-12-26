@@ -1,5 +1,6 @@
 package qmech.physics.quantum;
 
+import java.util.Arrays;
 import qmech.physics.math.ComplexMatrix;
 
 /**
@@ -10,6 +11,36 @@ import qmech.physics.math.ComplexMatrix;
 final class GateKernels {
 
     private GateKernels() {
+    }
+
+    /** The bits of {@code controls}, checked against a register of {@code qubitCount} qubits and the target. */
+    static int controlMask(int qubitCount, int[] controls, int target) {
+        requireQubit(qubitCount, target);
+        int controlMask = 0;
+        for (int control : controls) {
+            requireQubit(qubitCount, control);
+            int bit = 1 << control;
+            if (control == target || (controlMask & bit) != 0) {
+                throw new IllegalArgumentException("Control and target qubits must all differ, got controls "
+                        + Arrays.toString(controls) + " and target " + target);
+            }
+            controlMask |= bit;
+        }
+        return controlMask;
+    }
+
+    static void requireQubit(int qubitCount, int qubit) {
+        if (qubit < 0 || qubit >= qubitCount) {
+            throw new IndexOutOfBoundsException("Qubit " + qubit + " is outside a " + qubitCount + "-qubit register");
+        }
+    }
+
+    static void requireTwoQubits(int qubitCount, int a, int b) {
+        requireQubit(qubitCount, a);
+        requireQubit(qubitCount, b);
+        if (a == b) {
+            throw new IllegalArgumentException("SWAP needs two different qubits, got " + a + " twice");
+        }
     }
 
     /** Applies {@code u} to {@code target} wherever every bit of {@code controlMask} is set; the mask excludes the target. */

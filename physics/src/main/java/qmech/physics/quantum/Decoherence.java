@@ -32,14 +32,28 @@ public record Decoherence(double t1, double t2, double equilibriumZ) {
     }
 
     public BlochVector evolve(BlochVector state, double seconds) {
-        if (!(seconds >= 0) || seconds == Double.POSITIVE_INFINITY) {
-            throw new IllegalArgumentException("Elapsed time is finite and not negative, got " + seconds + " s");
-        }
-        double coherence = Math.exp(-seconds / t2);
-        double population = Math.exp(-seconds / t1);
+        double coherence = coherence(seconds);
+        double population = population(seconds);
         // Written as a weighted mean so that an infinite T₁ (population = 1) returns z unchanged, bit for bit.
         double z = state.z() * population + equilibriumZ * (1 - population);
         return new BlochVector(state.x() * coherence, state.y() * coherence, z);
+    }
+
+    /** {@code e^(−t/T₂)}, the share of x and y left after {@code seconds}. */
+    double coherence(double seconds) {
+        return Math.exp(-requireElapsed(seconds) / t2);
+    }
+
+    /** {@code e^(−t/T₁)}, the share of {@code z − z_eq} left after {@code seconds}. */
+    double population(double seconds) {
+        return Math.exp(-requireElapsed(seconds) / t1);
+    }
+
+    private static double requireElapsed(double seconds) {
+        if (!(seconds >= 0) || seconds == Double.POSITIVE_INFINITY) {
+            throw new IllegalArgumentException("Elapsed time is finite and not negative, got " + seconds + " s");
+        }
+        return seconds;
     }
 
     /** {@code z_eq = tanh(hf / 2kT)}, from the Boltzmann ratio of the populations; Hz and K. */
