@@ -1,0 +1,119 @@
+package qmech.common.environment;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import qmech.common.multiblock.MultiblockPattern.Mismatch;
+import qmech.common.qubit.QubitEnclosureBlockEntity;
+import qmech.common.registries.QMBlockEntityTypes;
+
+/**
+ * The controller of a formed {@link DilutionRefrigeratorStructure}. While formed and powered it cools its interior along
+ * {@link Cryogenics#DILUTION}, and its casings shield the interior as a Decoherence Shield does. A broken structure or a
+ * power cut stops the circulation, and the interior warms.
+ */
+public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
+
+    public static final int CAPACITY = 20_000;
+    public static final int MAX_RECEIVE = 500;
+    public static final int ENERGY_PER_TICK = 100;
+    public static final int FORMATION_INTERVAL = SAMPLE_INTERVAL;
+
+    public static final int DATA_STATUS = QubitEnclosureBlockEntity.DATA_COUNT;
+    /** The block the structure needs at the first wrong position: its registry id plus one, 0 when formed. */
+    public static final int DATA_MISSING_BLOCK = DATA_STATUS + 1;
+    public static final int DATA_MISSING_X = DATA_STATUS + 2;
+    public static final int DATA_MISSING_Y = DATA_STATUS + 3;
+    public static final int DATA_MISSING_Z = DATA_STATUS + 4;
+    public static final int DATA_COUNT = DATA_STATUS + 5;
+
+    public static final int STATUS_UNFORMED = 0;
+    public static final int STATUS_STOPPED = 1;
+    public static final int STATUS_PRECOOLING = 2;
+    public static final int STATUS_DILUTING = 3;
+
+    @Nullable
+    private Mismatch mismatch;
+    private boolean formed;
+    private boolean running;
+    private int formationCooldown;
+
+    public DilutionRefrigeratorBlockEntity(BlockPos pos, BlockState state) {
+        super(QMBlockEntityTypes.DILUTION_REFRIGERATOR.get(), pos, state, CAPACITY, MAX_RECEIVE);
+    }
+
+    @Override
+    protected boolean tickMachine(ServerLevel level, BlockPos pos, BlockState state, boolean mayWork) {
+        if (--formationCooldown <= 0) {
+            formationCooldown = FORMATION_INTERVAL;
+            mismatch = DilutionRefrigeratorStructure.PATTERN.check(level, pos, facing());
+            formed = mismatch == null;
+        }
+        running = formed && mayWork && energy().getEnergyStored() >= ENERGY_PER_TICK;
+        if (running) {
+            energy().consume(ENERGY_PER_TICK);
+        }
+        super.tickMachine(level, pos, state, mayWork);
+        return running;
+    }
+
+    @Override
+    protected double temperatureAfter(ServerLevel level, double temperature, double ambient, double seconds) {
+        return Cryogenics.DILUTION.temperatureAfter(temperature, ambient, running, seconds);
+    }
+
+    @Override
+    protected boolean isShielded(ServerLevel level) {
+        return formed;
+    }
+
+    public boolean isFormed() {
+        return formed;
+    }
+
+    public boolean isRunning() {
+        return running;
+    }
+
+    @Nullable
+    public Mismatch mismatch() {
+        return mismatch;
+    }
+
+    public int status() {
+        if (!formed) {
+            return STATUS_UNFORMED;
+        }
+        if (!running) {
+            return STATUS_STOPPED;
+        }
+        return interior().temperature() > Cryogenics.CONDENSING_TEMPERATURE ? STATUS_PRECOOLING : STATUS_DILUTING;
+    }
+
+    @Override
+    protected int menuValue(int index) {
+        return switch (index) {
+            case DATA_STATUS -> status();
+            case DATA_MISSING_BLOCK -> mismatch == null ? 0 : BuiltInRegistries.BLOCK.getId(mismatch.expected().getBlock()) + 1;
+            case DATA_MISSING_X -> mismatch == null ? 0 : mismatch.pos().getX();
+            case DATA_MISSING_Y -> mismatch == null ? 0 : mismatch.pos().getY();
+            case DATA_MISSING_Z -> mismatch == null ? 0 : mismatch.pos().getZ();
+            default -> super.menuValue(index);
+        };
+    }
+
+    @Override
+    protected int menuValueCount() {
+        return DATA_COUNT;
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new DilutionRefrigeratorMenu(containerId, playerInventory, this);
+    }
+}

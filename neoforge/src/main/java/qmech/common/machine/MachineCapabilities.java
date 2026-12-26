@@ -26,6 +26,7 @@ public final class MachineCapabilities {
         registerMachine(event, QMBlockEntityTypes.QUBIT_STORAGE.get());
         registerMachine(event, QMBlockEntityTypes.SCANNER_DOCK.get());
         registerMachine(event, QMBlockEntityTypes.CRYOCOOLER.get());
+        registerMachine(event, QMBlockEntityTypes.DILUTION_REFRIGERATOR.get());
         registerMachine(event, QMBlockEntityTypes.PHOTONIC_GENERATOR.get());
         registerMachine(event, QMBlockEntityTypes.POWER_LASER.get());
     }

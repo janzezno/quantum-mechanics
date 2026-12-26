@@ -28,4 +28,22 @@ A shield is a can of mu-metal, an alloy that pulls magnetic field lines into its
 inside. Around that is a copper mesh that blocks electric fields. Inside the mu-metal there's another can made of
 niobium, which turns superconducting when it's cold and pushes out whatever field is left.
 
-To try this in the lab, see the [Cryocooler](../qubits/cryocooler.md).
+## Dilution
+
+Below about 1 K, a cryocooler has nothing left to give. A dilution refrigerator goes further with a mixture of the two
+helium isotopes. When it's cold enough, the mixture splits into two layers: almost pure helium-3 on top and helium-4
+below, with a little helium-3 dissolved in it. Pumping helium-3 out of the lower layer pulls more across the boundary,
+and like a liquid evaporating, each atom that crosses takes heat with it. That happens in the mixing chamber.
+
+The cooling power falls as T², and so does the heat the metal around it can hold. So the closer it gets, the slower it
+goes, and a running refrigerator closes the gap between T² and its base by about two thirds every 20 seconds.
+
+## Thermal photons
+
+Anything that couples two qubits, such as the wiring and resonators between them, holds photons just because it's
+warm. In a 5 GHz mode there are about 1,200 at room temperature, 16 at 4 K, 0.1 at 100 mK, and practically none at
+10 mK. Every stray photon can kick a qubit's phase in the middle of an operation that should entangle them. A single
+stored cell barely notices, but entangling needs millikelvin.
+
+To try this in the lab, see the [Cryocooler](../qubits/cryocooler.md) and the
+[Dilution Refrigerator](../qubits/dilution_refrigerator.md).

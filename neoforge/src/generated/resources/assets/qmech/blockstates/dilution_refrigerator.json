@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=east": {
+    "active=false,facing=east": {
       "model": "qmech:block/dilution_refrigerator",
       "y": 90
     },
-    "facing=north": {
+    "active=false,facing=north": {
       "model": "qmech:block/dilution_refrigerator"
     },
-    "facing=south": {
+    "active=false,facing=south": {
       "model": "qmech:block/dilution_refrigerator",
       "y": 180
     },
-    "facing=west": {
+    "active=false,facing=west": {
       "model": "qmech:block/dilution_refrigerator",
+      "y": 270
+    },
+    "active=true,facing=east": {
+      "model": "qmech:block/dilution_refrigerator_active",
+      "y": 90
+    },
+    "active=true,facing=north": {
+      "model": "qmech:block/dilution_refrigerator_active"
+    },
+    "active=true,facing=south": {
+      "model": "qmech:block/dilution_refrigerator_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "qmech:block/dilution_refrigerator_active",
       "y": 270
     }
   }

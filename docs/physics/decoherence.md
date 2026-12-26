@@ -118,6 +118,37 @@ A Decoherence Shield touching the storage lets in 1 % of the outside noise, ligh
 and superconducting shield gives at low frequencies. More shields do no more. A shield does nothing against radiation,
 which takes mass, not a magnetic shield.
 
+### Dilution
+
+The Dilution Refrigerator goes below the cryocooler's 4 K. Its built-in cryocooler first precools the mixing chamber
+along the curve above. Below 4.2 K, where helium boils, the ³He/⁴He mixture condenses and dilution takes over. ³He
+crossing from the concentrated phase into the dilute one takes up heat at a rate $\dot Q = a T^2$, and below 1 K the heat
+capacity of the metal around it is electronic, $C = \gamma T$. Then $\gamma T\,\dot T = -a(T^2 - T_{base}^2)$, so the
+square of the temperature relaxes exponentially:
+
+$$T(t)^2 = T_{base}^2 + (T_0^2 - T_{base}^2)\,e^{-t/\tau_{dil}}$$
+
+with $T_{base} = 10$ mK and $\tau_{dil} = 20$ s. From room temperature that gives 3.6 min of precooling, 130 mK after
+about 6 min and 20 mK after 7.3 min. Without power, or with the structure broken, it warms along the cryostat's warming
+curve. A formed cryostat shields its inside as a Decoherence Shield does.
+
+Code: [`DilutionCryostat`](../../physics/src/main/java/qmech/physics/thermal/DilutionCryostat.java),
+[`DilutionRefrigeratorBlockEntity`](../../neoforge/src/main/java/qmech/common/environment/DilutionRefrigeratorBlockEntity.java).
+
+### Thermal photons
+
+For a single qubit, 4 K is already cold: T₁ is 12 hours. Millikelvin matters for operations that couple two qubits.
+The coupler between them is an oscillator, and at temperature $T$ each of its modes holds the Bose–Einstein number of
+photons
+
+$$\bar n = \frac{1}{e^{hf/k_BT} - 1}$$
+
+At 5 GHz that is about 1,200 at 288 K, 16 at 4 K, 0.1 at 100 mK and $4 \cdot 10^{-11}$ at 10 mK. A thermal photon in the
+coupler shifts the qubits' phases at random during the operation. It is the same bath as T₁'s: a two-level system in
+it has $z_{eq} = 1/(2\bar n + 1)$.
+
+Code: [`ThermalPhotons`](../../physics/src/main/java/qmech/physics/thermal/ThermalPhotons.java).
+
 ## Lazy decay
 
 Decay depends only on elapsed time, and decaying for $a$ seconds then $b$ seconds equals decaying for $a + b$ seconds.

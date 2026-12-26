@@ -24,6 +24,7 @@ import qmech.common.beamline.WhichPathDetectorMenu;
 import qmech.common.energy.BasicGeneratorMenu;
 import qmech.common.energy.PhotonicGeneratorMenu;
 import qmech.common.environment.CryocoolerMenu;
+import qmech.common.environment.DilutionRefrigeratorMenu;
 import qmech.common.laboratory.LaboratoryWorkbenchMenu;
 import qmech.common.materials.MineralDigesterMenu;
 import qmech.common.qubit.BlochViewerMenu;
@@ -116,6 +117,9 @@ public final class QMMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<CryocoolerMenu>> CRYOCOOLER = MENU_TYPES.register("cryocooler",
             () -> IMenuTypeExtension.create(CryocoolerMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<DilutionRefrigeratorMenu>> DILUTION_REFRIGERATOR = MENU_TYPES.register("dilution_refrigerator",
+            () -> IMenuTypeExtension.create(DilutionRefrigeratorMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<PhotonicGeneratorMenu>> PHOTONIC_GENERATOR = MENU_TYPES.register("photonic_generator",
             () -> IMenuTypeExtension.create(PhotonicGeneratorMenu::new));

@@ -9,6 +9,7 @@ import qmech.common.machine.MachineBlock;
 import qmech.common.registries.QMBlocks;
 import qmech.physics.quantum.Environment;
 import qmech.physics.thermal.Cryostat;
+import qmech.physics.thermal.DilutionCryostat;
 
 /**
  * Cooling and shielding of an enclosure that holds qubits, such as the Qubit Storage. A running Cryocooler whose cold head
@@ -26,6 +27,13 @@ public final class Cryogenics {
     /** Once cooling stops, in seconds. */
     public static final double WARMING_TIME = 120;
     public static final Cryostat CRYOSTAT = new Cryostat(BASE_TEMPERATURE, COOLING_TIME, WARMING_TIME);
+    /** Where liquid helium boils, in K: below it the refrigerator's mixture condenses and dilution starts. */
+    public static final double CONDENSING_TEMPERATURE = 4.2;
+    /** The Dilution Refrigerator's base in K. */
+    public static final double DILUTION_BASE_TEMPERATURE = 0.01;
+    /** In seconds: from condensing, about 2⅓ min to 130 mK and 3⅔ min to 20 mK. */
+    public static final double DILUTION_TIME = 20;
+    public static final DilutionCryostat DILUTION = new DilutionCryostat(CRYOSTAT, CONDENSING_TEMPERATURE, DILUTION_BASE_TEMPERATURE, DILUTION_TIME);
     /** A hundredfold, what a mu-metal and superconducting shield gives at low frequencies. */
     public static final double SHIELD_TRANSMISSION = 0.01;
 

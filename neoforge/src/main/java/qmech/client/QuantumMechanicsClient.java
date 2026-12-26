@@ -26,6 +26,7 @@ import qmech.client.screen.BasicGeneratorScreen;
 import qmech.client.screen.BeamSourceScreen;
 import qmech.client.screen.BlochViewerScreen;
 import qmech.client.screen.CryocoolerScreen;
+import qmech.client.screen.DilutionRefrigeratorScreen;
 import qmech.client.screen.GateStationScreen;
 import qmech.client.screen.LaboratoryWorkbenchScreen;
 import qmech.client.screen.LightSourceScreen;
@@ -99,6 +100,7 @@ public class QuantumMechanicsClient {
         event.register(QMMenuTypes.QUBIT_STORAGE.get(), QubitStorageScreen::new);
         event.register(QMMenuTypes.SCANNER_DOCK.get(), ScannerDockScreen::new);
         event.register(QMMenuTypes.CRYOCOOLER.get(), CryocoolerScreen::new);
+        event.register(QMMenuTypes.DILUTION_REFRIGERATOR.get(), DilutionRefrigeratorScreen::new);
         event.register(QMMenuTypes.PHOTONIC_GENERATOR.get(), PhotonicGeneratorScreen::new);
         event.register(QMMenuTypes.POWER_LASER.get(), PowerLaserScreen::new);
         event.register(QMMenuTypes.QUANTUM_SCANNER.get(), QuantumScannerScreen::new);

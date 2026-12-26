@@ -1,0 +1,10 @@
+{
+  "parent": "qmech:block/orientable_glow",
+  "textures": {
+    "bottom": "qmech:block/cryostat_casing",
+    "front": "qmech:block/dilution_refrigerator_front_active",
+    "front_glow": "qmech:block/dilution_refrigerator_front_active_glow",
+    "side": "qmech:block/cryostat_casing",
+    "top": "qmech:block/cryostat_casing"
+  }
+}

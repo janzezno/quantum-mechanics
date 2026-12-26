@@ -13,7 +13,8 @@ item_ids:
 # The Dilution Refrigerator
 
 The Dilution Refrigerator is a 3 × 3 × 3 cryostat with one empty block in the middle. It's built from 24 Cryostat
-Casings, a Mixing Chamber, and the Dilution Refrigerator block itself, which acts as the controller.
+Casings, a Mixing Chamber, and the Dilution Refrigerator block itself, which acts as the controller. It cools nine
+Qubit Cells to 10 mK, cold enough for the thermal photons that spoil entangling to die out.
 
 See also: [Helium cooling and shielding](../theory/cooling.md)
 
@@ -35,6 +36,24 @@ First decide which side of the **3 × 3** base is the front. Then build it layer
 3. Cover the whole top layer with nine casings.
 
 The block in the centre has to stay empty. Anything in there, even a torch, breaks the structure.
+
+## Running it
+
+The controller needs 100 FE per tick. Once the structure is complete, its panel goes from **Not formed** to
+**Precooling**: the built-in [Cryocooler](cryocooler.md) takes the cryostat down toward 4 K. Below 4.2 K the helium
+mixture condenses and the panel shows **Diluting**. From room temperature the inside gets below 130 mK in about
+6 minutes, and to 20 mK in just over 7. If the panel says **Not formed**, hover over the status to see which block is
+wrong and where.
+
+The panel also shows **n̄**, the number of thermal photons in a 5 GHz mode at the temperature inside. That's about 16
+at 4 K and 0.1 at 100 mK. Anything that couples two qubits needs it far below one, which a Cryocooler alone can't do.
+
+The controller holds nine prepared [Qubit Cells](qubit_cell.md). Hoppers and pipes reach them through the controller
+the same way they reach a [Qubit Storage](qubit_storage.md). The formed cryostat shields its inside like a
+[Decoherence Shield](decoherence_shield.md), so in a quiet spot the cells keep T₂ for more than a day.
+
+Keep it powered. A power cut or a broken casing stops the circulation, and the inside warms past 1 K within a second.
+Once it's fixed, it has to dilute all over again.
 
 ## Parts
 

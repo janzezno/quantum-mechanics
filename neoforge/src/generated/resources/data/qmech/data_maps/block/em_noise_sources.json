@@ -660,6 +660,9 @@
     "qmech:cryocooler": {
       "noise": 1.0
     },
+    "qmech:dilution_refrigerator": {
+      "noise": 1.0
+    },
     "qmech:electron_gun": {
       "noise": 1.0
     },
