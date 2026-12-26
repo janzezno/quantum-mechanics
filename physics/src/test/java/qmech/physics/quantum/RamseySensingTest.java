@@ -341,4 +341,13 @@ class RamseySensingTest {
         }
         return new RamseySensing.Reading(SHOTS, plus[RamseySensing.STRENGTH_GROUP], plus[RamseySensing.CONTRAST_GROUP], plus[0], plus[1], plus[2]);
     }
+
+    @Test
+    void theDetectionThresholdHoldsUpToTheLargestBatch() {
+        // Exact tails in rational arithmetic.
+        assertEquals(580, RamseySensing.detectionThreshold(1074));
+        assertEquals(581, RamseySensing.detectionThreshold(1075));
+        assertEquals(1083, RamseySensing.detectionThreshold(2048));
+        assertEquals(2131, RamseySensing.detectionThreshold(4096));
+    }
 }

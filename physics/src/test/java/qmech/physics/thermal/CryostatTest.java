@@ -54,6 +54,28 @@ class CryostatTest {
     }
 
     @Test
+    void aPartlyCooledStretchCoolsForItsHeadSecondsThenWarmsForTheRest() {
+        double cooled = CRYOSTAT.temperatureAfter(AMBIENT, AMBIENT, 1, 0.5);
+        assertEquals(CRYOSTAT.temperatureAfter(cooled, AMBIENT, 0, 4.5), CRYOSTAT.temperatureAfterDuty(AMBIENT, AMBIENT, 0.5, 4.5), 1e-12);
+        assertEquals(CRYOSTAT.temperatureAfter(100, AMBIENT, 2, 1), CRYOSTAT.temperatureAfterDuty(100, AMBIENT, 2, 0), 1e-12);
+        assertEquals(CRYOSTAT.temperatureAfter(100, AMBIENT, 0, 3), CRYOSTAT.temperatureAfterDuty(100, AMBIENT, 0, 3), 1e-12);
+        assertEquals(123.4, CRYOSTAT.temperatureAfterDuty(123.4, AMBIENT, 0, 0));
+    }
+
+    @Test
+    void aHeadRunningOneTickInTwentyHoldsBetweenItsBaseAndTheSurroundings() {
+        double held = AMBIENT;
+        for (int i = 0; i < 20_000; i++) {
+            held = CRYOSTAT.temperatureAfterDuty(held, AMBIENT, 0.05, 0.95);
+        }
+        // Fixed point of T → a(1 − w) + w·b(1 − c) + w·c·T, with c = e^(−0.05/30) and w = e^(−0.95/120).
+        double c = Math.exp(-0.05 / 30);
+        double w = Math.exp(-0.95 / 120);
+        assertEquals((AMBIENT * (1 - w) + w * 4 * (1 - c)) / (1 - w * c), held, 1e-9);
+        assertTrue(held > 230 && held < 250, "held at " + held);
+    }
+
+    @Test
     void theTemperatureNeverOvershoots() {
         for (double seconds = 0; seconds <= 10_000; seconds += 7.3) {
             double cooled = CRYOSTAT.temperatureAfter(AMBIENT, AMBIENT, 1, seconds);
@@ -86,5 +108,7 @@ class CryostatTest {
         assertThrows(IllegalArgumentException.class, () -> CRYOSTAT.temperatureAfter(-3, 288, 1, 1));
         assertThrows(IllegalArgumentException.class, () -> CRYOSTAT.temperatureAfter(288, Double.NaN, 0, 1));
         assertThrows(IllegalArgumentException.class, () -> CRYOSTAT.temperatureAfter(288, 288, -1, 1));
+        assertThrows(IllegalArgumentException.class, () -> CRYOSTAT.temperatureAfterDuty(288, 288, -1, 1));
+        assertThrows(IllegalArgumentException.class, () -> CRYOSTAT.temperatureAfterDuty(288, 288, 1, Double.NaN));
     }
 }

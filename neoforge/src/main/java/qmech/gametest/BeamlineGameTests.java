@@ -248,6 +248,12 @@ public class BeamlineGameTests {
             helper.assertTrue(Arrays.equals(reloaded.histogram(), screen.histogram()), "histogram differs after loading");
             helper.assertTrue(Arrays.equals(reloaded.image(), screen.image()), "image differs after loading");
 
+            // A loaded copy carries on hit for hit as the run that was never saved.
+            DetectionScreenBlockEntity copy = (DetectionScreenBlockEntity) BlockEntity.loadStatic(pos, screen.getBlockState(), saved, level.registryAccess());
+            copy.receive(level, copy.setup(), 500);
+            screen.receive(level, screen.setup(), 500);
+            helper.assertTrue(Arrays.equals(copy.histogram(), screen.histogram()), "the loaded run carried on with other hits than the unsaved one");
+
             level.setBlockEntity(reloaded);
             laser.energy().setEnergy(TEN_SHOTS);
             int run = screen.run();

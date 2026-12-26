@@ -1,7 +1,5 @@
 package qmech.common.beamline;
 
-import java.util.SplittableRandom;
-import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -19,11 +17,13 @@ import qmech.QuantumMechanics;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.physics.optics.PhotoelectricCell;
 import qmech.physics.optics.PhotoelectricEffect;
+import qmech.physics.sim.ResumableRandom;
 
 /**
  * A Photoelectric Cell and the run its electrometer records. The anode settles at the stopping voltage {@code hf − φ}
  * (see {@link PhotoelectricCell}). A run is one {@link LightSetup}: new light, or Discharge, starts a run with a fresh
- * seed. A loaded run carries on from its photon count, so its electrons stay determined by the seed.
+ * seed. Its photons draw from one stream whose position is saved, so a loaded run carries on with exactly the electrons
+ * it would have had, and the same photons give the same electrons however they arrive.
  */
 public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuProvider {
 
@@ -46,7 +46,6 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
     public static final int DATA_MICROVOLTS = 6;
     public static final int DATA_COUNT = 7;
 
-    private static final long SEED_MIX = 0x9E3779B97F4A7C15L;
 
     private static final String TAG_SETUP = "setup";
     private static final String TAG_RUN = "run";
@@ -59,9 +58,8 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
     private LightSetup setup;
     private int run;
     private long seed;
+    private long draws;
     private PhotoelectricCell cell = newCell();
-    @Nullable
-    private RandomGenerator random;
     @Nullable
     private Long nextSeed;
     private final ContainerData menuData = new MenuData();
@@ -78,10 +76,9 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
         if (!light.equals(setup)) {
             startRun(level, light);
         }
-        if (random == null) {
-            random = new SplittableRandom(seed ^ (cell.photons() * SEED_MIX));
-        }
+        ResumableRandom random = new ResumableRandom(seed, draws);
         cell.illuminate(light.filter().sharedPhotonEnergiesEv(), photons, random);
+        draws = random.position();
         setChanged();
     }
 
@@ -100,8 +97,8 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
         run++;
         seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
         nextSeed = null;
+        draws = 0;
         cell = newCell();
-        random = null;
         setChanged();
     }
 
@@ -149,6 +146,7 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
         }
         tag.putInt(TAG_RUN, run);
         tag.putLong(TAG_SEED, seed);
+        tag.putLong(RunSeeds.TAG_DRAWS, draws);
         tag.putLong(TAG_PHOTONS, cell.photons());
         tag.putLong(TAG_ELECTRONS, cell.electrons());
         tag.putDouble(TAG_VOLTAGE, cell.voltage());
@@ -167,7 +165,10 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
             QuantumMechanics.LOGGER.warn("Discharging a Photoelectric Cell with an impossible saved run {}: {}", tag, e.getMessage());
             cell = newCell();
         }
-        random = null;
+        draws = tag.getLong(RunSeeds.TAG_DRAWS);
+        if (!tag.contains(RunSeeds.TAG_DRAWS)) {
+            seed = RunSeeds.legacySeed(seed, cell.photons());
+        }
     }
 
     private final class MenuData implements ContainerData {

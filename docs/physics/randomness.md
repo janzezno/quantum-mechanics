@@ -27,22 +27,25 @@ Chamber, a Bloch Viewer and a laser's interferometer each keep one. A run has on
 setup. When the setup changes (another wavelength, another magnet, another basis), or the player presses Clear, a new
 run starts with a new seed. So the counts of a run always come from one experiment, and a criterion can judge them.
 
-## Resuming from a count
+## Resuming a run
 
-A generator's internal state isn't saved. The world saves a run's seed and its counts, and the generator is derived
-from the seed and a count:
+The world saves a run's seed and its counts, never a generator object.
 
-```java
-new SplittableRandom(seed ^ (n * 0x9E3779B97F4A7C15L))
-```
+- The Measurement Chamber, the Bloch Viewer and a laser's interferometer run make one generator per draw, from the seed
+  and the index $n$ of the draw:
 
-(The constant is $2^{64}/\varphi$, the golden-ratio increment that `SplittableRandom` itself uses to spread seeds.)
+  ```java
+  new SplittableRandom(seed ^ (n * 0x9E3779B97F4A7C15L))
+  ```
 
-- The Measurement Chamber, the Bloch Viewer and a laser's interferometer run make one generator per draw, with $n$ the
-  index of the draw. Draw $n$ gives the same outcome whether or not the world was reloaded before it.
-- The Detection Screen, the Spin Detector and the Photoelectric Cell draw many outcomes per tick, so they keep one
-  generator, made with $n$ equal to the run's count of particles so far. It is made again after a reload, from the
-  saved count.
+  (The constant is $2^{64}/\varphi$, the golden-ratio increment that `SplittableRandom` itself uses to spread seeds.)
+  Draw $n$ gives the same outcome whether or not the world was reloaded before it.
+- The Detection Screen, the Spin Detector and the Photoelectric Cell use a varying number of random numbers per
+  particle, so each draws from one stream and saves how many numbers it has taken. `SplittableRandom` makes its $k$-th
+  number by mixing $\text{seed} + k\gamma$, so the stream can start again anywhere:
+  [`ResumableRandom`](../../physics/src/main/java/qmech/physics/sim/ResumableRandom.java) gives the same numbers as
+  `SplittableRandom` from the same seed, starting at a saved position. Each particle's outcome then depends only on the
+  seed and the particles before it, not on how many arrive per tick or when the world was saved.
 
 Either way a loaded run carries on, determined by its seed, with nothing replayed.
 

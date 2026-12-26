@@ -1,8 +1,6 @@
 package qmech.common.beamline;
 
 import java.util.Arrays;
-import java.util.SplittableRandom;
-import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -25,13 +23,14 @@ import qmech.physics.optics.BinnedPattern;
 import qmech.physics.optics.HitDistribution;
 import qmech.physics.optics.VisibilityEstimate;
 import qmech.physics.optics.VisibilityEstimator;
+import qmech.physics.sim.ResumableRandom;
 
 /**
  * A Detection Screen and the run it records. A run is one {@link BeamSetup}: a new setup clears the screen and starts a
  * run with a fresh seed. Each hit draws a bin from the Born-rule {@link HitDistribution} and a row uniformly.
  * <p>
  * The histogram and a {@link #BINS} × {@link #ROWS} image (up to 255 hits a pixel) are saved; the simulation is rebuilt
- * from the setup and the seed. The last run with hits before this one stays as the previous histogram, for the
+ * from the setup, the seed and the draws made from it. The last run with hits before this one stays as the previous histogram, for the
  * Analyzer. Clients get the image in the update tag and new hits every {@value #SYNC_INTERVAL} ticks, numbered so none
  * counts twice. Columns run left to right as seen from the source.
  */
@@ -42,7 +41,6 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     public static final double WIDTH_METRES = 1.0;
     public static final int SYNC_INTERVAL = 5;
     private static final int MAX_PENDING = 256;
-    private static final long SEED_MIX = 0x9E3779B97F4A7C15L;
 
     private static final String TAG_SETUP = "setup";
     private static final String TAG_RUN = "run";
@@ -57,6 +55,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     private int run;
     private long hits;
     private long seed;
+    private long draws;
     private final int[] histogram = new int[BINS];
     private final int[] previousHistogram = new int[BINS];
     private final byte[] image = new byte[BINS * ROWS];
@@ -65,8 +64,6 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     private BinnedPattern pattern;
     @Nullable
     private HitDistribution distribution;
-    @Nullable
-    private RandomGenerator random;
     @Nullable
     private Long nextSeed;
     private final int[] pending = new int[MAX_PENDING];
@@ -94,11 +91,13 @@ public class DetectionScreenBlockEntity extends BlockEntity {
             startRun(level, beam);
         }
         prepareSimulation();
+        ResumableRandom random = new ResumableRandom(seed, draws);
         for (int i = 0; i < count; i++) {
             int bin = distribution.sample(random);
             int row = random.nextInt(ROWS);
             record(level, bin, row);
         }
+        draws = random.position();
         if (count > 0) {
             level.playSound(null, worldPosition, QMSoundEvents.DETECTOR_CLICK.get(), SoundSource.BLOCKS, 1.0F, 0.9F + 0.2F * level.getRandom().nextFloat());
         }
@@ -124,11 +123,11 @@ public class DetectionScreenBlockEntity extends BlockEntity {
         hits = 0;
         seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
         nextSeed = null;
+        draws = 0;
         Arrays.fill(histogram, 0);
         Arrays.fill(image, (byte) 0);
         pattern = null;
         distribution = null;
-        random = null;
         pendingCount = 0;
         setChanged();
         level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -138,8 +137,6 @@ public class DetectionScreenBlockEntity extends BlockEntity {
         if (distribution == null && setup != null) {
             pattern = setup.experiment().pattern();
             distribution = HitDistribution.of(pattern.probabilities(setup.experiment().visibility()));
-            // A loaded run continues from its hit count, so its hits stay determined by the seed.
-            random = new SplittableRandom(seed ^ (hits * SEED_MIX));
         }
     }
 
@@ -244,6 +241,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         writeDisplay(tag);
         tag.putLong(TAG_SEED, seed);
+        tag.putLong(RunSeeds.TAG_DRAWS, draws);
         tag.putIntArray(TAG_HISTOGRAM, histogram);
         tag.putIntArray(TAG_PREVIOUS_HISTOGRAM, previousHistogram);
     }
@@ -259,12 +257,15 @@ public class DetectionScreenBlockEntity extends BlockEntity {
         }
         if (tag.contains(TAG_SEED)) {
             seed = tag.getLong(TAG_SEED);
+            draws = tag.getLong(RunSeeds.TAG_DRAWS);
+            if (!tag.contains(RunSeeds.TAG_DRAWS)) {
+                seed = RunSeeds.legacySeed(seed, hits);
+            }
             copyInto(tag.getIntArray(TAG_HISTOGRAM), histogram);
             copyInto(tag.getIntArray(TAG_PREVIOUS_HISTOGRAM), previousHistogram);
         }
         pattern = null;
         distribution = null;
-        random = null;
         imageVersion++;
     }
 

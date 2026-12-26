@@ -67,6 +67,7 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
         running = formed && mayWork && energy().getEnergyStored() >= ENERGY_PER_TICK;
         if (running) {
             energy().consume(ENERGY_PER_TICK);
+            recordCooling(level.getGameTime());
         }
         super.tickMachine(level, pos, state, mayWork);
         return running;
@@ -99,8 +100,8 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
     }
 
     @Override
-    protected double temperatureAfter(ServerLevel level, double temperature, double ambient, double seconds) {
-        return Cryogenics.DILUTION.temperatureAfter(temperature, ambient, running, seconds);
+    protected double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds) {
+        return Cryogenics.DILUTION.temperatureAfterDuty(temperature, ambient, headSeconds, idleSeconds);
     }
 
     @Override

@@ -39,6 +39,11 @@ public record DilutionCryostat(Cryostat precooler, double condensingTemperature,
         return Math.sqrt(base + (start * start - base) * Math.exp(-(seconds - condensing) / dilutionTime));
     }
 
+    /** After running for {@code runningSeconds} and standing for {@code idleSeconds} of one stretch, the running first. */
+    public double temperatureAfterDuty(double temperature, double ambient, double runningSeconds, double idleSeconds) {
+        return temperatureAfter(temperatureAfter(temperature, ambient, true, runningSeconds), ambient, false, idleSeconds);
+    }
+
     public double secondsToCondense(double temperature) {
         if (temperature <= condensingTemperature) {
             return 0;

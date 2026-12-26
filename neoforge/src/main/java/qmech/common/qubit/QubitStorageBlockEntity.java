@@ -20,8 +20,8 @@ public class QubitStorageBlockEntity extends QubitEnclosureBlockEntity {
     }
 
     @Override
-    protected double temperatureAfter(ServerLevel level, double temperature, double ambient, double seconds) {
-        return Cryogenics.CRYOSTAT.temperatureAfter(temperature, ambient, Cryogenics.coldHeads(level, worldPosition), seconds);
+    protected double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds) {
+        return Cryogenics.CRYOSTAT.temperatureAfterDuty(temperature, ambient, headSeconds, idleSeconds);
     }
 
     @Override

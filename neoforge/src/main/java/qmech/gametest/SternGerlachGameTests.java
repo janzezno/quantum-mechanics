@@ -237,13 +237,12 @@ public class SternGerlachGameTests {
                 helper.assertValueEqual(reloaded.count(outcome), detector.count(outcome), "atoms " + outcome);
             }
 
-            // Two copies of the saved run carry on identically: what follows depends on the seed and the count only.
-            SpinDetectorBlockEntity copy = load(helper, detector, saved);
+            // The loaded run carries on atom for atom as the one that was never saved.
             reloaded.receive(level, reloaded.setup(), 1_000);
-            copy.receive(level, copy.setup(), 1_000);
+            detector.receive(level, detector.setup(), 1_000);
             helper.assertValueEqual(reloaded.run(), detector.run(), "run after carrying on");
             for (Outcome outcome : Outcome.values()) {
-                helper.assertValueEqual(copy.count(outcome), reloaded.count(outcome), "atoms " + outcome + " of two loaded copies");
+                helper.assertValueEqual(reloaded.count(outcome), detector.count(outcome), "atoms " + outcome + " of the loaded and the unsaved run");
             }
 
             CompoundTag broken = saved.copy();

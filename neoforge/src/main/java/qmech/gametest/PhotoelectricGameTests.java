@@ -238,14 +238,12 @@ public class PhotoelectricGameTests {
             helper.assertValueEqual(reloaded.electrons(), cell.electrons(), "electrons");
             helper.assertValueEqual(reloaded.voltage(), cell.voltage(), "electrometer reading");
 
-            // Two copies of the saved run carry on identically: what follows depends on the seed and the count only.
-            BlockEntity twin = BlockEntity.loadStatic(helper.absolutePos(CELL), cell.getBlockState(), saved, level.registryAccess());
-            PhotoelectricCellBlockEntity copy = (PhotoelectricCellBlockEntity) twin;
+            // The loaded run carries on photon for photon as the one that was never saved.
             reloaded.receive(level, reloaded.setup(), 5_000);
-            copy.receive(level, copy.setup(), 5_000);
+            cell.receive(level, cell.setup(), 5_000);
             helper.assertValueEqual(reloaded.run(), cell.run(), "run after carrying on");
-            helper.assertValueEqual(copy.electrons(), reloaded.electrons(), "electrons of two loaded copies");
-            helper.assertValueEqual(copy.voltage(), reloaded.voltage(), "readings of two loaded copies");
+            helper.assertValueEqual(reloaded.electrons(), cell.electrons(), "electrons of the loaded and the unsaved run");
+            helper.assertValueEqual(reloaded.voltage(), cell.voltage(), "readings of the loaded and the unsaved run");
             helper.succeed();
         });
     }

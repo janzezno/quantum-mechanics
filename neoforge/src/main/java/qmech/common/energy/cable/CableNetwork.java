@@ -32,9 +32,10 @@ import qmech.physics.electric.SuperconductingLine;
  * Touching cables in loaded chunks and the blocks they connect to. Built by flood fill on first use, dropped by
  * {@link CableNetworks} whenever it could have changed, never saved. FE pushed in goes on at once, split evenly among the
  * connected blocks that take it ({@link EnergySplit}), times the transmission of the cheapest path from the entry cable to
- * the one beside the block ({@link CableLine}, {@link SuperconductingLine}). It takes in at most its lowest cable rating
- * per tick. Each connection keeps the fraction of a unit it was owed for the next delivery; nothing goes back to the face
- * that pushed it in.
+ * the one beside the block ({@link CableLine}, {@link SuperconductingLine}). A block touching the network on several faces
+ * takes through the one with the best path, since its faces may share one buffer. It takes in at most its lowest cable
+ * rating per tick, and never more than the blocks accept. Each connection keeps the fraction of a unit it was owed for the
+ * next delivery; nothing goes back to the face that pushed it in.
  */
 final class CableNetwork {
 
@@ -47,6 +48,8 @@ final class CableNetwork {
     private final double[] attenuation;
     private final int[][] neighbours;
     private final Connection[] connections;
+    /** How many distinct blocks the connections lead to. */
+    private final int blocks;
     /** The index in {@link #runs} of each cable's superconducting run, or -1 for a cable that has none. */
     private final int[] runOf;
     private final CableReading.Cooling[] runs;
@@ -66,12 +69,13 @@ final class CableNetwork {
     private CableReading.Flow lastFlow;
 
     private CableNetwork(long[] cables, Long2IntOpenHashMap nodeByPos, double[] attenuation, int[][] neighbours, Connection[] connections,
-            int[] runOf, CableReading.Cooling[] runs, LongSet chunks, int rating) {
+            int blocks, int[] runOf, CableReading.Cooling[] runs, LongSet chunks, int rating) {
         this.cables = cables;
         this.nodeByPos = nodeByPos;
         this.attenuation = attenuation;
         this.neighbours = neighbours;
         this.connections = connections;
+        this.blocks = blocks;
         this.runOf = runOf;
         this.runs = runs;
         this.chunks = chunks;
@@ -111,6 +115,7 @@ final class CableNetwork {
         double[] attenuation = new double[count];
         int[][] neighbours = new int[count][];
         List<Connection> connections = new ArrayList<>();
+        Long2IntOpenHashMap blockByPos = new Long2IntOpenHashMap();
         LongSet chunks = new LongOpenHashSet();
         int rating = Integer.MAX_VALUE;
         for (int node = 0; node < count; node++) {
@@ -128,7 +133,8 @@ final class CableNetwork {
                 if (neighbour >= 0) {
                     adjacent.add(neighbour);
                 } else if (state.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction))) {
-                    connections.add(new Connection(node, direction,
+                    int block = blockByPos.computeIfAbsent(neighbourPos.asLong(), key -> blockByPos.size());
+                    connections.add(new Connection(node, direction, block,
                             BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, neighbourPos, direction.getOpposite())));
                 }
             }
@@ -143,8 +149,8 @@ final class CableNetwork {
                 runs.add(cool(level, cables, states, neighbours, attenuation, runOf, node, cable, runs.size()));
             }
         }
-        return new CableNetwork(cables.toLongArray(), nodeByPos, attenuation, neighbours, connections.toArray(Connection[]::new), runOf,
-                runs.toArray(CableReading.Cooling[]::new), chunks, rating);
+        return new CableNetwork(cables.toLongArray(), nodeByPos, attenuation, neighbours, connections.toArray(Connection[]::new), blockByPos.size(),
+                runOf, runs.toArray(CableReading.Cooling[]::new), chunks, rating);
     }
 
     /**
@@ -230,6 +236,8 @@ final class CableNetwork {
         double[] transmissions = transmissionsFrom(entryNode);
         IEnergyStorage[] targets = new IEnergyStorage[connections.length];
         double[] needs = new double[connections.length];
+        int[] chosen = new int[blocks];
+        Arrays.fill(chosen, -1);
         for (int i = 0; i < connections.length; i++) {
             Connection connection = connections[i];
             if (connection.node == entryNode && connection.side == from || transmissions[i] <= 0) {
@@ -245,6 +253,15 @@ final class CableNetwork {
             if (wants <= 0) {
                 continue;
             }
+            int other = chosen[connection.block];
+            if (other >= 0) {
+                if (transmissions[other] >= transmissions[i]) {
+                    continue;
+                }
+                targets[other] = null;
+                needs[other] = 0;
+            }
+            chosen[connection.block] = i;
             targets[i] = target;
             // A block that takes all of it may have the whole budget. One that takes less gets what makes exactly its
             // FE arrive, the fraction owed included.
@@ -252,13 +269,18 @@ final class CableNetwork {
         }
         double[] shares = EnergySplit.share(budget, needs);
         double total = Arrays.stream(shares).sum();
-        int taken = Math.min(budget, (int) Math.floor(total + 1e-9));
-        if (simulate || taken <= 0) {
-            return Math.max(taken, 0);
+        if (!(total > 0)) {
+            return 0;
+        }
+        // Rounded down, but never to nothing: the fractions owed would otherwise leave a last unit that never arrives.
+        int taken = Math.max(1, Math.min(budget, (int) Math.floor(total + 1e-9)));
+        if (simulate) {
+            return taken;
         }
 
         double scale = taken / total;
         double lost = 0;
+        double unsent = 0;
         transferring = true;
         try {
             for (int i = 0; i < connections.length; i++) {
@@ -270,15 +292,21 @@ final class CableNetwork {
                 double arriving = sent * transmissions[i] + connection.owed;
                 int whole = (int) Math.floor(arriving);
                 int accepted = whole > 0 ? targets[i].receiveEnergy(whole, false) : 0;
-                connection.owed = arriving - whole;
-                lost += sent * (1 - transmissions[i]) + (whole - accepted);
+                // A block that takes less than it said (one buffer behind several ports) leaves the rest at the source.
+                int refused = whole - accepted;
+                double kept = Math.min(sent, refused / transmissions[i]);
+                connection.owed = arriving - whole + refused - kept * transmissions[i];
+                lost += (sent - kept) * (1 - transmissions[i]);
+                unsent += kept;
             }
         } finally {
             transferring = false;
         }
-        takenThisTick += taken;
-        record(now, taken, lost);
-        return taken;
+        int drawn = (int) Math.ceil(taken - unsent - 1e-9);
+        lost += drawn - (taken - unsent);
+        takenThisTick += drawn;
+        record(now, drawn, lost);
+        return drawn;
     }
 
     CableReading reading(long now, BlockPos pos) {
@@ -357,12 +385,15 @@ final class CableNetwork {
     private static final class Connection {
         private final int node;
         private final Direction side;
+        /** The block it leads to, numbered within the network. */
+        private final int block;
         private final BlockCapabilityCache<IEnergyStorage, Direction> cache;
         private double owed;
 
-        private Connection(int node, Direction side, BlockCapabilityCache<IEnergyStorage, Direction> cache) {
+        private Connection(int node, Direction side, int block, BlockCapabilityCache<IEnergyStorage, Direction> cache) {
             this.node = node;
             this.side = side;
+            this.block = block;
             this.cache = cache;
         }
     }

@@ -24,8 +24,8 @@ import qmech.physics.quantum.Environment;
  * environment when it comes in, its time inside at the interior when it leaves, and every {@value #SAMPLE_INTERVAL} ticks a
  * changed interior settles every cell at the old one, so each stretch is charged where it was spent to within one interval.
  * <p>
- * The interior temperature is saved and moved along by {@link #temperatureAfter}; {@link #isShielded} keeps out most noise.
- * Neither goes with a cell taken out.
+ * The interior temperature is saved and moved along by {@link #temperatureAfter} with the cooling recorded since the last
+ * sample ({@link #recordCooling}); {@link #isShielded} keeps out most noise. Neither goes with a cell taken out.
  */
 public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
 
@@ -57,6 +57,10 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
     private double interiorTemperature = Double.NaN;
     /** The tick {@link #interiorTemperature} belongs to; {@link #NOT_YET} since loading, so unloaded time doesn't count. */
     private long temperatureTime = NOT_YET;
+    /** Cold-head ticks since {@link #temperatureTime}, summed over the heads, and the ticks in which at least one ran. */
+    private long headTicks;
+    private long cooledTicks;
+    private long lastCooledTick = NOT_YET;
 
     protected QubitEnclosureBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity, int maxReceive) {
         super(type, pos, state, capacity, maxReceive, 0, SLOTS);
@@ -71,22 +75,40 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
         return false;
     }
 
-    /** The interior temperature {@code seconds} after it was {@code temperature}, cooled as it is now for the whole interval. */
-    protected abstract double temperatureAfter(ServerLevel level, double temperature, double ambient, double seconds);
+    /**
+     * The interior temperature after a stretch that began at {@code temperature}, in which cold heads cooled it for
+     * {@code headSeconds} in all and none did for {@code idleSeconds}.
+     */
+    protected abstract double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds);
+
+    /** One cold head cooled the interior in tick {@code now}. Each head calls it once per tick it runs. */
+    public void recordCooling(long now) {
+        headTicks++;
+        if (now != lastCooledTick) {
+            lastCooledTick = now;
+            cooledTicks++;
+        }
+    }
 
     protected abstract boolean isShielded(ServerLevel level);
 
     private Environment interiorEnvironment(ServerLevel level) {
         Environment ambient = Environments.sample(level, worldPosition);
         long now = level.getGameTime();
+        if (now == temperatureTime) {
+            return Cryogenics.interior(ambient, interiorTemperature, isShielded(level));
+        }
         double before = interiorTemperature;
         if (Double.isNaN(interiorTemperature)) {
             interiorTemperature = ambient.temperature();
         } else if (temperatureTime != NOT_YET && now > temperatureTime) {
-            // Cooled as now for the whole interval: right to within one sample interval.
-            interiorTemperature = temperatureAfter(level, interiorTemperature, ambient.temperature(), (now - temperatureTime) / 20.0);
+            // A head that ticks after the sample counts toward the next one, so a stretch may show one tick too many.
+            long idleTicks = Math.max(0, now - temperatureTime - cooledTicks);
+            interiorTemperature = temperatureAfter(interiorTemperature, ambient.temperature(), headTicks / 20.0, idleTicks / 20.0);
         }
         temperatureTime = now;
+        headTicks = 0;
+        cooledTicks = 0;
         if (Double.compare(before, interiorTemperature) != 0) {
             setChanged();
         }
@@ -183,6 +205,8 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
         double saved = tag.contains(TAG_INTERIOR_TEMPERATURE) ? tag.getDouble(TAG_INTERIOR_TEMPERATURE) : Double.NaN;
         interiorTemperature = saved >= 0 && saved < Double.POSITIVE_INFINITY ? saved : Double.NaN;
         temperatureTime = NOT_YET;
+        headTicks = 0;
+        cooledTicks = 0;
         interior = null;
         // Loaded cells were inside all along: their time since their stamp is charged at the interior when it is
         // first settled.

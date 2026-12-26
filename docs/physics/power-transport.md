@@ -54,4 +54,10 @@ FE pushed into a network goes on at once to the connected blocks that take it, s
 leaves over is split evenly among the rest. If the needs add up to less than the amount, every need is met and the rest
 stays. The network takes in at most its rating per tick, the lowest rating of its cables.
 
+A block that touches the network on several faces counts once, through its cheapest path, since its faces usually
+share one store. If a block takes less than it said it would, as two ports of one multiblock can, the network takes in
+only what went on, so no FE disappears.
+
 FE comes in whole units, so each connection keeps the fraction of a unit it was owed and adds it to its next delivery.
+When the needs add up to less than one unit the network still takes one, so the last unit a block has room for always
+arrives.

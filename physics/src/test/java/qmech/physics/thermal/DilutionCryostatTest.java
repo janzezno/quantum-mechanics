@@ -22,6 +22,15 @@ class DilutionCryostatTest {
     }
 
     @Test
+    void aPartlyPoweredStretchRunsForItsRunningSecondsThenWarms() {
+        double ran = FRIDGE.temperatureAfter(1, AMBIENT, true, 0.25);
+        assertEquals(FRIDGE.temperatureAfter(ran, AMBIENT, false, 0.25), FRIDGE.temperatureAfterDuty(1, AMBIENT, 0.25, 0.25), 1e-12);
+        assertEquals(FRIDGE.temperatureAfter(AMBIENT, AMBIENT, true, 7), FRIDGE.temperatureAfterDuty(AMBIENT, AMBIENT, 7, 0), 1e-12);
+        assertEquals(FRIDGE.temperatureAfter(0.5, AMBIENT, false, 7), FRIDGE.temperatureAfterDuty(0.5, AMBIENT, 0, 7), 1e-12);
+        assertThrows(IllegalArgumentException.class, () -> FRIDGE.temperatureAfterDuty(1, AMBIENT, 1, -1));
+    }
+
+    @Test
     void itReachesTheCondensingPointWhenThePrecoolerDoes() {
         assertEquals(4.2, FRIDGE.temperatureAfter(AMBIENT, AMBIENT, true, CONDENSING_TIME), 1e-9);
         assertEquals(CONDENSING_TIME, FRIDGE.secondsToCondense(AMBIENT), 1e-9);

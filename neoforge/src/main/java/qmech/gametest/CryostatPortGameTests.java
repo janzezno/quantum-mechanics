@@ -130,6 +130,64 @@ public final class CryostatPortGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17)
+    public static void aPortBetweenTwoControllersOpensTheOneItIsLinkedTo(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.SOUTH);
+        BlockPos port = CORE.north();
+        helper.setBlock(port, QMBlocks.CRYOSTAT_PORT.get());
+        helper.setBlock(port.north(2), QMBlocks.DILUTION_REFRIGERATOR.get());
+        helper.runAfterDelay(LAG, () -> {
+            helper.assertTrue(fridge.isFormed() && energy(helper, port) != null, "the port isn't linked to the formed refrigerator");
+            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            player.moveTo(helper.absoluteVec(Vec3.atCenterOf(port.east(2))));
+            use(helper, player, port);
+            helper.assertTrue(player.containerMenu instanceof DilutionRefrigeratorMenu, "using the port opened no panel");
+            DilutionRefrigeratorMenu menu = (DilutionRefrigeratorMenu) player.containerMenu;
+            helper.assertValueEqual(menu.status(), fridge.status(), "status on the panel the port opened");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17)
+    public static void aCasingTwoRefrigeratorsCouldClaimOpensTheFormedOne(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.SOUTH);
+        helper.setBlock(CORE.north(3), QMBlocks.DILUTION_REFRIGERATOR.get());
+        helper.runAfterDelay(LAG, () -> {
+            helper.assertTrue(fridge.isFormed(), "the refrigerator didn't form");
+            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            player.moveTo(helper.absoluteVec(Vec3.atCenterOf(CORE.north().east(2))));
+            use(helper, player, CORE.north());
+            helper.assertTrue(player.containerMenu instanceof DilutionRefrigeratorMenu, "using the casing opened no panel");
+            DilutionRefrigeratorMenu menu = (DilutionRefrigeratorMenu) player.containerMenu;
+            helper.assertValueEqual(menu.status(), fridge.status(), "status on the panel the casing opened");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17)
+    public static void twoPortsOnOneCableTakeOnlyWhatTheRefrigeratorHasRoomFor(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.NORTH);
+        BlockPos lower = CORE.east();
+        BlockPos upper = CORE.east().above();
+        helper.setBlock(lower, QMBlocks.CRYOSTAT_PORT.get());
+        helper.setBlock(upper, QMBlocks.CRYOSTAT_PORT.get());
+        helper.runAfterDelay(LAG, () -> {
+            ServerLevel level = helper.getLevel();
+            for (BlockPos cable : new BlockPos[] {lower.east(), upper.east()}) {
+                BlockPos absolute = helper.absolutePos(cable);
+                level.setBlock(absolute, Block.updateFromNeighbourShapes(QMBlocks.COPPER_CABLE.get().defaultBlockState(), level, absolute), Block.UPDATE_ALL);
+            }
+            helper.assertTrue(connectsWest(helper, lower.east()) && connectsWest(helper, upper.east()), "the cables don't reach both ports");
+            fridge.energy().setEnergy(DilutionRefrigeratorBlockEntity.CAPACITY - 10);
+            IEnergyStorage entry = level.getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(upper.east()), Direction.UP);
+            int received = entry.receiveEnergy(40, false);
+            // 10 FE of room, plus the copper's loss and the fraction of a unit each port is owed.
+            helper.assertTrue(received <= 12, received + " FE taken for 10 FE of room behind two ports");
+            helper.assertTrue(fridge.energy().getEnergyStored() >= DilutionRefrigeratorBlockEntity.CAPACITY - 1, "the refrigerator wasn't filled");
+            helper.succeed();
+        });
+    }
+
     private static void use(GameTestHelper helper, ServerPlayer player, BlockPos pos) {
         BlockPos absolute = helper.absolutePos(pos);
         BlockState state = helper.getLevel().getBlockState(absolute);
@@ -138,6 +196,10 @@ public final class CryostatPortGameTests {
 
     private static boolean connectsEast(GameTestHelper helper, BlockPos cable) {
         return helper.getBlockState(cable).getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(Direction.EAST));
+    }
+
+    private static boolean connectsWest(GameTestHelper helper, BlockPos cable) {
+        return helper.getBlockState(cable).getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(Direction.WEST));
     }
 
     private static ItemStack cell(GameTestHelper helper) {

@@ -118,9 +118,12 @@ public final class DilutionRefrigeratorGameTests {
                 helper.runAfterDelay(2 * LAG, () -> {
                     helper.assertValueEqual(fridge.status(), DilutionRefrigeratorBlockEntity.STATUS_DILUTING, "status once repaired");
                     helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_MISSING_BLOCK), 0, "missing block once repaired");
-                    double cooling = fridge.interior().temperature();
-                    helper.assertTrue(cooling < warmed, "once repaired it cools again: " + warmed + " K, then " + cooling + " K");
-                    helper.succeed();
+                    double repaired = fridge.interior().temperature();
+                    helper.runAfterDelay(2 * DilutionRefrigeratorBlockEntity.SAMPLE_INTERVAL, () -> {
+                        double cooling = fridge.interior().temperature();
+                        helper.assertTrue(cooling < repaired, "once repaired it cools again: " + repaired + " K, then " + cooling + " K");
+                        helper.succeed();
+                    });
                 });
             });
         });
@@ -289,5 +292,23 @@ public final class DilutionRefrigeratorGameTests {
         CompoundTag saved = fridge.saveWithoutMetadata(helper.getLevel().registryAccess());
         saved.putDouble("interior_temperature", temperature);
         fridge.loadWithComponents(saved, helper.getLevel().registryAccess());
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17, timeoutTicks = 300)
+    public static void halfPowerCoolsAsMuchWhicheverTickItArrives(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity a = build(helper, new BlockPos(4, 2, 8), Direction.NORTH);
+        DilutionRefrigeratorBlockEntity b = build(helper, new BlockPos(12, 2, 8), Direction.NORTH);
+        a.energy().setEnergy(0);
+        b.energy().setEnergy(50);
+        helper.onEachTick(() -> {
+            a.energy().receiveEnergy(50, false);
+            b.energy().receiveEnergy(50, false);
+        });
+        helper.runAfterDelay(200, () -> {
+            double first = a.interior().temperature();
+            double second = b.interior().temperature();
+            helper.assertTrue(Math.abs(first - second) < 6, "200 ticks at 50 FE/t, half a tick apart: " + first + " K and " + second + " K");
+            helper.succeed();
+        });
     }
 }

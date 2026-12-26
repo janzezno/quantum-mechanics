@@ -1,8 +1,6 @@
 package qmech.common.beamline;
 
 import java.util.Arrays;
-import java.util.SplittableRandom;
-import java.util.random.RandomGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -20,11 +18,13 @@ import qmech.QuantumMechanics;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.physics.quantum.SternGerlachSequence;
 import qmech.physics.quantum.SternGerlachSequence.Outcome;
+import qmech.physics.sim.ResumableRandom;
 
 /**
  * A Spin Detector and the Stern–Gerlach run it records. Each atom is simulated from the run's seeded generator
  * ({@link SternGerlachSequence#sendAtom}). A run is one {@link SpinSetup}: new magnets, or Clear, start a run with a
- * fresh seed. A loaded run carries on from its atom count, so its atoms stay determined by the seed.
+ * fresh seed. Its atoms draw from one stream whose position is saved, so a loaded run carries on with exactly the atoms
+ * it would have had.
  */
 public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider {
 
@@ -39,7 +39,6 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
     public static final int DATA_MAGNETS = DATA_COUNTS + 2 * Outcome.values().length;
     public static final int DATA_COUNT = DATA_MAGNETS + MAX_MAGNETS;
 
-    private static final long SEED_MIX = 0x9E3779B97F4A7C15L;
 
     private static final String TAG_SETUP = "setup";
     private static final String TAG_RUN = "run";
@@ -50,11 +49,10 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
     private SpinSetup setup;
     private int run;
     private long seed;
+    private long draws;
     private final long[] counts = new long[Outcome.values().length];
     @Nullable
     private SternGerlachSequence sequence;
-    @Nullable
-    private RandomGenerator random;
     @Nullable
     private Long nextSeed;
     private final ContainerData menuData = new MenuData();
@@ -70,12 +68,11 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
         if (sequence == null) {
             sequence = setup.sequence();
         }
-        if (random == null) {
-            random = new SplittableRandom(seed ^ (emitted() * SEED_MIX));
-        }
+        ResumableRandom random = new ResumableRandom(seed, draws);
         for (int i = 0; i < atoms; i++) {
             counts[sequence.sendAtom(random).ordinal()]++;
         }
+        draws = random.position();
         setChanged();
     }
 
@@ -94,9 +91,9 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
         run++;
         seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
         nextSeed = null;
+        draws = 0;
         Arrays.fill(counts, 0);
         sequence = null;
-        random = null;
         setChanged();
     }
 
@@ -144,6 +141,7 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
         }
         tag.putInt(TAG_RUN, run);
         tag.putLong(TAG_SEED, seed);
+        tag.putLong(RunSeeds.TAG_DRAWS, draws);
         tag.putLongArray(TAG_COUNTS, counts);
     }
 
@@ -160,8 +158,11 @@ public class SpinDetectorBlockEntity extends BlockEntity implements MenuProvider
         } else if (saved.length > 0 && Arrays.stream(saved).anyMatch(count -> count != 0)) {
             QuantumMechanics.LOGGER.warn("Clearing a Spin Detector with an impossible saved run {}", tag);
         }
+        draws = tag.getLong(RunSeeds.TAG_DRAWS);
+        if (!tag.contains(RunSeeds.TAG_DRAWS)) {
+            seed = RunSeeds.legacySeed(seed, emitted());
+        }
         sequence = null;
-        random = null;
     }
 
     private final class MenuData implements ContainerData {

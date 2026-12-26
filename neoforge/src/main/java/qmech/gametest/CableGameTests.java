@@ -337,4 +337,35 @@ public final class CableGameTests {
         int stored = workbench.energy().getEnergyStored();
         helper.assertTrue(Math.abs(stored - exact) < 1 + 1e-6, "delivered " + stored + " FE, expected " + exact);
     }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void theLastUnitArrivesThroughALossyCable(GameTestHelper helper) {
+        BlockPos center = new BlockPos(1, 1, 1);
+        LaboratoryWorkbenchBlockEntity bench = workbench(helper, center.north());
+        cable(helper, center);
+        bench.energy().setEnergy(LaboratoryWorkbenchBlockEntity.CAPACITY - 1);
+        IEnergyStorage source = entry(helper, center, Direction.UP);
+        helper.onEachTick(() -> source.receiveEnergy(40, false));
+        helper.runAfterDelay(20, () -> {
+            helper.assertValueEqual(bench.energy().room(), 0, "room left after 20 offers");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void aBlockOnTwoFacesTakesOnlyWhatItHasRoomFor(GameTestHelper helper) {
+        BlockPos center = new BlockPos(1, 1, 1);
+        LaboratoryWorkbenchBlockEntity bench = workbench(helper, center);
+        cable(helper, center.north());
+        cable(helper, center.north().east());
+        cable(helper, center.east());
+        bench.energy().setEnergy(LaboratoryWorkbenchBlockEntity.CAPACITY - 10);
+        IEnergyStorage entry = entry(helper, center.north().east(), Direction.UP);
+        helper.runAfterDelay(2, () -> {
+            // 10 FE of room, plus the copper's loss on the way.
+            int received = entry.receiveEnergy(40, false);
+            helper.assertTrue(received <= 11, received + " FE taken for 10 FE of room behind two faces, " + bench.energy().room() + " FE of room left");
+            helper.succeed();
+        });
+    }
 }

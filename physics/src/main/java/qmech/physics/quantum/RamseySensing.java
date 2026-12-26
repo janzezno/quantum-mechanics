@@ -162,10 +162,22 @@ public final class RamseySensing {
     }
 
     static double[] fairCoin(int n) {
+        // Built outward from the mode and normalised: 0.5ⁿ itself underflows past n = 1074.
         double[] p = new double[n + 1];
-        p[0] = Math.pow(0.5, n);
-        for (int j = 0; j < n; j++) {
+        int mode = n / 2;
+        p[mode] = 1;
+        for (int j = mode; j < n; j++) {
             p[j + 1] = p[j] * (n - j) / (j + 1);
+        }
+        for (int j = mode; j > 0; j--) {
+            p[j - 1] = p[j] * j / (n - j + 1);
+        }
+        double total = 0;
+        for (double value : p) {
+            total += value;
+        }
+        for (int k = 0; k <= n; k++) {
+            p[k] /= total;
         }
         return p;
     }

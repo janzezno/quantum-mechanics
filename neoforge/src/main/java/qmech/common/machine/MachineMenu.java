@@ -132,7 +132,8 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         if (stack.isEmpty()) {
             slot.setByPlayer(ItemStack.EMPTY);
         } else {
-            slot.setChanged();
+            // Shrunk in place: setting the same stack is what tells a machine slot's inventory.
+            slot.set(stack);
         }
         if (stack.getCount() == original.getCount()) {
             return ItemStack.EMPTY;

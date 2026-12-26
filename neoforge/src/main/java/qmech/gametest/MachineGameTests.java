@@ -387,4 +387,27 @@ public class MachineGameTests {
         workbench.inventory().setStackInSlot(0, new ItemStack(Items.SAND, 2));
         workbench.inventory().setStackInSlot(1, new ItemStack(Items.COAL));
     }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void shiftClickingPartOfAnInputOutStopsTheRecipe(GameTestHelper helper) {
+        LaboratoryWorkbenchBlockEntity bench = placeWorkbench(helper, CENTER);
+        bench.inventory().setStackInSlot(0, new ItemStack(Items.SAND, 2));
+        bench.inventory().setStackInSlot(1, new ItemStack(Items.CHARCOAL));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (int i = 0; i < 36; i++) {
+            player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        }
+        player.getInventory().setItem(1, new ItemStack(Items.SAND, 63));
+        AbstractContainerMenu menu = bench.createMenu(1, player.getInventory(), player);
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(bench.recipe() != null, "two sand and charcoal make no recipe");
+            menu.clicked(0, 0, ClickType.QUICK_MOVE, player);
+            helper.assertValueEqual(bench.inventory().getStackInSlot(0).getCount(), 1, "sand left after the shift-click");
+            bench.energy().setEnergy(5000);
+            helper.runAfterDelay(10, () -> {
+                helper.assertValueEqual(bench.energy().getEnergyStored(), 5000, "FE after 10 ticks with one sand, progress " + bench.progress());
+                helper.succeed();
+            });
+        });
+    }
 }

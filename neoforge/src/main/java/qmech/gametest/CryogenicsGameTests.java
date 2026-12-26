@@ -313,4 +313,19 @@ public final class CryogenicsGameTests {
     private static void assertClose(GameTestHelper helper, double expected, double actual, double tolerance, String what) {
         helper.assertTrue(Math.abs(expected - actual) <= tolerance, what + ": expected " + expected + ", got " + actual);
     }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17, timeoutTicks = 300)
+    public static void aCoolerShortOfPowerCoolsOnlyTheTicksItRuns(GameTestHelper helper) {
+        QubitStorageBlockEntity storage = storage(helper, CENTER);
+        CryocoolerBlockEntity cooler = cooler(helper, CENTER.east(), Direction.WEST);
+        cooler.energy().setEnergy(0);
+        helper.onEachTick(() -> cooler.energy().receiveEnergy(1, false));
+        helper.runAfterDelay(200, () -> {
+            double temperature = storage.interior().temperature();
+            // 200 FE runs it 10 ticks; 12 allows a tick at each end, and no warming in between.
+            double coldest = Cryogenics.CRYOSTAT.temperatureAfter(ROOM, ROOM, 1, 12 / 20.0);
+            helper.assertTrue(temperature >= coldest, "200 ticks at 1 FE/t cooled the storage to " + temperature + " K, below " + coldest + " K");
+            helper.succeed();
+        });
+    }
 }

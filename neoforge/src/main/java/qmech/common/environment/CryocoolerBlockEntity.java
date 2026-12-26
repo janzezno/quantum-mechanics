@@ -51,6 +51,8 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     private double headTemperature = Double.NaN;
     /** The tick {@link #headTemperature} belongs to; {@link #NOT_YET} since loading, so unloaded time doesn't count. */
     private long headTime = NOT_YET;
+    /** Ticks the cooler ran since {@link #headTime}. */
+    private long runningTicks;
     /** Whether the head was below the cable's critical temperature when last updated: what the cable network counts. */
     private boolean coldHead;
     private int sampleCooldown;
@@ -63,7 +65,8 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     protected boolean tickMachine(ServerLevel level, BlockPos pos, BlockState state, boolean mayWork) {
         BlockPos front = pos.relative(facing());
         SuperconductingCableBlock cable = cableAt(level, front);
-        if (cable == null && storage() == null) {
+        QubitStorageBlockEntity storage = storage();
+        if (cable == null && storage == null) {
             status = STATUS_NO_LOAD;
             forgetHead(level, front);
             return false;
@@ -71,31 +74,34 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
         boolean running = mayWork && energy().getEnergyStored() >= ENERGY_PER_TICK;
         if (running) {
             energy().consume(ENERGY_PER_TICK);
+            runningTicks++;
+            if (storage != null) {
+                storage.recordCooling(level.getGameTime());
+            }
         }
         status = running ? STATUS_COOLING : STATUS_STOPPED;
         if (cable == null) {
             forgetHead(level, front);
         } else if (--sampleCooldown <= 0) {
             sampleCooldown = SAMPLE_INTERVAL;
-            updateHead(level, front, cable, running);
+            updateHead(level, front, cable);
         }
         return running;
     }
 
-    /**
-     * Moves the cold head along the cryostat curve to now: cooled for the whole interval if the cooler runs now, right to
-     * within one sample interval, as a storage's inside is.
-     */
-    private void updateHead(ServerLevel level, BlockPos front, SuperconductingCableBlock cable, boolean running) {
+    /** Moves the cold head along the cryostat curve to now, cooled for the ticks the cooler ran and warming for the rest. */
+    private void updateHead(ServerLevel level, BlockPos front, SuperconductingCableBlock cable) {
         double ambient = Environments.sample(level, front).temperature();
         long now = level.getGameTime();
         double before = headTemperature;
         if (Double.isNaN(headTemperature)) {
             headTemperature = ambient;
         } else if (headTime != NOT_YET && now > headTime) {
-            headTemperature = Cryogenics.CRYOSTAT.temperatureAfter(headTemperature, ambient, running ? 1 : 0, (now - headTime) / 20.0);
+            long idleTicks = Math.max(0, now - headTime - runningTicks);
+            headTemperature = Cryogenics.CRYOSTAT.temperatureAfterDuty(headTemperature, ambient, runningTicks / 20.0, idleTicks / 20.0);
         }
         headTime = now;
+        runningTicks = 0;
         if (Double.compare(before, headTemperature) != 0) {
             setChanged();
         }
@@ -107,6 +113,7 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
         if (!Double.isNaN(headTemperature)) {
             headTemperature = Double.NaN;
             headTime = NOT_YET;
+            runningTicks = 0;
             setChanged();
         }
         setColdHead(level, front, false);
@@ -194,5 +201,6 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
         double saved = tag.contains(TAG_HEAD_TEMPERATURE) ? tag.getDouble(TAG_HEAD_TEMPERATURE) : Double.NaN;
         headTemperature = saved >= 0 && saved < Double.POSITIVE_INFINITY ? saved : Double.NaN;
         headTime = NOT_YET;
+        runningTicks = 0;
     }
 }

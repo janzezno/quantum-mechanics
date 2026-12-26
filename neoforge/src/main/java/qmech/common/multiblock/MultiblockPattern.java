@@ -128,24 +128,24 @@ public final class MultiblockPattern {
     }
 
     /**
-     * The controller of a structure that has the block at pos in one of its cells, complete or not, or null if none
-     * stands where one would.
+     * The controllers of the structures that have the block at pos in one of their cells, complete or not: every position
+     * where a controller stands where one would.
      */
-    @Nullable
-    public BlockPos findController(BlockGetter level, BlockPos pos) {
+    public List<BlockPos> findControllers(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
+        List<BlockPos> controllers = new ArrayList<>();
         for (Map.Entry<Direction, List<Cell>> layout : layouts.entrySet()) {
             for (Cell cell : layout.getValue()) {
                 if (cell.offset().equals(BlockPos.ZERO) || !cell.matches(state)) {
                     continue;
                 }
                 BlockPos controller = pos.subtract(cell.offset());
-                if (layout.getValue().getFirst().matches(level.getBlockState(controller))) {
-                    return controller;
+                if (!controllers.contains(controller) && layout.getValue().getFirst().matches(level.getBlockState(controller))) {
+                    controllers.add(controller);
                 }
             }
         }
-        return null;
+        return controllers;
     }
 
     /** The state at a position in a loaded chunk, without loading one. */

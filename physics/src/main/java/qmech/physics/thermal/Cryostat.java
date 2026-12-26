@@ -38,6 +38,14 @@ public record Cryostat(double baseTemperature, double coolingTime, double warmin
         return target + (temperature - target) * Math.exp(-seconds / timeConstant);
     }
 
+    /**
+     * After a stretch in which cold heads ran for {@code headSeconds} in all (two heads for a second count two) and none
+     * ran for {@code idleSeconds}. The order within the stretch is unknown; cooling first errs warm.
+     */
+    public double temperatureAfterDuty(double temperature, double ambient, double headSeconds, double idleSeconds) {
+        return temperatureAfter(temperatureAfter(temperature, ambient, 1, headSeconds), ambient, 0, idleSeconds);
+    }
+
     private static void requireTemperature(double temperature, String name) {
         if (!(temperature >= 0) || temperature == Double.POSITIVE_INFINITY) {
             throw new IllegalArgumentException("A " + name + " is finite and ≥ 0 K, got " + temperature + " K");

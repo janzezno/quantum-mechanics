@@ -174,6 +174,28 @@ public final class SuperconductingCableGameTests {
         });
     }
 
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3, timeoutTicks = 260)
+    public static void halfPowerCoolsAHeadAsMuchWhicheverTickItArrives(GameTestHelper helper) {
+        line(helper, QMBlocks.NIOBIUM_CABLE.get(), 1, 0, 2);
+        CryocoolerBlockEntity first = cooler(helper, new BlockPos(0, 1, 1), Direction.EAST, 20);
+        CryocoolerBlockEntity second = cooler(helper, new BlockPos(2, 1, 1), Direction.WEST, 20);
+        // At 10 FE/t each runs every other tick, the two a tick apart.
+        first.energy().setEnergy(0);
+        second.energy().setEnergy(10);
+        helper.onEachTick(() -> {
+            first.energy().receiveEnergy(10, false);
+            second.energy().receiveEnergy(10, false);
+        });
+        helper.runAfterDelay(200, () -> {
+            double a = first.headTemperature();
+            double b = second.headTemperature();
+            double warmest = Cryogenics.CRYOSTAT.temperatureAfter(20, ROOM, 0, 200 / 20.0);
+            helper.assertTrue(Math.abs(a - b) < 1, "200 ticks at 10 FE/t, a tick apart: " + a + " K and " + b + " K");
+            helper.assertTrue(a < warmest && b < warmest, "the heads didn't cool at all: " + a + " K and " + b + " K");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3, timeoutTicks = 120)
     public static void aRunQuenchesSecondsAfterItsCoolerStops(GameTestHelper helper) {
         line(helper, QMBlocks.NIOBIUM_CABLE.get(), 1, 0, 2);

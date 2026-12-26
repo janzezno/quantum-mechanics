@@ -112,7 +112,9 @@ $$\text{cooling: } T(t) = T_{base} + (T_0 - T_{base})\,e^{-n t/\tau_{cool}}, \qq
 with $\tau_{cool} = 30$ s, $\tau_{warm} = 120$ s, and $n$ cold heads. Their cooling power adds, so $n$ heads pull the
 heat out $n$ times as fast. The base temperature is set by the helium cycle and is the same for any number. While the
 cooler runs, the heat leaking in is left out: a working cryostat's insulation keeps it far below the cooler's capacity.
-The closed forms compose exactly, so the temperature can be read whenever it matters, not every tick.
+The closed forms compose exactly, so the temperature can be read whenever it matters, not every tick. Between two
+readings the storage adds up the seconds each cold head actually ran and cools for that long, then warms for the time
+none ran, so a cooler short of power cools only as much as the power it gets.
 
 A Decoherence Shield touching the storage lets in 1 % of the outside noise, lightning included, about what a mu-metal
 and superconducting shield gives at low frequencies. More shields do no more. A shield does nothing against radiation,
