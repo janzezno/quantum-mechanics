@@ -46,6 +46,7 @@ public class QMLangProvider extends LanguageProvider {
         addBlock(QMBlocks.CRYOCOOLER, "Cryocooler");
         addBlock(QMBlocks.DECOHERENCE_SHIELD, "Decoherence Shield");
         addBlock(QMBlocks.CRYOSTAT_CASING, "Cryostat Casing");
+        addBlock(QMBlocks.CRYOSTAT_PORT, "Cryostat Port");
         addBlock(QMBlocks.MIXING_CHAMBER, "Mixing Chamber");
         addBlock(QMBlocks.DILUTION_REFRIGERATOR, "Dilution Refrigerator");
         addBlock(QMBlocks.PHOTONIC_GENERATOR, "Photonic Generator");

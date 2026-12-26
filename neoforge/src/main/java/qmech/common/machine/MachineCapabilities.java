@@ -3,6 +3,7 @@ package qmech.common.machine;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import qmech.common.environment.CryostatPortBlockEntity;
 import qmech.common.registries.QMBlockEntityTypes;
 
 public final class MachineCapabilities {
@@ -29,6 +30,8 @@ public final class MachineCapabilities {
         registerMachine(event, QMBlockEntityTypes.DILUTION_REFRIGERATOR.get());
         registerMachine(event, QMBlockEntityTypes.PHOTONIC_GENERATOR.get());
         registerMachine(event, QMBlockEntityTypes.POWER_LASER.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, QMBlockEntityTypes.CRYOSTAT_PORT.get(), CryostatPortBlockEntity::energyCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, QMBlockEntityTypes.CRYOSTAT_PORT.get(), CryostatPortBlockEntity::itemCapability);
     }
 
     private static <M extends MachineBlockEntity> void registerMachine(RegisterCapabilitiesEvent event, BlockEntityType<M> type) {

@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
@@ -126,6 +127,27 @@ public final class MultiblockPattern {
         throw new IllegalStateException("No cell shared with " + other);
     }
 
+    /**
+     * The controller of a structure that has the block at pos in one of its cells, complete or not, or null if none
+     * stands where one would.
+     */
+    @Nullable
+    public BlockPos findController(BlockGetter level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        for (Map.Entry<Direction, List<Cell>> layout : layouts.entrySet()) {
+            for (Cell cell : layout.getValue()) {
+                if (cell.offset().equals(BlockPos.ZERO) || !cell.matches(state)) {
+                    continue;
+                }
+                BlockPos controller = pos.subtract(cell.offset());
+                if (layout.getValue().getFirst().matches(level.getBlockState(controller))) {
+                    return controller;
+                }
+            }
+        }
+        return null;
+    }
+
     /** The state at a position in a loaded chunk, without loading one. */
     @Nullable
     private static BlockState stateNow(ServerLevel level, BlockPos pos) {
@@ -146,17 +168,36 @@ public final class MultiblockPattern {
     private record Neighbour(BlockPos offset, Set<Direction> fronts) {
     }
 
-    public record Cell(BlockPos offset, Block block, @Nullable Direction facing) {
+    /** The preview shows the main block; any of the alternatives also matches. */
+    public record Cell(BlockPos offset, Block block, @Nullable Direction facing, List<Block> alternatives) {
 
         public Cell {
             offset = offset.immutable();
-            if (facing != null && (!facing.getAxis().isHorizontal() || !block.defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING))) {
-                throw new IllegalArgumentException("Cannot give " + block + " a horizontal facing of " + facing);
+            alternatives = List.copyOf(alternatives);
+            for (Block accepted : concat(block, alternatives)) {
+                if (facing != null && (!facing.getAxis().isHorizontal() || !accepted.defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING))) {
+                    throw new IllegalArgumentException("Cannot give " + accepted + " a horizontal facing of " + facing);
+                }
             }
+        }
+
+        public Cell(BlockPos offset, Block block, @Nullable Direction facing) {
+            this(offset, block, facing, List.of());
         }
 
         public Cell(BlockPos offset, Block block) {
             this(offset, block, null);
+        }
+
+        public Cell or(Block alternative) {
+            return new Cell(offset, block, facing, concat(alternative, alternatives));
+        }
+
+        private static List<Block> concat(Block first, List<Block> rest) {
+            List<Block> blocks = new ArrayList<>(rest.size() + 1);
+            blocks.add(first);
+            blocks.addAll(rest);
+            return blocks;
         }
 
         public BlockState previewState() {
@@ -165,7 +206,7 @@ public final class MultiblockPattern {
         }
 
         private Cell rotate(Rotation rotation) {
-            return new Cell(offset.rotate(rotation), block, facing == null ? null : rotation.rotate(facing));
+            return new Cell(offset.rotate(rotation), block, facing == null ? null : rotation.rotate(facing), alternatives);
         }
 
         private boolean canShare(Cell other) {
@@ -176,7 +217,8 @@ public final class MultiblockPattern {
             if (block.defaultBlockState().isAir()) {
                 return state.isAir();
             }
-            return state.is(block) && (facing == null || state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing);
+            boolean accepted = state.is(block) || alternatives.stream().anyMatch(state::is);
+            return accepted && (facing == null || state.getValue(BlockStateProperties.HORIZONTAL_FACING) == facing);
         }
     }
 }

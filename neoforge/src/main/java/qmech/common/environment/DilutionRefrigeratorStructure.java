@@ -3,7 +3,6 @@ package qmech.common.environment;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import qmech.common.multiblock.MultiblockPattern;
 import qmech.common.multiblock.MultiblockPattern.Cell;
@@ -22,13 +21,13 @@ public final class DilutionRefrigeratorStructure {
             if (offset.equals(BlockPos.ZERO)) {
                 continue;
             }
-            Block block = QMBlocks.CRYOSTAT_CASING.get();
             if (offset.equals(BlockPos.ZERO.below())) {
-                block = QMBlocks.MIXING_CHAMBER.get();
+                parts.add(new Cell(offset, QMBlocks.MIXING_CHAMBER.get()));
             } else if (offset.equals(BlockPos.ZERO.south())) {
-                block = Blocks.AIR;
+                parts.add(new Cell(offset, Blocks.AIR));
+            } else {
+                parts.add(new Cell(offset, QMBlocks.CRYOSTAT_CASING.get()).or(QMBlocks.CRYOSTAT_PORT.get()));
             }
-            parts.add(new Cell(offset, block));
         }
         return new MultiblockPattern(QMBlocks.DILUTION_REFRIGERATOR.get(), parts);
     }

@@ -83,6 +83,32 @@ public final class RefrigeratorGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = QMGameTestTemplates.EMPTY_7X7X7)
+    public static void aPortCanTakeThePlaceOfAnyCasing(GameTestHelper helper) {
+        MultiblockPattern pattern = DilutionRefrigeratorStructure.PATTERN;
+        for (Direction front : Direction.Plane.HORIZONTAL) {
+            BlockPos controller = placeCryostat(helper, CENTER, front);
+            BlockPos relative = CENTER.relative(front);
+            int ports = 0;
+            for (Cell cell : pattern.cells(front)) {
+                BlockPos pos = relative.offset(cell.offset());
+                if (cell.block() == QMBlocks.CRYOSTAT_CASING.get()) {
+                    ports++;
+                    helper.setBlock(pos, QMBlocks.CRYOSTAT_PORT.get());
+                    helper.assertBlockPresent(QMBlocks.CRYOSTAT_PORT.get(), pos);
+                    helper.assertTrue(pattern.check(helper.getLevel(), controller, front) == null, "a port at " + pos + " facing " + front);
+                    helper.assertTrue(cell.previewState().is(QMBlocks.CRYOSTAT_CASING.get()), "the manual still draws a casing");
+                    helper.setBlock(pos, QMBlocks.CRYOSTAT_CASING.get());
+                }
+            }
+            helper.assertValueEqual(ports, 24, "casing cells");
+            helper.setBlock(relative.below(), QMBlocks.CRYOSTAT_PORT.get());
+            Mismatch chamber = pattern.check(helper.getLevel(), controller, front);
+            helper.assertTrue(chamber != null && chamber.expected().is(QMBlocks.MIXING_CHAMBER.get()), "a port is no Mixing Chamber");
+        }
+        helper.succeed();
+    }
+
     /** Fronts that keep each controller out of the wall at x = 3 that the two cubes share. */
     @GameTest(template = QMGameTestTemplates.EMPTY_7X7X7)
     public static void twoCryostatsSharingAWallNeitherForms(GameTestHelper helper) {
@@ -144,6 +170,7 @@ public final class RefrigeratorGameTests {
         checkRecipe(helper, QMItems.SLIT_PLATE.toStack(), new ItemStack(Items.IRON_INGOT, 2), niobium);
         checkRecipe(helper, QMItems.DECOHERENCE_SHIELD.toStack(), iron, niobium, copper);
         checkRecipe(helper, QMItems.CRYOSTAT_CASING.toStack(4), iron, niobium, QMItems.COPPER_CABLE.toStack());
+        checkRecipe(helper, QMItems.CRYOSTAT_PORT.toStack(2), QMItems.CRYOSTAT_CASING.toStack(2), new ItemStack(Items.HOPPER), QMItems.COPPER_CABLE.toStack());
         checkRecipe(helper, QMItems.MIXING_CHAMBER.toStack(), copper, QMItems.NIOBIUM_INGOT.toStack(2), QMItems.HELIUM_CANISTER.toStack(2));
         checkRecipe(helper, QMItems.DILUTION_REFRIGERATOR.toStack(), QMItems.CRYOCOOLER.toStack(), QMItems.SILICON.toStack(2), new ItemStack(Items.COMPARATOR));
         helper.succeed();

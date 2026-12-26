@@ -48,6 +48,7 @@ public final class QMItems {
     public static final DeferredItem<BlockItem> CRYOCOOLER = ITEMS.registerSimpleBlockItem(QMBlocks.CRYOCOOLER);
     public static final DeferredItem<BlockItem> DECOHERENCE_SHIELD = ITEMS.registerSimpleBlockItem(QMBlocks.DECOHERENCE_SHIELD);
     public static final DeferredItem<BlockItem> CRYOSTAT_CASING = ITEMS.registerSimpleBlockItem(QMBlocks.CRYOSTAT_CASING);
+    public static final DeferredItem<BlockItem> CRYOSTAT_PORT = ITEMS.registerSimpleBlockItem(QMBlocks.CRYOSTAT_PORT);
     public static final DeferredItem<BlockItem> MIXING_CHAMBER = ITEMS.registerSimpleBlockItem(QMBlocks.MIXING_CHAMBER);
     public static final DeferredItem<BlockItem> DILUTION_REFRIGERATOR = ITEMS.registerSimpleBlockItem(QMBlocks.DILUTION_REFRIGERATOR);
     public static final DeferredItem<BlockItem> PHOTONIC_GENERATOR = ITEMS.registerSimpleBlockItem(QMBlocks.PHOTONIC_GENERATOR);

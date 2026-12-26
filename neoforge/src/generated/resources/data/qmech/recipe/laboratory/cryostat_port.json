@@ -1,0 +1,22 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "qmech:cryostat_casing"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:hopper"
+    },
+    {
+      "count": 1,
+      "item": "qmech:copper_cable"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 2,
+    "id": "qmech:cryostat_port"
+  }
+}

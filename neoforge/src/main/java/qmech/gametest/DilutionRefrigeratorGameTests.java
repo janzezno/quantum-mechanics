@@ -271,7 +271,7 @@ public final class DilutionRefrigeratorGameTests {
         return core.relative(front);
     }
 
-    private static DilutionRefrigeratorBlockEntity build(GameTestHelper helper, BlockPos core, Direction front) {
+    static DilutionRefrigeratorBlockEntity build(GameTestHelper helper, BlockPos core, Direction front) {
         BlockPos controller = controller(core, front);
         for (BlockPos pos : BlockPos.betweenClosed(core.offset(-1, -1, -1), core.offset(1, 1, 1))) {
             Block block = pos.equals(core) ? Blocks.AIR : pos.equals(controller.below()) ? QMBlocks.MIXING_CHAMBER.get() : QMBlocks.CRYOSTAT_CASING.get();

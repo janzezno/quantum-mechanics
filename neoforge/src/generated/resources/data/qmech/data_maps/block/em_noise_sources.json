@@ -660,6 +660,9 @@
     "qmech:cryocooler": {
       "noise": 1.0
     },
+    "qmech:cryostat_port": {
+      "noise": 0.0
+    },
     "qmech:dilution_refrigerator": {
       "noise": 1.0
     },

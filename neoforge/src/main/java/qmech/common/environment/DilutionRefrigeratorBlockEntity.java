@@ -7,7 +7,11 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
+import qmech.common.machine.SideMode;
+import qmech.common.multiblock.MultiblockPattern.Cell;
 import qmech.common.multiblock.MultiblockPattern.Mismatch;
 import qmech.common.qubit.QubitEnclosureBlockEntity;
 import qmech.common.registries.QMBlockEntityTypes;
@@ -58,6 +62,7 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
             formationCooldown = FORMATION_INTERVAL;
             mismatch = DilutionRefrigeratorStructure.PATTERN.check(level, pos, facing());
             formed = mismatch == null;
+            linkPorts(level, formed);
         }
         running = formed && mayWork && energy().getEnergyStored() >= ENERGY_PER_TICK;
         if (running) {
@@ -65,6 +70,32 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
         }
         super.tickMachine(level, pos, state, mayWork);
         return running;
+    }
+
+    /** Links the ports in this structure's cells to it, or unlinks the ones linked to it. */
+    void linkPorts(ServerLevel level, boolean link) {
+        BlockPos pos = getBlockPos();
+        BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
+        for (Cell part : DilutionRefrigeratorStructure.PATTERN.cells(facing())) {
+            cell.setWithOffset(pos, part.offset());
+            if (level.isLoaded(cell) && level.getBlockEntity(cell) instanceof CryostatPortBlockEntity port) {
+                if (link) {
+                    port.link(pos);
+                } else if (pos.equals(port.controller())) {
+                    port.link(null);
+                }
+            }
+        }
+    }
+
+    /** What ports offer: FE in only. */
+    public IEnergyStorage portEnergy() {
+        return energy().view(SideMode.INPUT);
+    }
+
+    /** What ports offer: the cells, in and out, as at the controller's own faces. */
+    public IItemHandler portItems() {
+        return inventory().automation();
     }
 
     @Override

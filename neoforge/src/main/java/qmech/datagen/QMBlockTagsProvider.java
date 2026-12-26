@@ -53,6 +53,7 @@ public class QMBlockTagsProvider extends BlockTagsProvider {
                 QMBlocks.CRYOCOOLER.get(),
                 QMBlocks.DECOHERENCE_SHIELD.get(),
                 QMBlocks.CRYOSTAT_CASING.get(),
+                QMBlocks.CRYOSTAT_PORT.get(),
                 QMBlocks.MIXING_CHAMBER.get(),
                 QMBlocks.DILUTION_REFRIGERATOR.get(),
                 QMBlocks.PHOTONIC_GENERATOR.get(),

@@ -46,6 +46,7 @@ public class QMDataMapProvider extends DataMapProvider {
         QMBlocks.BLOCKS.getEntries().stream()
                 .filter(block -> block.get() instanceof MachineBlock)
                 .forEach(block -> noise.add(block, new NoiseSource(1), false));
+        noise.add(QMBlocks.CRYOSTAT_PORT, new NoiseSource(0), false);
 
         for (OtherModSources.ModSources mod : OtherModSources.ALL) {
             ModLoadedCondition loaded = new ModLoadedCondition(mod.modId());

@@ -23,6 +23,7 @@ import qmech.common.beamline.WhichPathDetectorBlockEntity;
 import qmech.common.energy.BasicGeneratorBlockEntity;
 import qmech.common.energy.PhotonicGeneratorBlockEntity;
 import qmech.common.environment.CryocoolerBlockEntity;
+import qmech.common.environment.CryostatPortBlockEntity;
 import qmech.common.environment.DilutionRefrigeratorBlockEntity;
 import qmech.common.laboratory.LaboratoryWorkbenchBlockEntity;
 import qmech.common.materials.MineralDigesterBlockEntity;
@@ -117,6 +118,9 @@ public final class QMBlockEntityTypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CryocoolerBlockEntity>> CRYOCOOLER = BLOCK_ENTITY_TYPES.register(
             "cryocooler", () -> BlockEntityType.Builder.of(CryocoolerBlockEntity::new, QMBlocks.CRYOCOOLER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CryostatPortBlockEntity>> CRYOSTAT_PORT = BLOCK_ENTITY_TYPES.register(
+            "cryostat_port", () -> BlockEntityType.Builder.of(CryostatPortBlockEntity::new, QMBlocks.CRYOSTAT_PORT.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DilutionRefrigeratorBlockEntity>> DILUTION_REFRIGERATOR = BLOCK_ENTITY_TYPES.register(
             "dilution_refrigerator", () -> BlockEntityType.Builder.of(DilutionRefrigeratorBlockEntity::new, QMBlocks.DILUTION_REFRIGERATOR.get()).build(null));

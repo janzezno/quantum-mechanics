@@ -253,6 +253,8 @@ public class QMRecipeProvider extends RecipeProvider {
         laboratory(output, "cryostat_casing", new ItemStack(QMBlocks.CRYOSTAT_CASING.get(), 4), sensing,
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 1),
                 SizedIngredient.of(QMBlocks.COPPER_CABLE.get(), 1));
+        laboratory(output, "cryostat_port", new ItemStack(QMBlocks.CRYOSTAT_PORT.get(), 2), sensing,
+                SizedIngredient.of(QMBlocks.CRYOSTAT_CASING.get(), 2), SizedIngredient.of(Items.HOPPER, 1), SizedIngredient.of(QMBlocks.COPPER_CABLE.get(), 1));
         laboratory(output, "mixing_chamber", new ItemStack(QMBlocks.MIXING_CHAMBER.get()), sensing,
                 SizedIngredient.of(Tags.Items.INGOTS_COPPER, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(QMItems.HELIUM_CANISTER.get(), 2));

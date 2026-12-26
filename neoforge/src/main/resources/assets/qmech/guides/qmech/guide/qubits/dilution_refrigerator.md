@@ -7,6 +7,7 @@ navigation:
 item_ids:
   - qmech:dilution_refrigerator
   - qmech:cryostat_casing
+  - qmech:cryostat_port
   - qmech:mixing_chamber
 ---
 
@@ -52,7 +53,12 @@ The panel also shows **n̄**, the number of thermal photons in a 5 GHz mode at t
 at 4 K and 0.1 at 100 mK. Anything that couples two qubits needs it far below one, which a Cryocooler alone can't do.
 
 The controller holds nine prepared [Qubit Cells](qubit_cell.md). Hoppers and pipes reach them through the controller
-the same way they reach a [Qubit Storage](qubit_storage.md). The formed cryostat shields its inside like a
+the same way they reach a [Qubit Storage](qubit_storage.md).
+
+The front of the controller is its only open face. To get power and cells in from other sides, build Cryostat Ports
+into the shell instead of casings. A port can go wherever a casing goes. It takes FE and passes cells in and out
+like the controller's own faces, but only while the refrigerator is formed. Right-click any part of the shell to open
+the controller's panel. The formed cryostat shields its inside like a
 [Decoherence Shield](decoherence_shield.md), so in a quiet spot the cells keep T₂ for more than a day.
 
 Keep it powered. A power cut or a broken casing stops the circulation, and the inside warms past 1 K within a second.
@@ -68,6 +74,8 @@ exactly one craft of cable.
 
 The Mixing Chamber needs two full [Helium Canisters](../getting_started/monazite.md), and the controller is built
 around a [Cryocooler](cryocooler.md).
+
+<RecipeFor id="qmech:cryostat_port" />
 
 <RecipeFor id="qmech:mixing_chamber" />
 

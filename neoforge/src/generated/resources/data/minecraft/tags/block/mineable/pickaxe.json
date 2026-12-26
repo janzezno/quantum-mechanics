@@ -31,6 +31,7 @@
     "qmech:cryocooler",
     "qmech:decoherence_shield",
     "qmech:cryostat_casing",
+    "qmech:cryostat_port",
     "qmech:mixing_chamber",
     "qmech:dilution_refrigerator",
     "qmech:photonic_generator",

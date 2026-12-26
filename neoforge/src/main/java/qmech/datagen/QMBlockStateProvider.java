@@ -87,6 +87,7 @@ public class QMBlockStateProvider extends BlockStateProvider {
         machine(QMBlocks.CRYOCOOLER.get(), "cryocooler", tier2);
         simpleBlockWithItem(QMBlocks.DECOHERENCE_SHIELD.get(), cubeAll(QMBlocks.DECOHERENCE_SHIELD.get()));
         simpleBlockWithItem(QMBlocks.CRYOSTAT_CASING.get(), cubeAll(QMBlocks.CRYOSTAT_CASING.get()));
+        simpleBlockWithItem(QMBlocks.CRYOSTAT_PORT.get(), cubeAll(QMBlocks.CRYOSTAT_PORT.get()));
         simpleBlockWithItem(QMBlocks.MIXING_CHAMBER.get(), cubeAll(QMBlocks.MIXING_CHAMBER.get()));
         ResourceLocation casing = modLoc("block/cryostat_casing");
         machine(QMBlocks.DILUTION_REFRIGERATOR.get(), "dilution_refrigerator", new Casing(casing, casing));

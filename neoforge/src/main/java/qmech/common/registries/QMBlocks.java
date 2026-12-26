@@ -32,6 +32,8 @@ import qmech.common.energy.PhotonicGeneratorBlock;
 import qmech.common.energy.cable.CableBlock;
 import qmech.common.energy.cable.SuperconductingCableBlock;
 import qmech.common.environment.CryocoolerBlock;
+import qmech.common.environment.CryostatPartBlock;
+import qmech.common.environment.CryostatPortBlock;
 import qmech.common.environment.DilutionRefrigeratorBlock;
 import qmech.common.laboratory.LaboratoryWorkbenchBlock;
 import qmech.common.machine.MachineBlock;
@@ -140,9 +142,13 @@ public final class QMBlocks {
 
     public static final DeferredBlock<Block> DECOHERENCE_SHIELD = BLOCKS.registerSimpleBlock("decoherence_shield", machineProperties());
 
-    public static final DeferredBlock<Block> CRYOSTAT_CASING = BLOCKS.registerSimpleBlock("cryostat_casing", machineProperties());
+    public static final DeferredBlock<CryostatPartBlock> CRYOSTAT_CASING = BLOCKS.registerBlock("cryostat_casing", CryostatPartBlock::new,
+            machineProperties());
 
-    public static final DeferredBlock<Block> MIXING_CHAMBER = BLOCKS.registerSimpleBlock("mixing_chamber", machineProperties());
+    public static final DeferredBlock<CryostatPortBlock> CRYOSTAT_PORT = BLOCKS.registerBlock("cryostat_port", CryostatPortBlock::new, machineProperties());
+
+    public static final DeferredBlock<CryostatPartBlock> MIXING_CHAMBER = BLOCKS.registerBlock("mixing_chamber", CryostatPartBlock::new,
+            machineProperties());
 
     public static final DeferredBlock<DilutionRefrigeratorBlock> DILUTION_REFRIGERATOR = BLOCKS.registerBlock("dilution_refrigerator",
             DilutionRefrigeratorBlock::new, machineProperties());
