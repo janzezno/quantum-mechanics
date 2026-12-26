@@ -253,6 +253,7 @@
   "gui.qmech.dilution_refrigerator.photons.hint": "Thermal photons in a 5 GHz mode: about 16 at 4 K, 0.1 at 100 mK. They spoil any operation that couples two qubits, so entangling needs far fewer than one.",
   "gui.qmech.dilution_refrigerator.precooling": "Precooling",
   "gui.qmech.dilution_refrigerator.precooling.hint": "The built-in Cryocooler cools the cryostat toward %s. Below %s the helium mixture condenses and dilution starts.",
+  "gui.qmech.dilution_refrigerator.shared.hint": "The block at %s, %s, %s also belongs to the refrigerator at %s, %s, %s. Each cryostat needs casings of its own.",
   "gui.qmech.dilution_refrigerator.stopped": "Stopped",
   "gui.qmech.dilution_refrigerator.stopped.hint": "The cryostat is formed, but it has no power or redstone control stops it. The inside warms back toward the temperature outside.",
   "gui.qmech.dilution_refrigerator.t2.hint": "Coherence time: in T₂ a superposition loses about two thirds of its phase. The formed cryostat shields its inside as a Decoherence Shield does.",

@@ -164,6 +164,34 @@ public final class DilutionRefrigeratorGameTests {
     }
 
     @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17)
+    public static void twoRefrigeratorsSharingAWallStayOffUntilOneIsTakenDown(GameTestHelper helper) {
+        BlockPos rightCore = CORE.east(2);
+        DilutionRefrigeratorBlockEntity left = build(helper, CORE, Direction.NORTH);
+        DilutionRefrigeratorBlockEntity right = build(helper, rightCore, Direction.SOUTH);
+        helper.runAfterDelay(LAG, () -> {
+            for (DilutionRefrigeratorBlockEntity fridge : new DilutionRefrigeratorBlockEntity[] {left, right}) {
+                DilutionRefrigeratorBlockEntity other = fridge == left ? right : left;
+                helper.assertValueEqual(fridge.status(), DilutionRefrigeratorBlockEntity.STATUS_UNFORMED, "status");
+                helper.assertTrue(fridge.energy().getEnergyStored() == DilutionRefrigeratorBlockEntity.CAPACITY, "a shared cryostat draws no FE");
+                helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_SHARED), 1, "the panel says it is shared");
+                helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_SHARED_X), other.getBlockPos().getX(), "other x");
+                helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_SHARED_Y), other.getBlockPos().getY(), "other y");
+                helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_SHARED_Z), other.getBlockPos().getZ(), "other z");
+                helper.assertValueEqual(fridge.menuData().get(DilutionRefrigeratorBlockEntity.DATA_MISSING_X), helper.absolutePos(CORE).getX() + 1,
+                        "the shared block is in the wall between them");
+            }
+            helper.setBlock(rightCore.east(), Blocks.AIR);
+            helper.runAfterDelay(LAG, () -> {
+                helper.assertValueEqual(left.status(), DilutionRefrigeratorBlockEntity.STATUS_PRECOOLING, "the complete one runs");
+                helper.assertValueEqual(right.menuData().get(DilutionRefrigeratorBlockEntity.DATA_SHARED), 0, "the broken one only misses a casing");
+                helper.assertValueEqual(right.menuData().get(DilutionRefrigeratorBlockEntity.DATA_MISSING_X), helper.absolutePos(rightCore).getX() + 1,
+                        "its missing casing");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17)
     public static void withoutPowerItStopsAndTheInsideWarms(GameTestHelper helper) {
         DilutionRefrigeratorBlockEntity fridge = build(helper, CORE, Direction.WEST);
         fridge.energy().setEnergy(0);

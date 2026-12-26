@@ -83,6 +83,59 @@ public final class RefrigeratorGameTests {
         helper.succeed();
     }
 
+    /** Fronts that keep each controller out of the wall at x = 3 that the two cubes share. */
+    @GameTest(template = QMGameTestTemplates.EMPTY_7X7X7)
+    public static void twoCryostatsSharingAWallNeitherForms(GameTestHelper helper) {
+        MultiblockPattern pattern = DilutionRefrigeratorStructure.PATTERN;
+        BlockPos leftCore = new BlockPos(2, 3, 3);
+        BlockPos rightCore = new BlockPos(4, 3, 3);
+        for (Direction leftFront : List.of(Direction.NORTH, Direction.SOUTH, Direction.WEST)) {
+            for (Direction rightFront : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST)) {
+                for (BlockPos pos : BlockPos.betweenClosed(1, 2, 2, 5, 4, 4)) {
+                    helper.setBlock(pos, Blocks.AIR);
+                }
+                BlockPos left = placeCryostat(helper, leftCore, leftFront);
+                BlockPos right = placeCryostat(helper, rightCore, rightFront);
+                String pair = leftFront + " and " + rightFront;
+
+                Mismatch leftShared = pattern.check(helper.getLevel(), left, leftFront);
+                Mismatch rightShared = pattern.check(helper.getLevel(), right, rightFront);
+                helper.assertTrue(leftShared != null && right.equals(leftShared.sharedWith()), "the left cryostat sees the right one, " + pair);
+                helper.assertTrue(rightShared != null && left.equals(rightShared.sharedWith()), "the right cryostat sees the left one, " + pair);
+                helper.assertTrue(leftShared.pos().getX() == helper.absolutePos(leftCore).getX() + 1 && leftShared.actual() != null
+                        && leftShared.actual().is(QMBlocks.CRYOSTAT_CASING.get()), "the shared block is a casing in the wall, " + pair);
+
+                helper.setBlock(rightCore.relative(rightFront).below(), QMBlocks.CRYOSTAT_CASING.get());
+                helper.assertTrue(pattern.check(helper.getLevel(), left, leftFront) == null, "an incomplete neighbour takes nothing, " + pair);
+                Mismatch chamber = pattern.check(helper.getLevel(), right, rightFront);
+                helper.assertTrue(chamber != null && chamber.sharedWith() == null && chamber.expected().is(QMBlocks.MIXING_CHAMBER.get()),
+                        "the incomplete one asks for its chamber, " + pair);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_7X7X7)
+    public static void cryostatsWithWallsOfTheirOwnFormSideBySide(GameTestHelper helper) {
+        MultiblockPattern pattern = DilutionRefrigeratorStructure.PATTERN;
+        BlockPos left = placeCryostat(helper, new BlockPos(1, 3, 3), Direction.NORTH);
+        BlockPos right = placeCryostat(helper, new BlockPos(4, 3, 3), Direction.NORTH);
+        helper.assertTrue(pattern.check(helper.getLevel(), left, Direction.NORTH) == null, "left");
+        helper.assertTrue(pattern.check(helper.getLevel(), right, Direction.NORTH) == null, "right");
+        helper.succeed();
+    }
+
+    /** Builds a cryostat around a relative core and returns its controller's absolute position. */
+    private static BlockPos placeCryostat(GameTestHelper helper, BlockPos core, Direction front) {
+        BlockPos controller = core.relative(front);
+        for (BlockPos pos : BlockPos.betweenClosed(core.offset(-1, -1, -1), core.offset(1, 1, 1))) {
+            helper.setBlock(pos, pos.equals(core) ? Blocks.AIR : QMBlocks.CRYOSTAT_CASING.get());
+        }
+        helper.setBlock(controller, QMBlocks.DILUTION_REFRIGERATOR.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, front));
+        helper.setBlock(controller.below(), QMBlocks.MIXING_CHAMBER.get());
+        return helper.absolutePos(controller);
+    }
+
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
     public static void refrigeratorPartsHaveUnambiguousWorkbenchRecipes(GameTestHelper helper) {
         ItemStack iron = new ItemStack(Items.IRON_INGOT, 4);

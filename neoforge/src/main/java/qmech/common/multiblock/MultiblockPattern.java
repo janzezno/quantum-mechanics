@@ -2,8 +2,11 @@ package qmech.common.multiblock;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,13 +21,18 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * A horizontal controller at the origin, facing north in the definition. Only listed offsets matter.
- * The manual and the formation check use the same rotated cells.
+ * The manual and the formation check use the same rotated cells. A cell belongs to one structure at most: two complete
+ * structures of the same pattern that share a cell both fail to form.
  */
 public final class MultiblockPattern {
 
+    private final Block controller;
     private final EnumMap<Direction, List<Cell>> layouts = new EnumMap<>(Direction.class);
+    /** For each front, where another controller would stand to share a cell. */
+    private final EnumMap<Direction, List<Neighbour>> neighbours = new EnumMap<>(Direction.class);
 
     public MultiblockPattern(Block controller, List<Cell> parts) {
+        this.controller = controller;
         List<Cell> cells = new ArrayList<>();
         cells.add(new Cell(BlockPos.ZERO, controller, Direction.NORTH));
         cells.addAll(parts);
@@ -37,6 +45,27 @@ public final class MultiblockPattern {
         for (Rotation rotation : Rotation.values()) {
             layouts.put(rotation.rotate(Direction.NORTH), cells.stream().map(cell -> cell.rotate(rotation)).toList());
         }
+        for (Map.Entry<Direction, List<Cell>> layout : layouts.entrySet()) {
+            neighbours.put(layout.getKey(), neighboursOf(layout.getValue()));
+        }
+    }
+
+    /** Controllers inside the structure are ruled out by its own cells, which hold other blocks once they match. */
+    private List<Neighbour> neighboursOf(List<Cell> own) {
+        Set<BlockPos> occupied = new HashSet<>();
+        own.forEach(cell -> occupied.add(cell.offset()));
+        Map<BlockPos, Set<Direction>> found = new LinkedHashMap<>();
+        for (Map.Entry<Direction, List<Cell>> other : layouts.entrySet()) {
+            for (Cell mine : own) {
+                for (Cell theirs : other.getValue()) {
+                    BlockPos offset = mine.offset().subtract(theirs.offset());
+                    if (!occupied.contains(offset) && mine.canShare(theirs)) {
+                        found.computeIfAbsent(offset, key -> EnumSet.noneOf(Direction.class)).add(other.getKey());
+                    }
+                }
+            }
+        }
+        return found.entrySet().stream().map(entry -> new Neighbour(entry.getKey(), entry.getValue())).toList();
     }
 
     public List<Cell> cells(Direction front) {
@@ -47,25 +76,74 @@ public final class MultiblockPattern {
         return cells;
     }
 
-    /** First mismatch in definition order, or null if the whole structure is present and loaded. */
+    /**
+     * First mismatch in definition order, then the first cell shared with another complete structure, or null if the
+     * whole structure is present, loaded and its own.
+     */
     @Nullable
     public Mismatch check(ServerLevel level, BlockPos controller, Direction front) {
+        Mismatch missing = firstMissing(level, controller, front);
+        if (missing != null) {
+            return missing;
+        }
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (Cell cell : cells(front)) {
-            pos.setWithOffset(controller, cell.offset());
-            LevelChunk chunk = level.isInWorldBounds(pos)
-                    ? level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()))
-                    : null;
-            BlockState actual = chunk == null ? null : chunk.getBlockState(pos);
-            if (actual == null || !cell.matches(actual)) {
-                return new Mismatch(pos.immutable(), cell.previewState(), actual);
+        for (Neighbour neighbour : neighbours.get(front)) {
+            pos.setWithOffset(controller, neighbour.offset());
+            BlockState state = stateNow(level, pos);
+            if (state == null || !state.is(this.controller)) {
+                continue;
+            }
+            Direction otherFront = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            if (neighbour.fronts().contains(otherFront) && firstMissing(level, pos, otherFront) == null) {
+                return shared(level, controller, front, pos.immutable(), otherFront);
             }
         }
         return null;
     }
 
-    /** A null actual state means the position is unavailable, even if the required block is air. */
-    public record Mismatch(BlockPos pos, BlockState expected, @Nullable BlockState actual) {
+    @Nullable
+    private Mismatch firstMissing(ServerLevel level, BlockPos controller, Direction front) {
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (Cell cell : cells(front)) {
+            pos.setWithOffset(controller, cell.offset());
+            BlockState actual = stateNow(level, pos);
+            if (actual == null || !cell.matches(actual)) {
+                return new Mismatch(pos.immutable(), cell.previewState(), actual, null);
+            }
+        }
+        return null;
+    }
+
+    private Mismatch shared(ServerLevel level, BlockPos controller, Direction front, BlockPos other, Direction otherFront) {
+        Set<BlockPos> theirs = new HashSet<>();
+        cells(otherFront).forEach(cell -> theirs.add(other.offset(cell.offset())));
+        for (Cell cell : cells(front)) {
+            BlockPos pos = controller.offset(cell.offset());
+            if (theirs.contains(pos)) {
+                return new Mismatch(pos, cell.previewState(), stateNow(level, pos), other);
+            }
+        }
+        throw new IllegalStateException("No cell shared with " + other);
+    }
+
+    /** The state at a position in a loaded chunk, without loading one. */
+    @Nullable
+    private static BlockState stateNow(ServerLevel level, BlockPos pos) {
+        if (!level.isInWorldBounds(pos)) {
+            return null;
+        }
+        LevelChunk chunk = level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
+        return chunk == null ? null : chunk.getBlockState(pos);
+    }
+
+    /**
+     * A null actual state means the position is unavailable, even if the required block is air. With sharedWith set,
+     * the cell is right but also belongs to the complete structure whose controller is at sharedWith.
+     */
+    public record Mismatch(BlockPos pos, BlockState expected, @Nullable BlockState actual, @Nullable BlockPos sharedWith) {
+    }
+
+    private record Neighbour(BlockPos offset, Set<Direction> fronts) {
     }
 
     public record Cell(BlockPos offset, Block block, @Nullable Direction facing) {
@@ -88,6 +166,10 @@ public final class MultiblockPattern {
 
         private Cell rotate(Rotation rotation) {
             return new Cell(offset.rotate(rotation), block, facing == null ? null : rotation.rotate(facing));
+        }
+
+        private boolean canShare(Cell other) {
+            return block == other.block && (facing == null || other.facing == null || facing == other.facing);
         }
 
         private boolean matches(BlockState state) {

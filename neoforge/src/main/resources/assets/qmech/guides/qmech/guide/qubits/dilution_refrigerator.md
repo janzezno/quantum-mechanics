@@ -37,6 +37,9 @@ First decide which side of the **3 × 3** base is the front. Then build it layer
 
 The block in the centre has to stay empty. Anything in there, even a torch, breaks the structure.
 
+Two refrigerators can stand side by side, but each needs walls of its own. If one casing belongs to both, neither
+forms.
+
 ## Running it
 
 The controller needs 100 FE per tick. Once the structure is complete, its panel goes from **Not formed** to

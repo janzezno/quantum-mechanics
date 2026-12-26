@@ -30,7 +30,12 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
     public static final int DATA_MISSING_X = DATA_STATUS + 2;
     public static final int DATA_MISSING_Y = DATA_STATUS + 3;
     public static final int DATA_MISSING_Z = DATA_STATUS + 4;
-    public static final int DATA_COUNT = DATA_STATUS + 5;
+    /** 1 when the first wrong position is a casing another complete refrigerator also uses, at the shared position. */
+    public static final int DATA_SHARED = DATA_STATUS + 5;
+    public static final int DATA_SHARED_X = DATA_STATUS + 6;
+    public static final int DATA_SHARED_Y = DATA_STATUS + 7;
+    public static final int DATA_SHARED_Z = DATA_STATUS + 8;
+    public static final int DATA_COUNT = DATA_STATUS + 9;
 
     public static final int STATUS_UNFORMED = 0;
     public static final int STATUS_STOPPED = 1;
@@ -103,6 +108,10 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
             case DATA_MISSING_X -> mismatch == null ? 0 : mismatch.pos().getX();
             case DATA_MISSING_Y -> mismatch == null ? 0 : mismatch.pos().getY();
             case DATA_MISSING_Z -> mismatch == null ? 0 : mismatch.pos().getZ();
+            case DATA_SHARED -> mismatch == null || mismatch.sharedWith() == null ? 0 : 1;
+            case DATA_SHARED_X -> mismatch == null || mismatch.sharedWith() == null ? 0 : mismatch.sharedWith().getX();
+            case DATA_SHARED_Y -> mismatch == null || mismatch.sharedWith() == null ? 0 : mismatch.sharedWith().getY();
+            case DATA_SHARED_Z -> mismatch == null || mismatch.sharedWith() == null ? 0 : mismatch.sharedWith().getZ();
             default -> super.menuValue(index);
         };
     }

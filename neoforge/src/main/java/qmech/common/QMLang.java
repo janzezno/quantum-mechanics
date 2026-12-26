@@ -447,6 +447,8 @@ public enum QMLang {
             "The cryostat needs %s at %s, %s, %s. Its Laboratory Manual page shows the whole build."),
     FRIDGE_CLEAR_HINT("gui.qmech.dilution_refrigerator.clear.hint",
             "The block at %s, %s, %s has to stay empty: it is the cold space in the middle of the cryostat."),
+    FRIDGE_SHARED_HINT("gui.qmech.dilution_refrigerator.shared.hint",
+            "The block at %s, %s, %s also belongs to the refrigerator at %s, %s, %s. Each cryostat needs casings of its own."),
     FRIDGE_STOPPED_HINT("gui.qmech.dilution_refrigerator.stopped.hint",
             "The cryostat is formed, but it has no power or redstone control stops it. The inside warms back toward the temperature outside."),
     FRIDGE_PRECOOLING_HINT("gui.qmech.dilution_refrigerator.precooling.hint",

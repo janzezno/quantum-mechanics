@@ -46,6 +46,16 @@ public class DilutionRefrigeratorMenu extends MachineMenu {
                 value(DilutionRefrigeratorBlockEntity.DATA_MISSING_Z));
     }
 
+    /** The controller of another refrigerator that uses the block at {@link #missingPos()}, null if none does. */
+    @Nullable
+    public BlockPos sharedWith() {
+        if (value(DilutionRefrigeratorBlockEntity.DATA_SHARED) == 0) {
+            return null;
+        }
+        return new BlockPos(value(DilutionRefrigeratorBlockEntity.DATA_SHARED_X), value(DilutionRefrigeratorBlockEntity.DATA_SHARED_Y),
+                value(DilutionRefrigeratorBlockEntity.DATA_SHARED_Z));
+    }
+
     /** In K. */
     public double temperature() {
         return value(DilutionRefrigeratorBlockEntity.DATA_TEMPERATURE) / 1000.0;

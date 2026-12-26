@@ -59,6 +59,10 @@ public class DilutionRefrigeratorScreen extends MachineScreen<DilutionRefrigerat
         if (missing == null) {
             return QMLang.FRIDGE_UNFORMED.translate();
         }
+        BlockPos other = menu.sharedWith();
+        if (other != null) {
+            return QMLang.FRIDGE_SHARED_HINT.translate(pos.getX(), pos.getY(), pos.getZ(), other.getX(), other.getY(), other.getZ());
+        }
         if (missing.defaultBlockState().isAir()) {
             return QMLang.FRIDGE_CLEAR_HINT.translate(pos.getX(), pos.getY(), pos.getZ());
         }
