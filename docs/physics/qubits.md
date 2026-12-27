@@ -10,7 +10,8 @@ Code: [`BlochVector`](../../physics/src/main/java/qmech/physics/quantum/BlochVec
 [`StateVector`](../../physics/src/main/java/qmech/physics/quantum/StateVector.java),
 [`GateKernels`](../../physics/src/main/java/qmech/physics/quantum/GateKernels.java),
 [`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java),
-[`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java).
+[`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java),
+[`Concurrence`](../../physics/src/main/java/qmech/physics/quantum/Concurrence.java).
 
 ## The Bloch ball
 
@@ -154,3 +155,43 @@ the column the low half.
 A dephased $|\Phi^+\rangle$ shows the difference between entanglement and correlation. With its coherences gone it is
 $\tfrac12(|00\rangle\langle00| + |11\rangle\langle11|)$: Z outcomes still always agree, but X outcomes agree only half
 the time. A classical mixture like this can't violate a Bell inequality.
+
+## What survives when a qubit is lost?
+
+The partial trace gives the state of the qubits we keep. For each row and column of that state, sum over
+the same assignment $e$ of the discarded bits on both sides.
+
+$$\rho_{\rm kept}[r,c] = \sum_e \rho[(r,e),(c,e)]$$
+
+The arguments to `reducedState` set the bit order. For example, `reducedState(2, 0)` puts the original bit 2 in
+bit 0 and the original bit 0 in bit 1. Keeping no qubits gives the scalar trace, available through `trace()`.
+
+Discard one qubit from $(|000\rangle + |111\rangle)/\sqrt{2}$ (a GHZ state). The two terms disagree on the
+discarded bit, so the off-diagonal entries disappear. The pair left behind is the classical mixture above.
+In the W state $(|001\rangle + |010\rangle + |100\rangle)/\sqrt{3}$, two terms agree on the discarded bit.
+The pair retains a $2/3$ share of $|\Psi^+\rangle$ and a $1/3$ share of $|00\rangle$.
+
+## Concurrence
+
+[Wootters' concurrence](https://arxiv.org/pdf/quant-ph/9709029) measures the entanglement of a pair.
+It is zero for a separable state and one for a Bell state. For a pure state with amplitudes $a,b,c,d$ it
+is $2|ad-bc|$. The mixed pairs left by the GHZ and W states have concurrence 0 and $2/3$ respectively.
+
+For a mixed state, factor $\rho = XX^\dagger$ by pivoted Cholesky and form the symmetric spin-flip
+matrix $M = X^T(Y \otimes Y)X$, where $Y$ is the Pauli gate. Its singular values in decreasing order
+give the four weights in Wootters' formula, with zeros for missing columns.
+
+$$C = \max(0,\lambda_1-\lambda_2-\lambda_3-\lambda_4)$$
+
+The real matrix for $z \mapsto M\bar z$ is symmetric. Squaring the map gives $M\bar M = MM^\dagger$,
+and multiplying an eigenvector by $i$ reverses the sign of its eigenvalue. So Jacobi rotations on
+the following matrix give the weights in pairs $\pm\lambda_i$ directly, avoiding a loss of precision
+from squaring small singular values.
+
+$$\begin{pmatrix}\Re M & \Im M \\ \Im M & -\Re M\end{pmatrix}$$
+
+For a Werner state, `BellState.PSI_MINUS.werner(v)` mixes a fraction $v$ of the singlet with $1-v$ of
+white noise $I/4$. The other Bell states give the same result up to local gates. In the Bell basis
+the chosen state has weight $(1+3v)/4$ and the other three each have $(1-v)/4$. The spin flip preserves
+each Bell projector, so these are also the four weights above. Concurrence is $\max(0,(3v-1)/2)$.
+The pair becomes entangled when visibility exceeds one third.

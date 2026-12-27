@@ -42,4 +42,9 @@ public enum BellState {
     public StateVector vector() {
         return StateVector.of(amplitudes);
     }
+
+    /** Werner state (up to local gates) with visibility v in [0, 1], v|Bell⟩⟨Bell| + (1 − v)I/4. */
+    public DensityMatrix werner(double visibility) {
+        return DensityMatrix.mixture(visibility, DensityMatrix.of(vector()), DensityMatrix.product(BlochVector.MIXED, BlochVector.MIXED));
+    }
 }

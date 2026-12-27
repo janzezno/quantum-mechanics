@@ -23,6 +23,45 @@ class DensityMatrixTest {
             new Decoherence(5, 1, -0.6));
 
     @Test
+    void keepingOneQubitMatchesTheSingleQubitReduction() {
+        StateVector pure = StateVectorTest.randomState(6, new SplittableRandom(312));
+        DensityMatrix rho = DensityMatrix.of(pure);
+        for (int q = 0; q < pure.qubitCount(); q++) {
+            assertTrue(rho.reducedState(q).toMatrix().approxEquals(pure.reducedDensityMatrix(q), EPS));
+        }
+    }
+
+    @Test
+    void aPartialTraceKeepsTheRequestedOrderAndComplexCoherences() {
+        BlochVector a = new BlochVector(0, 1, 0);
+        BlochVector b = new BlochVector(0.3, -0.5, 0.6);
+        BlochVector c = new BlochVector(0, 0, -1);
+        DensityMatrix rho = DensityMatrix.product(a, BlochVector.MIXED, b, c);
+        assertTrue(rho.reducedState(2, 3, 0).approxEquals(DensityMatrix.product(b, c, a), EPS));
+        assertTrue(rho.reducedState(3, 1, 2, 0).approxEquals(rho.copy().swap(0, 3), EPS));
+        rho.reducedState(0, 1, 2, 3).apply(Gates.X, 3);
+        assertEquals(1, rho.probabilityOfOne(3), EPS);
+    }
+
+    @Test
+    void tracingOutTheThirdGhzQubitLeavesClassicalCorrelations() {
+        DensityMatrix ghz = DensityMatrix.of(StateVector.zero(3).apply(Gates.H, 0).cnot(0, 1).cnot(0, 2));
+        DensityMatrix expected = DensityMatrix.mixture(0.5, DensityMatrix.of(StateVector.zero(2)), DensityMatrix.of(StateVector.basis(2, 3)));
+        assertTrue(ghz.reducedState(0, 2).approxEquals(expected, EPS));
+        ghz.apply(Gates.H, 1).apply(Gates.S, 1);
+        assertTrue(ghz.reducedState(0, 2).approxEquals(expected, EPS));
+    }
+
+    @Test
+    void aReductionNeedsDistinctQubitsFromTheRegister() {
+        DensityMatrix rho = DensityMatrix.of(StateVector.zero(3));
+        assertThrows(IllegalArgumentException.class, rho::reducedState);
+        assertThrows(IllegalArgumentException.class, () -> rho.reducedState(0, 1, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> rho.reducedState(-1));
+        assertThrows(IndexOutOfBoundsException.class, () -> rho.reducedState(1, 3));
+    }
+
+    @Test
     void aPureStateGivesItsOuterProduct() {
         StateVector psi = StateVectorTest.randomState(3, new SplittableRandom(1));
         DensityMatrix rho = DensityMatrix.of(psi);

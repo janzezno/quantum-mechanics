@@ -277,6 +277,41 @@ public final class DensityMatrix {
         return outcome;
     }
 
+    /**
+     * Partial trace onto a nonempty subset. Qubit {@code k} of the new register is qubit {@code kept[k]} of this one.
+     */
+    public DensityMatrix reducedState(int... kept) {
+        DensityMatrix reduced = new DensityMatrix(kept.length);
+        int[] offsets = new int[reduced.dimension];
+        int mask = 0;
+        for (int k = 0; k < kept.length; k++) {
+            requireQubit(kept[k]);
+            int bit = 1 << kept[k];
+            if ((mask & bit) != 0) {
+                throw new IllegalArgumentException("Cannot keep qubit " + kept[k] + " twice");
+            }
+            mask |= bit;
+            for (int i = 0; i < (1 << k); i++) {
+                offsets[i | (1 << k)] = offsets[i] | bit;
+            }
+        }
+        for (int rest = 0; rest < dimension; rest++) {
+            if ((rest & mask) != 0) {
+                continue;
+            }
+            int out = 0;
+            for (int row : offsets) {
+                for (int col : offsets) {
+                    int source = index(rest | row, rest | col);
+                    reduced.re[out] += re[source];
+                    reduced.im[out] += im[source];
+                    out++;
+                }
+            }
+        }
+        return reduced;
+    }
+
     /** One qubit's density matrix, with the rest of the register traced out. */
     public ComplexMatrix reducedDensityMatrix(int qubit) {
         requireQubit(qubit);

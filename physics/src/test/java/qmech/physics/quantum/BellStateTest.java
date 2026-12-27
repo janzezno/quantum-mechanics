@@ -48,6 +48,26 @@ class BellStateTest {
     }
 
     @Test
+    void wernerNoiseAddsWhiteNoiseToEachBellState() {
+        for (BellState bell : BellState.values()) {
+            assertEquals(1, bell.werner(1).fidelity(bell.vector()), EPS);
+            assertEquals(0.25, bell.werner(0).purity(), EPS);
+            DensityMatrix noisy = bell.werner(0.6);
+            for (BellState other : BellState.values()) {
+                assertEquals(bell == other ? 0.7 : 0.1, noisy.fidelity(other.vector()), EPS);
+            }
+            assertEquals(0.52, noisy.purity(), EPS);
+        }
+    }
+
+    @Test
+    void visibilityIsAProbability() {
+        for (double invalid : new double[]{-0.01, 1.01, Double.NaN}) {
+            assertThrows(IllegalArgumentException.class, () -> BellState.PSI_MINUS.werner(invalid));
+        }
+    }
+
+    @Test
     void eachHalfOfABellStateIsMaximallyMixed() {
         for (BellState bell : BellState.values()) {
             for (int qubit = 0; qubit < 2; qubit++) {
