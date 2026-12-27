@@ -1,5 +1,6 @@
 package qmech.physics.quantum;
 
+import java.util.Arrays;
 import java.util.random.RandomGenerator;
 import qmech.physics.math.Complex;
 import qmech.physics.math.ComplexMatrix;
@@ -14,6 +15,8 @@ public final class DensityMatrix {
 
     /** {@code 4⁶} entries, 64 kB. */
     public static final int MAX_QUBITS = 6;
+
+    private static final double PAIR_TOLERANCE = 1e-12;
 
     private final int qubitCount;
     private final int dimension;
@@ -35,6 +38,29 @@ public final class DensityMatrix {
         this.dimension = other.dimension;
         this.re = other.re.clone();
         this.im = other.im.clone();
+    }
+
+    /** Restores the full 4×4 matrix of a pair, checking physicality without rounding the stored entries. */
+    public static DensityMatrix fromPairMatrix(ComplexMatrix matrix) {
+        if (matrix.rows() != 4 || matrix.cols() != 4) {
+            throw new IllegalArgumentException("A two-qubit density matrix is 4×4");
+        }
+        DensityMatrix pair = new DensityMatrix(2);
+        for (int r = 0; r < 4; r++) {
+            for (int c = 0; c < 4; c++) {
+                int i = pair.index(r, c);
+                pair.re[i] = matrix.re(r, c);
+                pair.im[i] = matrix.im(r, c);
+                if (!(matrix.get(r, c).abs2() <= 1 + PAIR_TOLERANCE)) {
+                    throw new IllegalArgumentException("Density matrix entries must have magnitude at most one");
+                }
+            }
+        }
+        if (!matrix.isHermitian(PAIR_TOLERANCE) || !(Math.abs(pair.trace() - 1) <= PAIR_TOLERANCE)) {
+            throw new IllegalArgumentException("A density matrix must be Hermitian with trace one");
+        }
+        pair.pairFactors();
+        return pair;
     }
 
     /** {@code |ψ⟩⟨ψ|}. */
@@ -359,6 +385,51 @@ public final class DensityMatrix {
             }
         }
         return true;
+    }
+
+    // Pivoted Cholesky. A pure state needs only one column, even when its first amplitude vanishes.
+    Complex[][] pairFactors() {
+        if (qubitCount != 2) {
+            throw new IllegalArgumentException("Expected a pair, got " + qubitCount + " qubits");
+        }
+        Complex[][] rest = new Complex[dimension][dimension];
+        for (int i = 0; i < dimension; i++) {
+            for (int j = 0; j < dimension; j++) {
+                rest[i][j] = get(i, j);
+            }
+        }
+        Complex[][] columns = new Complex[dimension][dimension];
+        for (int k = 0; k < dimension; k++) {
+            int pivot = 0;
+            for (int i = 1; i < dimension; i++) {
+                if (rest[i][i].re() > rest[pivot][pivot].re()) {
+                    pivot = i;
+                }
+            }
+            double weight = rest[pivot][pivot].re();
+            if (weight <= 1e-15) {
+                // A positive semidefinite remainder with zero diagonal must vanish everywhere.
+                for (Complex[] row : rest) {
+                    for (Complex entry : row) {
+                        if (!(entry.abs() <= PAIR_TOLERANCE)) {
+                            throw new IllegalArgumentException("A density matrix must be positive semidefinite");
+                        }
+                    }
+                }
+                return Arrays.copyOf(columns, k);
+            }
+            Complex[] column = columns[k];
+            double scale = 1 / Math.sqrt(weight);
+            for (int i = 0; i < dimension; i++) {
+                column[i] = rest[i][pivot].scale(scale);
+            }
+            for (int i = 0; i < dimension; i++) {
+                for (int j = 0; j < dimension; j++) {
+                    rest[i][j] = rest[i][j].subtract(column[i].multiply(column[j].conjugate()));
+                }
+            }
+        }
+        return columns;
     }
 
     private void conjugateBy(Gate gate, int target, int controlMask) {

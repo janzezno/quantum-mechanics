@@ -157,6 +157,20 @@ A dephased $|\Phi^+\rangle$ shows the difference between entanglement and correl
 $\tfrac12(|00\rangle\langle00| + |11\rangle\langle11|)$: Z outcomes still always agree, but X outcomes agree only half
 the time. A classical mixture like this can't violate a Bell inequality.
 
+### Saving a pair
+
+The two local Bloch vectors alone cannot distinguish the Bell states. Each half is maximally mixed in
+all four cases. The server therefore saves one shared $4\times4$ density matrix per pair, including
+the imaginary parts of the coherences. Each half has its own clock because the two qubits can spend
+time in different environments.
+
+`DensityMatrix.fromPairMatrix` checks that the saved matrix is Hermitian, has trace one and is positive
+semidefinite. The last condition ensures that every possible measurement has nonnegative probabilities.
+The check uses the same pivoted Cholesky factorization as [concurrence](#concurrence). A pure state
+has rank one, so a zero pivot is expected once the first column accounts for the entire matrix. The
+remaining entries must then vanish to within rounding error. The register keeps the original entries
+so that repeated saves never introduce a new rounding step.
+
 ## What survives when a qubit is lost?
 
 The partial trace gives the state of the qubits we keep. For each row and column of that state, sum over

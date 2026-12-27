@@ -16,10 +16,7 @@ public final class Concurrence {
     }
 
     public static double of(DensityMatrix pair) {
-        if (pair.qubitCount() != 2) {
-            throw new IllegalArgumentException("Concurrence needs a pair, got " + pair.qubitCount() + " qubits");
-        }
-        Complex[][] columns = factor(pair);
+        Complex[][] columns = pair.pairFactors();
         double[][] matrix = spinFlipMatrix(columns);
         diagonalize(matrix);
         double[] eigenvalues = new double[matrix.length];
@@ -28,40 +25,6 @@ public final class Concurrence {
         }
         Arrays.sort(eigenvalues);
         return Math.clamp(eigenvalues[7] - eigenvalues[6] - eigenvalues[5] - eigenvalues[4], 0, 1);
-    }
-
-    // Pivoted Cholesky. A pure state needs only one column, even when its first amplitude vanishes.
-    private static Complex[][] factor(DensityMatrix pair) {
-        Complex[][] rest = new Complex[DIM][DIM];
-        for (int i = 0; i < DIM; i++) {
-            for (int j = 0; j < DIM; j++) {
-                rest[i][j] = pair.get(i, j);
-            }
-        }
-        Complex[][] columns = new Complex[DIM][DIM];
-        for (int k = 0; k < DIM; k++) {
-            int pivot = 0;
-            for (int i = 1; i < DIM; i++) {
-                if (rest[i][i].re() > rest[pivot][pivot].re()) {
-                    pivot = i;
-                }
-            }
-            double weight = rest[pivot][pivot].re();
-            if (weight <= ROUND_OFF) {
-                return Arrays.copyOf(columns, k);
-            }
-            Complex[] column = columns[k];
-            double scale = 1 / Math.sqrt(weight);
-            for (int i = 0; i < DIM; i++) {
-                column[i] = rest[i][pivot].scale(scale);
-            }
-            for (int i = 0; i < DIM; i++) {
-                for (int j = 0; j < DIM; j++) {
-                    rest[i][j] = rest[i][j].subtract(column[i].multiply(column[j].conjugate()));
-                }
-            }
-        }
-        return columns;
     }
 
     // The real symmetric map z → M conjugate(z) gives ±σ directly. Squaring M first loses precision near zero.

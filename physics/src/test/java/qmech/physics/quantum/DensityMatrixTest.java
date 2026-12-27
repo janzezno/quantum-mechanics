@@ -11,6 +11,8 @@ import java.util.function.UnaryOperator;
 import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 import qmech.physics.ChiSquared;
+import qmech.physics.math.Complex;
+import qmech.physics.math.ComplexMatrix;
 
 class DensityMatrixTest {
 
@@ -21,6 +23,47 @@ class DensityMatrixTest {
             new Decoherence(10, 20, 1),
             new Decoherence(Double.POSITIVE_INFINITY, 8, 0),
             new Decoherence(5, 1, -0.6));
+
+    @Test
+    void restoringAPairPreservesEveryEntryIncludingComplexCoherences() {
+        SplittableRandom random = new SplittableRandom(209);
+        for (int i = 0; i < 100; i++) {
+            DensityMatrix pair = DensityMatrix.of(StateVectorTest.randomState(2, random));
+            for (Decoherence channel : CHANNELS) {
+                ComplexMatrix saved = pair.toMatrix();
+                DensityMatrix restored = DensityMatrix.fromPairMatrix(saved);
+                assertEquals(saved, restored.toMatrix());
+                restored.apply(Gates.X, 0);
+                assertEquals(saved, pair.toMatrix());
+                pair.decohere(i % 2, channel, 0.5);
+            }
+        }
+        for (BellState bell : BellState.values()) {
+            ComplexMatrix saved = bell.werner(1).toMatrix();
+            assertEquals(saved, DensityMatrix.fromPairMatrix(saved).toMatrix());
+        }
+    }
+
+    @Test
+    void restoringAPairRejectsInvalidMatrices() {
+        assertThrows(IllegalArgumentException.class, () -> DensityMatrix.fromPairMatrix(ComplexMatrix.identity(2)));
+        assertThrows(IllegalArgumentException.class, () -> DensityMatrix.fromPairMatrix(ComplexMatrix.identity(4)));
+        assertThrows(IllegalArgumentException.class, () -> DensityMatrix.fromPairMatrix(pairMatrix(Complex.I, Complex.I)));
+        for (double invalid : new double[]{Double.POSITIVE_INFINITY, Double.NaN, 0.26}) {
+            Complex entry = new Complex(0, invalid);
+            assertThrows(IllegalArgumentException.class, () -> DensityMatrix.fromPairMatrix(pairMatrix(entry, entry.conjugate())));
+        }
+    }
+
+    private static ComplexMatrix pairMatrix(Complex upper, Complex lower) {
+        Complex d = Complex.real(0.25);
+        Complex z = Complex.ZERO;
+        return ComplexMatrix.of(4, 4,
+                d, z, z, upper,
+                z, d, z, z,
+                z, z, d, z,
+                lower, z, z, d);
+    }
 
     @Test
     void keepingOneQubitMatchesTheSingleQubitReduction() {
