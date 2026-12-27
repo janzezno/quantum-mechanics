@@ -6,7 +6,7 @@ changing the code. The in-game Laboratory Manual covers how to *play* with the s
 
 | Page | What it covers |
 |---|---|
-| [Qubits](qubits.md) | The Bloch ball, gates, the Born rule and collapse, tomography, noisy registers, Bell states, partial trace and concurrence |
+| [Qubits](qubits.md) | The Bloch ball, gates, the Born rule and collapse, tomography, noisy registers, Bell states, partial trace, concurrence and the CHSH test |
 | [Randomness](randomness.md) | Seeded runs, why each draw has its own generator, why clients never see a state |
 | [Decoherence](decoherence.md) | T₁ and T₂, the thermal bath, the environment a qubit sees, cryocoolers and shields |
 | [Double slit](double-slit.md) | The Fraunhofer pattern, de Broglie wavelengths, exact binning, complementarity, the visibility fit |

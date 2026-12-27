@@ -11,7 +11,8 @@ Code: [`BlochVector`](../../physics/src/main/java/qmech/physics/quantum/BlochVec
 [`GateKernels`](../../physics/src/main/java/qmech/physics/quantum/GateKernels.java),
 [`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java),
 [`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java),
-[`Concurrence`](../../physics/src/main/java/qmech/physics/quantum/Concurrence.java).
+[`Concurrence`](../../physics/src/main/java/qmech/physics/quantum/Concurrence.java),
+[`Chsh`](../../physics/src/main/java/qmech/physics/quantum/Chsh.java).
 
 ## The Bloch ball
 
@@ -195,3 +196,32 @@ white noise $I/4$. The other Bell states give the same result up to local gates.
 the chosen state has weight $(1+3v)/4$ and the other three each have $(1-v)/4$. The spin flip preserves
 each Bell projector, so these are also the four weights above. Concurrence is $\max(0,(3v-1)/2)$.
 The pair becomes entangled when visibility exceeds one third.
+
+## The CHSH test
+
+How much of that entanglement can a Bell test reveal? Alice measures qubit 0 at angle $a_0$ or $a_1$.
+Bob measures qubit 1 at $b_0$ or $b_1$. Each angle $\theta$ runs from Z toward X on the Bloch sphere,
+so the observable is $Z\cos\theta + X\sin\theta$. Rotating by $R_y(-\theta)$ brings that axis to Z.
+
+Count outcome 0 as $+1$ and outcome 1 as $-1$. The product is positive whenever the two bits agree.
+For each choice of settings, `Chsh.expected` reads the four probabilities from the diagonal of the
+rotated density matrix and computes
+
+$$E_{ij} = P(00) + P(11) - P(01) - P(10).$$
+
+The CHSH statistic is $S = |E_{00} + E_{01} + E_{10} - E_{11}|$. If each side had local answers
+fixed in advance, the signed sum for one pair would be $A_0(B_0+B_1)+A_1(B_0-B_1)$. One bracket
+vanishes and the other is $\pm 2$, so averaging over any mixture of such answers gives $S \le 2$.
+
+For $|\Phi^+\rangle$, the ZZ and XX correlations are both 1 and the cross terms vanish. This gives
+$E(a,b)=\cos(a-b)$. The singlet reverses the sign. With Alice at $0,\pi/2$ and Bob at $\pi/4,-\pi/4$,
+the first three correlations for $|\Phi^+\rangle$ are $1/\sqrt{2}$ and the last is $-1/\sqrt{2}$.
+Both states give $S=2\sqrt{2}$. White noise contributes zero to every correlation, so a Werner pair
+gives $S=2\sqrt{2}\,v$. It takes $v>1/\sqrt{2}$ to violate the inequality with these settings,
+even though concurrence is already positive above $1/3$.
+
+For a sampled test, `Chsh.Batch` fixes the number of pairs per setting before the first measurement.
+It draws settings without replacement from those four quotas. Each trial measures one fresh pair,
+leaves both qubits collapsed along their chosen axes and adds the product to that setting's sum.
+Only a complete batch returns the four means. Sampling fluctuates, so even a value above 2 needs
+a statistical check before it counts as evidence of a violation.
