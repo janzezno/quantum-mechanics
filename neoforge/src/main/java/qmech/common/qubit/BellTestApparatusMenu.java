@@ -17,12 +17,12 @@ public class BellTestApparatusMenu extends MachineMenu implements ButtonMenu {
     public static final int BUTTON_BATCH_UP = BUTTON_BATCH_DOWN + 1;
     public static final int BUTTON_NEW_BATCH = BUTTON_BATCH_UP + 1;
 
-    public static final int WIDTH = 250;
+    public static final int WIDTH = 264;
     public static final int HEIGHT = 230;
     public static final int INPUT_X = 30;
     public static final int FIRST_Y = 24;
     public static final int SECOND_Y = 46;
-    public static final int OUTPUT_X = 58;
+    public static final int OUTPUT_X = 54;
     public static final int OUTPUT_Y = 35;
 
     @Nullable

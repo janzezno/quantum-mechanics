@@ -206,7 +206,7 @@
   "gui.qmech.basis.x.hint": "Measure along X: |+⟩ or |−⟩",
   "gui.qmech.basis.y.hint": "Measure along Y: |+i⟩ or |−i⟩",
   "gui.qmech.basis.z.hint": "Measure along Z: |0⟩ or |1⟩",
-  "gui.qmech.bell_test.angle": "%s  %s°",
+  "gui.qmech.bell_test.angle": "%s°",
   "gui.qmech.bell_test.angle.hint": "One of side %s's two measuring angles, from Z (0°) toward X (90°). Each pair is measured at one angle per side, picked at random.",
   "gui.qmech.bell_test.batch": "Batch: %s pairs",
   "gui.qmech.bell_test.batch.hint": "How many pairs the batch measures. More pairs give a smaller error on S.",

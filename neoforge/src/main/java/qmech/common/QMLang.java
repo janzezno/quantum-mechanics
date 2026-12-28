@@ -494,7 +494,7 @@ public enum QMLang {
     SOURCE_TOO_WARM("gui.qmech.entanglement_source.too_warm", "Bell test: too warm"),
     SOURCE_BELL_HINT("gui.qmech.entanglement_source.bell.hint",
             "Pairs made above %s are too noisy to beat the Bell limit, however many you measure."),
-    BELL_ANGLE("gui.qmech.bell_test.angle", "%s  %s°"),
+    BELL_ANGLE("gui.qmech.bell_test.angle", "%s°"),
     BELL_ANGLE_HINT("gui.qmech.bell_test.angle.hint",
             "One of side %s's two measuring angles, from Z (0°) toward X (90°). Each pair is measured at one angle per side, picked at random."),
     BELL_BATCH("gui.qmech.bell_test.batch", "Batch: %s pairs"),

@@ -18,22 +18,23 @@ public class BellTestApparatusScreen extends MachineScreen<BellTestApparatusMenu
 
     private static final String[] ANGLE_NAMES = {"A1", "A2", "B1", "B2"};
     private static final double SIGNIFICANCE = 3;
-    private static final int SETTINGS_X = 84;
+    private static final int SETTINGS_X = 80;
     private static final int SETTINGS_Y = 26;
     private static final int ROW = 19;
-    private static final int COLUMN = 82;
-    private static final int LABEL_WIDTH = 46;
+    private static final int COLUMN = 92;
+    private static final int LABEL_WIDTH = 50;
+    private static final int VALUE_RIGHT = LABEL_WIDTH - 4;
     private static final int BUTTON = 16;
     private static final int LEFT = 10;
     private static final int STATUS_Y = 85;
     private static final int BAR_Y = 96;
-    private static final int BAR_WIDTH = 154;
+    private static final int BAR_WIDTH = 166;
     private static final int BAR_HEIGHT = 8;
     private static final int BAR_COLOUR = 0xFF3A78B8;
     private static final int RESULT_Y = 110;
     private static final int LINE = 11;
     private static final int CORRELATION_WIDTH = 70;
-    private static final int S_X = 152;
+    private static final int S_X = 160;
     private static final int S_WIDTH = BellTestApparatusMenu.WIDTH - S_X - 8;
     private static final int NEW_BATCH_WIDTH = 72;
 
@@ -99,8 +100,11 @@ public class BellTestApparatusScreen extends MachineScreen<BellTestApparatusMenu
     @Override
     protected void renderMachine(GuiGraphics graphics, int x, int y) {
         for (int angle = 0; angle < ANGLE_NAMES.length; angle++) {
-            Component label = QMLang.BELL_ANGLE.translate(ANGLE_NAMES[angle], signed(menu.angle(angle)));
-            text(graphics, label, x + angleX(angle), y + angleY(angle) + 4, GuiPanels.TEXT);
+            int labelX = x + angleX(angle);
+            int labelY = y + angleY(angle) + 4;
+            Component value = QMLang.BELL_ANGLE.translate(signed(menu.angle(angle)));
+            text(graphics, Component.literal(ANGLE_NAMES[angle]), labelX, labelY, GuiPanels.TEXT);
+            text(graphics, value, labelX + VALUE_RIGHT - font.width(value), labelY, GuiPanels.TEXT);
         }
         text(graphics, QMLang.BELL_BATCH.translate(menu.pairs()), x + SETTINGS_X, y + SETTINGS_Y + 2 * ROW + 4, GuiPanels.TEXT);
         text(graphics, statusText(), x + LEFT, y + STATUS_Y, GuiPanels.TEXT);
