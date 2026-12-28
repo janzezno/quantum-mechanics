@@ -18,7 +18,7 @@ import qmech.physics.thermal.ThermalCoupler;
 public class EntanglementSourceScreen extends MachineScreen<EntanglementSourceMenu> {
 
     private static final int TEXT_X = 58;
-    private static final int TEXT_Y = 19;
+    private static final int TEXT_Y = 25;
     private static final int LINE = 12;
     private static final int TEXT_WIDTH = 110;
     private static final int ROWS = 4;
@@ -57,7 +57,10 @@ public class EntanglementSourceScreen extends MachineScreen<EntanglementSourceMe
     private Component statusText() {
         return switch (menu.status()) {
             case EntanglementSourceBlockEntity.STATUS_STOPPED -> QMLang.SOURCE_STOPPED.translate();
-            case EntanglementSourceBlockEntity.STATUS_WAITING -> QMLang.SOURCE_WAITING.translate();
+            case EntanglementSourceBlockEntity.STATUS_NO_CELLS -> QMLang.SOURCE_NO_CELLS.translate(EntanglementSourceBlockEntity.CELLS_PER_PAIR);
+            case EntanglementSourceBlockEntity.STATUS_OUTPUT_FULL -> QMLang.SOURCE_OUTPUT_FULL.translate();
+            case EntanglementSourceBlockEntity.STATUS_NO_POWER -> QMLang.SOURCE_NO_POWER.translate();
+            case EntanglementSourceBlockEntity.STATUS_PAUSED -> QMLang.SOURCE_PAUSED.translate();
             case EntanglementSourceBlockEntity.STATUS_ENTANGLING -> QMLang.SOURCE_ENTANGLING.translate();
             case EntanglementSourceBlockEntity.STATUS_FULL -> QMLang.SOURCE_FULL.translate();
             default -> QMLang.SOURCE_UNLINKED.translate();
@@ -67,8 +70,10 @@ public class EntanglementSourceScreen extends MachineScreen<EntanglementSourceMe
     private Component statusHint() {
         return switch (menu.status()) {
             case EntanglementSourceBlockEntity.STATUS_STOPPED -> QMLang.SOURCE_STOPPED_HINT.translate();
-            case EntanglementSourceBlockEntity.STATUS_WAITING ->
-                    QMLang.SOURCE_WAITING_HINT.translate(EntanglementSourceBlockEntity.ENERGY_PER_TICK * EntanglementSourceBlockEntity.TICKS_PER_PAIR);
+            case EntanglementSourceBlockEntity.STATUS_NO_CELLS -> QMLang.SOURCE_NO_CELLS_HINT.translate();
+            case EntanglementSourceBlockEntity.STATUS_OUTPUT_FULL -> QMLang.SOURCE_OUTPUT_FULL_HINT.translate();
+            case EntanglementSourceBlockEntity.STATUS_NO_POWER -> QMLang.SOURCE_NO_POWER_HINT.translate(EntanglementSourceBlockEntity.ENERGY_PER_TICK);
+            case EntanglementSourceBlockEntity.STATUS_PAUSED -> QMLang.SOURCE_PAUSED_HINT.translate();
             case EntanglementSourceBlockEntity.STATUS_ENTANGLING -> QMLang.SOURCE_ENTANGLING_HINT.translate();
             case EntanglementSourceBlockEntity.STATUS_FULL -> QMLang.SOURCE_FULL_HINT.translate(PairSavedData.MAX_PAIRS);
             default -> QMLang.SOURCE_UNLINKED_HINT.translate();

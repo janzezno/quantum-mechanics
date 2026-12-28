@@ -24,8 +24,10 @@ Build the source into the shell of a Dilution Refrigerator in place of any Cryos
 can hold several. The source starts working once the cryostat forms and runs, and stops whenever the refrigerator
 stops.
 
-Each pair takes two [empty Qubit Cells](qubit_cell.md) and 2,000 FE, and takes 2 seconds. Power and cells go in through
-the source's own faces, like any machine's, and pairs come out of the bottom slot.
+Each pair takes two [empty Qubit Cells](qubit_cell.md) and 2,000 FE, and takes 2 seconds. The source runs on the
+refrigerator's power, at 50 FE per tick, so it needs no cable of its own. Cooling comes first: when the refrigerator
+runs low, the source waits. Cells go in through the source's own faces, like any machine's, and pairs come out of the
+bottom slot.
 
 ## Pair quality
 

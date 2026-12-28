@@ -22,14 +22,15 @@ import qmech.common.registries.QMItems;
 import qmech.physics.quantum.BellState;
 import qmech.physics.thermal.ThermalCoupler;
 
-/** Entangles two empty cells as Φ+ through a coupler at the inside temperature of the running refrigerator it is part of. */
+/**
+ * Entangles two empty cells as Φ+ through a coupler at the inside temperature of the running refrigerator it is part of.
+ * It has no FE buffer of its own and draws on the refrigerator's.
+ */
 public class EntanglementSourceBlockEntity extends MachineBlockEntity implements CryostatLink {
 
     public static final int INPUT = 0;
     public static final int OUTPUT = 1;
     public static final int CELLS_PER_PAIR = 2;
-    public static final int CAPACITY = 20_000;
-    public static final int MAX_RECEIVE = 500;
     public static final int ENERGY_PER_TICK = 50;
     public static final int TICKS_PER_PAIR = 40;
     public static final BellState PAIR = BellState.PHI_PLUS;
@@ -45,9 +46,12 @@ public class EntanglementSourceBlockEntity extends MachineBlockEntity implements
 
     public static final int STATUS_UNLINKED = 0;
     public static final int STATUS_STOPPED = 1;
-    public static final int STATUS_WAITING = 2;
+    public static final int STATUS_NO_CELLS = 2;
     public static final int STATUS_ENTANGLING = 3;
     public static final int STATUS_FULL = 4;
+    public static final int STATUS_OUTPUT_FULL = 5;
+    public static final int STATUS_NO_POWER = 6;
+    public static final int STATUS_PAUSED = 7;
 
     private static final String TAG_PROGRESS = "progress";
 
@@ -58,7 +62,7 @@ public class EntanglementSourceBlockEntity extends MachineBlockEntity implements
     private double temperature = Double.NaN;
 
     public EntanglementSourceBlockEntity(BlockPos pos, BlockState state) {
-        super(QMBlockEntityTypes.ENTANGLEMENT_SOURCE.get(), pos, state, CAPACITY, MAX_RECEIVE, 0, SLOTS);
+        super(QMBlockEntityTypes.ENTANGLEMENT_SOURCE.get(), pos, state, 0, 0, 0, SLOTS);
     }
 
     @Override
@@ -75,18 +79,12 @@ public class EntanglementSourceBlockEntity extends MachineBlockEntity implements
             status = STATUS_STOPPED;
             return false;
         }
+        status = readyStatus(level, refrigerator, mayWork);
+        if (status != STATUS_ENTANGLING) {
+            return false;
+        }
         ItemStack input = inventory().getStackInSlot(INPUT);
-        if (!mayWork || input.getCount() < CELLS_PER_PAIR || !inventory().isItemValid(INPUT, input) || !inventory().getStackInSlot(OUTPUT).isEmpty()
-                || energy().getEnergyStored() < ENERGY_PER_TICK) {
-            status = STATUS_WAITING;
-            return false;
-        }
-        if (PairSavedData.get(level.getServer()).isFull()) {
-            status = STATUS_FULL;
-            return false;
-        }
-        status = STATUS_ENTANGLING;
-        energy().consume(ENERGY_PER_TICK);
+        refrigerator.energy().consume(ENERGY_PER_TICK);
         if (++progress < TICKS_PER_PAIR) {
             return true;
         }
@@ -100,6 +98,23 @@ public class EntanglementSourceBlockEntity extends MachineBlockEntity implements
         inventory().setStackInSlot(INPUT, input.copyWithCount(input.getCount() - CELLS_PER_PAIR));
         inventory().setStackInSlot(OUTPUT, QubitCellItem.pairOf(pair));
         return true;
+    }
+
+    private int readyStatus(ServerLevel level, DilutionRefrigeratorBlockEntity refrigerator, boolean mayWork) {
+        if (!mayWork) {
+            return STATUS_PAUSED;
+        }
+        if (!inventory().getStackInSlot(OUTPUT).isEmpty()) {
+            return STATUS_OUTPUT_FULL;
+        }
+        ItemStack input = inventory().getStackInSlot(INPUT);
+        if (input.getCount() < CELLS_PER_PAIR || !inventory().isItemValid(INPUT, input)) {
+            return STATUS_NO_CELLS;
+        }
+        if (!refrigerator.canSpare(ENERGY_PER_TICK)) {
+            return STATUS_NO_POWER;
+        }
+        return PairSavedData.get(level.getServer()).isFull() ? STATUS_FULL : STATUS_ENTANGLING;
     }
 
     @Override
@@ -139,9 +154,13 @@ public class EntanglementSourceBlockEntity extends MachineBlockEntity implements
         return Double.isNaN(temperature) ? Double.NaN : ThermalCoupler.visibility(Environments.QUBIT_FREQUENCY, temperature);
     }
 
+    /** The energy bar shows the refrigerator's buffer. */
     @Override
     protected int menuValue(int index) {
+        DilutionRefrigeratorBlockEntity refrigerator = refrigerator();
         return switch (index) {
+            case DATA_ENERGY -> refrigerator == null ? 0 : refrigerator.energy().getEnergyStored();
+            case DATA_CAPACITY -> refrigerator == null ? 0 : refrigerator.energy().getMaxEnergyStored();
             case DATA_STATUS -> status;
             case DATA_PROGRESS -> progress;
             case DATA_TEMPERATURE -> Double.isNaN(temperature) ? -1 : (int) Math.min(Integer.MAX_VALUE, Math.round(temperature * 1e6));

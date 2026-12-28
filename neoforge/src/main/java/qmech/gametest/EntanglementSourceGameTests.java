@@ -20,6 +20,8 @@ import qmech.common.environment.Cryogenics;
 import qmech.common.environment.DilutionRefrigeratorBlockEntity;
 import qmech.common.environment.Environments;
 import qmech.common.machine.MachineBlock;
+import qmech.common.machine.MachineBlockEntity;
+import qmech.common.machine.RedstoneControl;
 import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.GateStationBlockEntity;
 import qmech.common.qubit.MeasurementChamberBlockEntity;
@@ -67,13 +69,16 @@ public final class EntanglementSourceGameTests {
         helper.runAfterDelay(LOADED_LAG, () -> {
             EntanglementSourceBlockEntity source = source(helper);
             source.inventory().setStackInSlot(EntanglementSourceBlockEntity.INPUT, QMItems.QUBIT_CELL.toStack(3));
+            fridge.energy().setEnergy(DilutionRefrigeratorBlockEntity.CAPACITY);
+            long start = helper.getTick();
             helper.succeedWhen(() -> {
                 ItemStack pair = source.inventory().getStackInSlot(EntanglementSourceBlockEntity.OUTPUT);
                 helper.assertTrue(!pair.isEmpty(), "no pair yet");
                 helper.assertValueEqual(pair.getCount(), 2, "cells in the pair's stack");
                 helper.assertValueEqual(source.inventory().getStackInSlot(EntanglementSourceBlockEntity.INPUT).getCount(), 1, "empty cells left");
-                helper.assertValueEqual(source.energy().getEnergyStored(),
-                        EntanglementSourceBlockEntity.CAPACITY - EntanglementSourceBlockEntity.ENERGY_PER_TICK * EntanglementSourceBlockEntity.TICKS_PER_PAIR, "FE left");
+                long cooling = DilutionRefrigeratorBlockEntity.ENERGY_PER_TICK * (helper.getTick() - start);
+                helper.assertValueEqual(DilutionRefrigeratorBlockEntity.CAPACITY - fridge.energy().getEnergyStored() - cooling,
+                        (long) EntanglementSourceBlockEntity.ENERGY_PER_TICK * EntanglementSourceBlockEntity.TICKS_PER_PAIR, "FE drawn for the pair");
                 QubitState shared = pair.get(QMDataComponents.QUBIT_STATE);
                 helper.assertTrue(shared != null && shared.entangled() && shared.pair().half() == QubitState.PairHalf.UNASSIGNED,
                         "the stack names no half");
@@ -116,7 +121,6 @@ public final class EntanglementSourceGameTests {
             helper.setBlock(CORE, Blocks.AIR);
             helper.runAfterDelay(LAG, () -> {
                 helper.assertValueEqual(source.status(), EntanglementSourceBlockEntity.STATUS_STOPPED, "status in an unpowered refrigerator");
-                helper.assertValueEqual(source.energy().getEnergyStored(), EntanglementSourceBlockEntity.CAPACITY, "FE spent while stopped");
                 helper.assertValueEqual(source.progress(), 0, "progress while stopped");
                 fridge.energy().setEnergy(DilutionRefrigeratorBlockEntity.CAPACITY);
                 helper.runAfterDelay(2, () -> {
@@ -129,6 +133,48 @@ public final class EntanglementSourceGameTests {
                     });
                 });
             });
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17, timeoutTicks = 200)
+    public static void anIdleSourceSaysWhatItNeeds(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.NORTH);
+        EntanglementSourceBlockEntity source = source(helper);
+        for (Direction side : Direction.values()) {
+            helper.assertTrue(source.energyCapability(side) == null, "the source offers FE on its " + side + " face");
+        }
+        source.inventory().setStackInSlot(EntanglementSourceBlockEntity.INPUT, QMItems.QUBIT_CELL.toStack());
+        helper.runAfterDelay(LAG, () -> {
+            helper.assertValueEqual(source.status(), EntanglementSourceBlockEntity.STATUS_NO_CELLS, "status with one cell");
+            helper.assertValueEqual(source.menuData().get(MachineBlockEntity.DATA_ENERGY), fridge.energy().getEnergyStored(), "FE on the energy bar");
+            source.inventory().setStackInSlot(EntanglementSourceBlockEntity.INPUT, QMItems.QUBIT_CELL.toStack(2));
+            source.setRedstoneControl(RedstoneControl.NEVER);
+            helper.runAfterDelay(2, () -> {
+                helper.assertValueEqual(source.status(), EntanglementSourceBlockEntity.STATUS_PAUSED, "status when switched off");
+                source.setRedstoneControl(RedstoneControl.IGNORED);
+                source.inventory().setStackInSlot(EntanglementSourceBlockEntity.OUTPUT, QMItems.QUBIT_CELL.toStack());
+                helper.runAfterDelay(2, () -> {
+                    helper.assertValueEqual(source.status(), EntanglementSourceBlockEntity.STATUS_OUTPUT_FULL, "status with a full output");
+                    helper.assertValueEqual(source.progress(), 0, "progress while idle");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17, timeoutTicks = 200)
+    public static void aSourceNeverTakesThePowerTheCoolingNeeds(GameTestHelper helper) {
+        DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.NORTH);
+        EntanglementSourceBlockEntity source = source(helper);
+        source.inventory().setStackInSlot(EntanglementSourceBlockEntity.INPUT, QMItems.QUBIT_CELL.toStack(2));
+        int scarce = DilutionRefrigeratorBlockEntity.ENERGY_PER_TICK + EntanglementSourceBlockEntity.ENERGY_PER_TICK - 1;
+        fridge.energy().setEnergy(scarce);
+        helper.onEachTick(() -> fridge.energy().setEnergy(scarce));
+        helper.runAfterDelay(LAG, () -> {
+            helper.assertTrue(fridge.isRunning(), "the source stopped the cooling");
+            helper.assertValueEqual(source.status(), EntanglementSourceBlockEntity.STATUS_NO_POWER, "status on scarce power");
+            helper.assertValueEqual(source.progress(), 0, "progress on scarce power");
+            helper.succeed();
         });
     }
 
@@ -246,9 +292,7 @@ public final class EntanglementSourceGameTests {
 
     private static EntanglementSourceBlockEntity source(GameTestHelper helper) {
         helper.setBlock(SOURCE, QMBlocks.ENTANGLEMENT_SOURCE.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.WEST));
-        EntanglementSourceBlockEntity source = helper.getBlockEntity(SOURCE);
-        source.energy().setEnergy(EntanglementSourceBlockEntity.CAPACITY);
-        return source;
+        return helper.getBlockEntity(SOURCE);
     }
 
     private static ItemStack pairStack(GameTestHelper helper, DensityMatrix pair) {

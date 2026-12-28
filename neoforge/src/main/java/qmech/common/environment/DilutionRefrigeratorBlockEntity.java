@@ -89,6 +89,11 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
         }
     }
 
+    /** Whether a part of the shell may draw this much, which leaves enough for the next tick of cooling. */
+    public boolean canSpare(int amount) {
+        return energy().getEnergyStored() >= amount + ENERGY_PER_TICK;
+    }
+
     /** What ports offer: FE in only. */
     public IEnergyStorage portEnergy() {
         return energy().view(SideMode.INPUT);
