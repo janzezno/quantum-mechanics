@@ -110,6 +110,11 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
     }
 
     @Override
+    public boolean takesColdHeads() {
+        return false;
+    }
+
+    @Override
     protected boolean isShielded(ServerLevel level) {
         return formed;
     }

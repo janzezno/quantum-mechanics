@@ -13,21 +13,21 @@ import org.jetbrains.annotations.Nullable;
 import qmech.common.energy.cable.CableNetworks;
 import qmech.common.energy.cable.SuperconductingCableBlock;
 import qmech.common.machine.MachineBlockEntity;
-import qmech.common.qubit.QubitStorageBlockEntity;
+import qmech.common.qubit.QubitEnclosureBlockEntity;
 import qmech.common.registries.QMBlockEntityTypes;
 
 /**
- * Cools what its front faces ({@link Cryogenics}), drawing {@value #ENERGY_PER_TICK} FE per tick: a Qubit Storage's inside
- * or a superconducting cable. It runs only with one of them at its cold head. On a cable it keeps the head's temperature
- * itself, saved, along {@link Cryogenics#CRYOSTAT}, and the cable network is rebuilt each time the head crosses the cable's
- * critical temperature. Its helium is a closed cycle and never runs out.
+ * Cools what its front faces ({@link Cryogenics}), drawing {@value #ENERGY_PER_TICK} FE per tick: the inside of a Qubit
+ * Storage or Scanner Dock, or a superconducting cable. It runs only with one of them at its cold head. On a cable it keeps
+ * the head's temperature itself, saved, along {@link Cryogenics#CRYOSTAT}, and the cable network is rebuilt each time the
+ * head crosses the cable's critical temperature. Its helium is a closed cycle and never runs out.
  */
 public class CryocoolerBlockEntity extends MachineBlockEntity {
 
     public static final int CAPACITY = 10_000;
     public static final int MAX_RECEIVE = 200;
     public static final int ENERGY_PER_TICK = 20;
-    public static final int SAMPLE_INTERVAL = QubitStorageBlockEntity.SAMPLE_INTERVAL;
+    public static final int SAMPLE_INTERVAL = QubitEnclosureBlockEntity.SAMPLE_INTERVAL;
 
     public static final int DATA_STATUS = BASE_DATA_COUNT;
     /** The temperature of what the cooler cools in millikelvin (a storage's inside, or its cold head on a cable), or -1. */
@@ -65,7 +65,7 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     protected boolean tickMachine(ServerLevel level, BlockPos pos, BlockState state, boolean mayWork) {
         BlockPos front = pos.relative(facing());
         SuperconductingCableBlock cable = cableAt(level, front);
-        QubitStorageBlockEntity storage = storage();
+        QubitEnclosureBlockEntity storage = storage();
         if (cable == null && storage == null) {
             status = STATUS_NO_LOAD;
             forgetHead(level, front);
@@ -139,8 +139,9 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
     }
 
     @Nullable
-    public QubitStorageBlockEntity storage() {
-        return level != null && level.getBlockEntity(worldPosition.relative(facing())) instanceof QubitStorageBlockEntity storage ? storage : null;
+    public QubitEnclosureBlockEntity storage() {
+        return level != null && level.getBlockEntity(worldPosition.relative(facing())) instanceof QubitEnclosureBlockEntity enclosure
+                && enclosure.takesColdHeads() ? enclosure : null;
     }
 
     @Nullable
@@ -164,7 +165,7 @@ public class CryocoolerBlockEntity extends MachineBlockEntity {
             case DATA_STATUS -> status;
             case DATA_TEMPERATURE -> {
                 double temperature = Double.NaN;
-                QubitStorageBlockEntity storage = storage();
+                QubitEnclosureBlockEntity storage = storage();
                 if (storage != null) {
                     temperature = storage.interior().temperature();
                 } else if (!Double.isNaN(headTemperature)) {

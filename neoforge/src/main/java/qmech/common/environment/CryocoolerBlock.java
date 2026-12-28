@@ -38,7 +38,8 @@ public class CryocoolerBlock extends MachineBlock {
         Direction clicked = context.getClickedFace();
         // The block clicked on lies behind the clicked face, against the new block's opposite side.
         BlockState against = context.getLevel().getBlockState(context.getClickedPos().relative(clicked.getOpposite()));
-        if (clicked.getAxis().isHorizontal() && (against.is(QMBlocks.QUBIT_STORAGE.get()) || against.getBlock() instanceof SuperconductingCableBlock)) {
+        if (clicked.getAxis().isHorizontal() && (against.is(QMBlocks.QUBIT_STORAGE.get()) || against.is(QMBlocks.SCANNER_DOCK.get())
+                || against.getBlock() instanceof SuperconductingCableBlock)) {
             return defaultBlockState().setValue(FACING, clicked.getOpposite());
         }
         return super.getStateForPlacement(context);

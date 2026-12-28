@@ -23,6 +23,16 @@ in stacks of up to 16. Only players can put the scanner in or take it out.
 While the magazine has room, the dock loads one cell per tick, and one more can wait in the input slot. Every 36 cells
 loaded is one scan, up to seven scans.
 
+## Keeping it cold
+
+Cells age in the dock as they would in a [Qubit Storage](qubit_storage.md), and the same two blocks slow that down. Put
+a [Cryocooler](cryocooler.md) against one side of the dock and a [Decoherence Shield](decoherence_shield.md) on any other
+face, and a full scanner stays ready for hours, so you can grab it whenever you leave. The bottom line of the panel shows
+the temperature inside and how long the cells last at it. A cell waiting in the left slot is still warm.
+
+The cooler takes about 3 minutes to get the dock down to 4 K. Without a shield its own noise wears the cells out about
+as fast as leaving them warm. Once you take the scanner out, its cells age like any others.
+
 ## Automatic refill
 
 Set up these four blocks in a square (as seen from above), with the hopper pointing into the Qubit Generator:
@@ -38,8 +48,8 @@ Set up these four blocks in a square (as seen from above), with the hopper point
    hopper. Set each receiving face to **In** so the cells only go around one way.
 3. For the first fill, put empty cells in the hopper. After that, just dock the scanner when you get back from a trip.
    Its spent cells go through the hopper, the generator prepares them in |0⟩, and the gate turns them into |+⟩.
-4. Take the scanner once **Scans ready** shows enough for your trip. Cells keep aging while they sit in the dock, so
-   it's best to fill it right before you leave.
+4. Take the scanner once **Scans ready** shows enough for your trip. In a warm dock the
+   cells keep aging, so fill it right before you leave or keep it cold.
 
 If the magazine is full of spent cells and the right slot fills up, make some room so the empty cells can leave. The
 dock will accept cells in any prepared state, so if the scanner complains about the wrong state, check what the gate is

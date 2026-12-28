@@ -14,13 +14,14 @@ import qmech.common.environment.Cryogenics;
 import qmech.common.environment.Environments;
 import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory;
+import qmech.common.machine.MachineInventory.SlotSpec;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
 import qmech.physics.quantum.Decoherence;
 import qmech.physics.quantum.Environment;
 
 /**
- * Keeps up to {@value #SLOT_COUNT} prepared cells in an interior of its own. A cell's time outside is charged at the ambient
+ * Keeps prepared cells in an interior of its own, by default {@value #SLOT_COUNT} in a slot each. A cell's time outside is charged at the ambient
  * environment when it comes in, its time inside at the interior when it leaves, and every {@value #SAMPLE_INTERVAL} ticks a
  * changed interior settles every cell at the old one, so each stretch is charged where it was spent to within one interval.
  * <p>
@@ -49,7 +50,7 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
      * The stack each slot held when the storage last heard of it, by identity: a slot whose stack is not this one has
      * just received a cell from outside.
      */
-    private final ItemStack[] admitted = new ItemStack[SLOT_COUNT];
+    private final ItemStack[] admitted;
     @Nullable
     private Environment interior;
     private int sampleCooldown;
@@ -63,7 +64,12 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
     private long lastCooledTick = NOT_YET;
 
     protected QubitEnclosureBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity, int maxReceive) {
-        super(type, pos, state, capacity, maxReceive, 0, SLOTS);
+        this(type, pos, state, capacity, maxReceive, SLOTS);
+    }
+
+    protected QubitEnclosureBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity, int maxReceive, List<SlotSpec> slots) {
+        super(type, pos, state, capacity, maxReceive, 0, slots);
+        admitted = new ItemStack[slots.size()];
     }
 
     @Override
@@ -79,7 +85,14 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
      * The interior temperature after a stretch that began at {@code temperature}, in which cold heads cooled it for
      * {@code headSeconds} in all and none did for {@code idleSeconds}.
      */
-    protected abstract double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds);
+    protected double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds) {
+        return Cryogenics.CRYOSTAT.temperatureAfterDuty(temperature, ambient, headSeconds, idleSeconds);
+    }
+
+    /** Whether a Cryocooler's cold head against this block cools the interior. */
+    public boolean takesColdHeads() {
+        return true;
+    }
 
     /** One cold head cooled the interior in tick {@code now}. Each head calls it once per tick it runs. */
     public void recordCooling(long now) {
@@ -90,7 +103,9 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
         }
     }
 
-    protected abstract boolean isShielded(ServerLevel level);
+    protected boolean isShielded(ServerLevel level) {
+        return Cryogenics.isShielded(level, worldPosition);
+    }
 
     private Environment interiorEnvironment(ServerLevel level) {
         Environment ambient = Environments.sample(level, worldPosition);
@@ -130,7 +145,7 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
         Environment sampled = interiorEnvironment(level);
         if (interior != null && !sampled.equals(interior)) {
             Decoherence before = Environments.decoherence(interior);
-            for (int slot = 0; slot < SLOT_COUNT; slot++) {
+            for (int slot = 0; slot < admitted.length; slot++) {
                 settle(slot, before, level.getGameTime());
             }
         }
@@ -159,7 +174,7 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
     }
 
     /** Changes the stack in place, so a reference already handed out (a swap's carried stack) sees it too. */
-    private void settle(int slot, Decoherence decoherence, long now) {
+    protected void settle(int slot, Decoherence decoherence, long now) {
         ItemStack stack = inventory().getStackInSlot(slot);
         QubitState state = stack.get(QMDataComponents.QUBIT_STATE);
         if (state == null || !(level instanceof ServerLevel serverLevel)) {
@@ -210,7 +225,7 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
         interior = null;
         // Loaded cells were inside all along: their time since their stamp is charged at the interior when it is
         // first settled.
-        for (int slot = 0; slot < SLOT_COUNT; slot++) {
+        for (int slot = 0; slot < admitted.length; slot++) {
             ItemStack stack = inventory().getStackInSlot(slot);
             admitted[slot] = stack.isEmpty() ? null : stack;
         }

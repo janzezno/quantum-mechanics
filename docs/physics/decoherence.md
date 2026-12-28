@@ -190,5 +190,8 @@ The Qubit Storage settles its cells at the right environment for each stretch of
   inside is charged at the inside environment while it is still in its slot. A cell taken out never carries the
   storage's protection away.
 
+A Scanner Dock does the same for the magazine of the scanner docked in it. A cell queued beside the scanner still counts
+as outside until it is loaded.
+
 The inside temperature is saved with the world. While the storage is unloaded no machine runs there, so its temperature
 holds, and its cells' unloaded time is charged at the inside as it was saved.

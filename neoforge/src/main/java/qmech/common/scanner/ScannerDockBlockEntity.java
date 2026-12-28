@@ -11,19 +11,21 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
-import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory.SlotSpec;
 import qmech.common.qubit.QubitCellItem;
+import qmech.common.qubit.QubitEnclosureBlockEntity;
 import qmech.common.qubit.QubitState;
+import qmech.common.qubit.Qubits;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
+import qmech.physics.quantum.Decoherence;
 
 /**
- * Exchanges cells in a docked scanner. The dock only moves cells, so it needs no FE and leaves their clocks alone.
- * As with hand loading, the scanner settles the states where they are eventually used.
+ * Exchanges cells in a docked scanner, whose magazine sits in an interior that Cryocoolers and a Decoherence Shield keep
+ * as they do a Qubit Storage's. A queued cell is still outside. The dock itself needs no FE.
  */
-public class ScannerDockBlockEntity extends MachineBlockEntity {
+public class ScannerDockBlockEntity extends QubitEnclosureBlockEntity {
 
     public static final int INPUT = 0;
     public static final int SCANNER = 1;
@@ -34,7 +36,7 @@ public class ScannerDockBlockEntity extends MachineBlockEntity {
             SlotSpec.output());
 
     public ScannerDockBlockEntity(BlockPos pos, BlockState state) {
-        super(QMBlockEntityTypes.SCANNER_DOCK.get(), pos, state, 0, 0, 0, SLOTS);
+        super(QMBlockEntityTypes.SCANNER_DOCK.get(), pos, state, 0, 0, SLOTS);
     }
 
     @Override
@@ -45,6 +47,7 @@ public class ScannerDockBlockEntity extends MachineBlockEntity {
 
     @Override
     protected boolean tickMachine(ServerLevel level, BlockPos pos, BlockState state, boolean mayWork) {
+        super.tickMachine(level, pos, state, mayWork);
         ItemStack scanner = inventory().getStackInSlot(SCANNER);
         if (!mayWork || scanner.getCount() != 1 || !inventory().isItemValid(SCANNER, scanner)) {
             return false;
@@ -56,7 +59,9 @@ public class ScannerDockBlockEntity extends MachineBlockEntity {
         List<QubitState> prepared = magazine.prepared();
         ItemStack cell = inventory().getStackInSlot(INPUT);
         if (prepared.size() + spent < ProbeMagazine.CAPACITY && cell.getCount() == 1 && inventory().isItemValid(INPUT, cell)) {
-            prepared = new ArrayList<>(prepared);
+            // Charge the loaded cells at the interior before the new one, whose time so far was outside, joins them.
+            inventory().prepareRemoval(SCANNER);
+            prepared = new ArrayList<>(scanner.getOrDefault(QMDataComponents.PROBE_MAGAZINE, ProbeMagazine.EMPTY).prepared());
             prepared.add(cell.get(QMDataComponents.QUBIT_STATE));
             inventory().setStackInSlot(INPUT, ItemStack.EMPTY);
         } else if (returned == 0) {
@@ -67,6 +72,23 @@ public class ScannerDockBlockEntity extends MachineBlockEntity {
         updated.set(QMDataComponents.PROBE_MAGAZINE, new ProbeMagazine(prepared, spent));
         inventory().setStackInSlot(SCANNER, updated);
         return true;
+    }
+
+    @Override
+    protected void settle(int slot, Decoherence decoherence, long now) {
+        ItemStack scanner = inventory().getStackInSlot(slot);
+        ProbeMagazine magazine = slot == SCANNER ? scanner.get(QMDataComponents.PROBE_MAGAZINE) : null;
+        if (magazine == null || magazine.prepared().isEmpty() || !(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        List<QubitState> settled = new ArrayList<>(magazine.prepared().size());
+        for (QubitState cell : magazine.prepared()) {
+            settled.add(Qubits.settle(serverLevel.getServer(), cell, decoherence, now));
+        }
+        if (!settled.equals(magazine.prepared())) {
+            scanner.set(QMDataComponents.PROBE_MAGAZINE, new ProbeMagazine(settled, magazine.spent()));
+            setChanged();
+        }
     }
 
     private int returnShells(int spent) {

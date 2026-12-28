@@ -1,7 +1,6 @@
 package qmech.common.qubit;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -17,16 +16,6 @@ public class QubitStorageBlockEntity extends QubitEnclosureBlockEntity {
 
     public QubitStorageBlockEntity(BlockPos pos, BlockState state) {
         super(QMBlockEntityTypes.QUBIT_STORAGE.get(), pos, state, 0, 0);
-    }
-
-    @Override
-    protected double temperatureAfter(double temperature, double ambient, double headSeconds, double idleSeconds) {
-        return Cryogenics.CRYOSTAT.temperatureAfterDuty(temperature, ambient, headSeconds, idleSeconds);
-    }
-
-    @Override
-    protected boolean isShielded(ServerLevel level) {
-        return Cryogenics.isShielded(level, worldPosition);
     }
 
     @Override

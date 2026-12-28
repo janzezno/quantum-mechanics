@@ -13,7 +13,8 @@ item_ids:
 <BlockImage id="qmech:cryocooler" scale="4" />
 
 The Cryocooler cools the inside of a [Qubit Storage](qubit_storage.md) down to 4 K, where stored qubits hold on to
-their energy for hours instead of minutes. It can also keep a [Niobium Cable](niobium_cable.md) superconducting.
+their energy for hours instead of minutes. It does the same for the scanner in a [Scanner Dock](scanner_dock.md), and can
+also keep a [Niobium Cable](niobium_cable.md) superconducting.
 
 See also: [Helium cooling and shielding](../theory/cooling.md)
 
@@ -21,15 +22,16 @@ See also: [Helium cooling and shielding](../theory/cooling.md)
 
 ## Using it
 
-The front of the cooler is its cold head. Place the cooler against the side of a Qubit Storage and it turns its cold
-head toward it. It uses 20 FE/t while it's cooling a storage or a cable. The panel shows the storage temperature.
+The front of the cooler is its cold head. Place the cooler against the side of a Qubit Storage or Scanner Dock and it
+turns its cold head toward it. It uses 20 FE/t while it's cooling a storage, a dock or a cable. The panel shows the
+temperature inside.
 
 Starting from room temperature, the inside gets down to 4 K in about 3 minutes. If the cooler stops, either because it
 ran out of power or because redstone switched it off, the inside warms back up toward the outside temperature, about
 two thirds of the way every 2 minutes. It's worth keeping a bit of power in reserve: a short outage costs you a few
 kelvin, but a long one costs you the whole cooldown.
 
-You can put more coolers on the same storage, each with its cold head on a different face, to cool it faster. Two take
+You can put more coolers on the same storage or dock, each with its cold head on a different face, to cool it faster. Two take
 half the time and three take a third. They won't get it any colder than 4 K though, and each one uses its own power
 and adds its own noise.
 

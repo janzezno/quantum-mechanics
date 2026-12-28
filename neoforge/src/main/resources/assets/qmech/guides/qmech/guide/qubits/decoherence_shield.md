@@ -12,7 +12,8 @@ item_ids:
 
 <BlockImage id="qmech:decoherence_shield" scale="4" />
 
-The Decoherence Shield keeps electromagnetic noise away from the cells in a [Qubit Storage](qubit_storage.md).
+The Decoherence Shield keeps electromagnetic noise away from the cells in a [Qubit Storage](qubit_storage.md) or
+a [Scanner Dock](scanner_dock.md).
 
 See also: [Helium cooling and shielding](../theory/cooling.md)
 
@@ -20,7 +21,7 @@ See also: [Helium cooling and shielding](../theory/cooling.md)
 
 ## Using it
 
-Place the shield touching a Qubit Storage, on any face. After that only a hundredth of the outside noise gets through
+Place the shield touching a Qubit Storage or Scanner Dock, on any face. After that only a hundredth of the outside noise gets through
 to the cells, and that includes noise from a [Cryocooler](cryocooler.md) next to it and from lightning. It doesn't need
 power. A storage only ever needs one shield. A second one touching it doesn't add anything.
 

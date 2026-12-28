@@ -12,7 +12,7 @@ public class ScannerDockMenu extends MachineMenu {
     public static final int INPUT_X = 26;
     public static final int SCANNER_X = 80;
     public static final int OUTPUT_X = 134;
-    public static final int SLOT_Y = 30;
+    public static final int SLOT_Y = 27;
 
     public ScannerDockMenu(int containerId, Inventory playerInventory, ScannerDockBlockEntity dock) {
         super(QMMenuTypes.SCANNER_DOCK.get(), containerId, dock);
@@ -20,7 +20,7 @@ public class ScannerDockMenu extends MachineMenu {
     }
 
     public ScannerDockMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf extraData) {
-        super(QMMenuTypes.SCANNER_DOCK.get(), containerId, ScannerDockBlockEntity.SLOTS, ScannerDockBlockEntity.BASE_DATA_COUNT);
+        super(QMMenuTypes.SCANNER_DOCK.get(), containerId, ScannerDockBlockEntity.SLOTS, ScannerDockBlockEntity.DATA_COUNT);
         addSlots(playerInventory);
     }
 
@@ -29,6 +29,17 @@ public class ScannerDockMenu extends MachineMenu {
         addMachineSlot(ScannerDockBlockEntity.SCANNER, SCANNER_X, SLOT_Y);
         addMachineSlot(ScannerDockBlockEntity.OUTPUT, OUTPUT_X, SLOT_Y);
         addPlayerInventory(playerInventory, 8, 84);
+    }
+
+    /** In K. */
+    public double temperature() {
+        return value(ScannerDockBlockEntity.DATA_TEMPERATURE) / 1000.0;
+    }
+
+    /** In seconds, infinite for none. */
+    public double t2() {
+        int seconds = value(ScannerDockBlockEntity.DATA_T2);
+        return seconds == Integer.MAX_VALUE ? Double.POSITIVE_INFINITY : seconds;
     }
 
     public boolean hasScanner() {
