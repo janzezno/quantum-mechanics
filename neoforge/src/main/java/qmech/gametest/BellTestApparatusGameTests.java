@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -224,14 +225,15 @@ public final class BellTestApparatusGameTests {
         helper.succeed();
     }
 
-    /** The guide's setup. */
+    /** The guide's setup: on the cryostat's top edge, the source keeps a face open beside the apparatus. */
     @GameTest(template = QMGameTestTemplates.EMPTY_17X5X17, timeoutTicks = 600)
     public static void aSourceAndAnApparatusWithEjectOnPassTheSameCellsRound(GameTestHelper helper) {
         DilutionRefrigeratorBlockEntity fridge = DilutionRefrigeratorGameTests.build(helper, CORE, Direction.NORTH);
         DilutionRefrigeratorGameTests.setTemperature(helper, fridge, Cryogenics.DILUTION_BASE_TEMPERATURE);
-        helper.setBlock(CORE.west(), QMBlocks.ENTANGLEMENT_SOURCE.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.WEST));
-        EntanglementSourceBlockEntity source = helper.getBlockEntity(CORE.west());
-        BellTestApparatusBlockEntity apparatus = apparatus(helper, CORE.west(2), 8, 100, new int[4]);
+        BlockPos edge = CORE.west().above();
+        helper.setBlock(edge, QMBlocks.ENTANGLEMENT_SOURCE.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.WEST));
+        EntanglementSourceBlockEntity source = helper.getBlockEntity(edge);
+        BellTestApparatusBlockEntity apparatus = apparatus(helper, edge.west(), 8, 100, new int[4]);
         source.sideConfig().setEject(true);
         apparatus.sideConfig().setEject(true);
         apparatus.energy().setEnergy(BellTestApparatusBlockEntity.CAPACITY);
@@ -240,6 +242,7 @@ public final class BellTestApparatusGameTests {
             source.inventory().setStackInSlot(EntanglementSourceBlockEntity.INPUT, QMItems.QUBIT_CELL.toStack(2));
             long start = helper.getTick();
             helper.succeedWhen(() -> {
+                helper.assertBlockPresent(Blocks.AIR, edge.above());
                 helper.assertTrue(apparatus.measured() >= 5, "pairs measured: " + apparatus.measured());
                 QuantumMechanics.LOGGER.info("Two cells went round a source and an apparatus 5 times in {} ticks", helper.getTick() - start);
             });

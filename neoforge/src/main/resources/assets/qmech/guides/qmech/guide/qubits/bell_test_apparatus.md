@@ -58,8 +58,9 @@ At 90 % quality you'll want 800.
 
 ## Automation
 
-Put the apparatus directly against the outer face of an Entanglement Source and turn on **Eject** in the side
-configuration of both. The source pushes its pairs into the apparatus, and the apparatus pushes the empty cells back, so
+Build the Entanglement Source into an edge or corner of the refrigerator, so that it has more than one face open. Put the
+apparatus directly against one of them and keep another free, or you can't open the source any more. Then turn on
+**Eject** in the side configuration of both. The source pushes its pairs into the apparatus, and the apparatus pushes the empty cells back, so
 a couple of cells can run a whole batch. Hoppers and pipes work too. They won't put cells of two different pairs in
 together.
 
