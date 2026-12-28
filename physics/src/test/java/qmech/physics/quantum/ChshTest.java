@@ -124,6 +124,89 @@ class ChshTest {
     }
 
     @Test
+    void theStandardErrorCombinesTheFourSamples() {
+        // Each mean of n outcomes ±1 has variance (1 − E²)/n: (0.75 + 0.75 + 1 + 0)/100 = 0.025.
+        Chsh.Correlations result = new Chsh.Correlations(0.5, -0.5, 0, 1);
+        assertEquals(Math.sqrt(0.025), result.standardError(100), EPS);
+        assertEquals(Math.sqrt(0.1), result.standardError(25), EPS);
+    }
+
+    @Test
+    void theStandardErrorMatchesTheSpreadOfManyBatches() {
+        int batches = 2_000;
+        int perSetting = 50;
+        DensityMatrix source = BellState.PHI_PLUS.werner(0.9);
+        SplittableRandom random = new SplittableRandom(77);
+        double sum = 0;
+        double squares = 0;
+        for (int i = 0; i < batches; i++) {
+            Chsh.Batch batch = STANDARD.batch(perSetting);
+            while (!batch.isComplete()) {
+                batch.measure(source.copy(), random);
+            }
+            double s = batch.result().s();
+            sum += s;
+            squares += s * s;
+        }
+        double mean = sum / batches;
+        double spread = Math.sqrt(squares / batches - mean * mean);
+        double expected = STANDARD.expected(source).standardError(perSetting);
+        // A spread estimated from N batches is itself uncertain by 1/√(2N) of its size.
+        assertEquals(expected, spread, 5 * expected / Math.sqrt(2 * batches));
+    }
+
+    @Test
+    void aBatchResumedFromItsCountsEndsAsTheUninterruptedOne() {
+        int perSetting = 20;
+        DensityMatrix source = BellState.PHI_PLUS.werner(0.8);
+        for (int stop : new int[]{0, 1, 37, 79}) {
+            SplittableRandom random = new SplittableRandom(5);
+            SplittableRandom resumedRandom = new SplittableRandom(5);
+            Chsh.Batch whole = STANDARD.batch(perSetting);
+            Chsh.Batch part = STANDARD.batch(perSetting);
+            for (int i = 0; i < 4 * perSetting; i++) {
+                if (i == stop) {
+                    part = STANDARD.batch(perSetting, part.equalCounts(), part.differentCounts());
+                    assertEquals(stop, part.measured());
+                }
+                whole.measure(source.copy(), random);
+                part.measure(source.copy(), resumedRandom);
+            }
+            assertEquals(whole.result(), part.result());
+        }
+    }
+
+    @Test
+    void outcomesReadOneSideAtATimeCountTheSame() {
+        DensityMatrix source = BellState.PSI_MINUS.werner(0.8);
+        SplittableRandom random = new SplittableRandom(9);
+        SplittableRandom sidesRandom = new SplittableRandom(9);
+        Chsh.Batch whole = STANDARD.batch(10);
+        Chsh.Batch sides = STANDARD.batch(10);
+        while (!whole.isComplete()) {
+            whole.measure(source.copy(), random);
+            DensityMatrix pair = source.copy();
+            int setting = sides.drawSetting(sidesRandom);
+            int a = pair.apply(STANDARD.toZ(0, setting), 0).measure(0, MeasurementBasis.Z, sidesRandom);
+            int b = pair.apply(STANDARD.toZ(1, setting), 1).measure(1, MeasurementBasis.Z, sidesRandom);
+            sides.record(setting, a == b);
+        }
+        assertEquals(whole.result(), sides.result());
+    }
+
+    @Test
+    void rejectImpossibleCounts() {
+        int[] none = new int[4];
+        assertThrows(IllegalArgumentException.class, () -> STANDARD.batch(5, new int[3], none));
+        assertThrows(IllegalArgumentException.class, () -> STANDARD.batch(5, none, new int[]{0, -1, 0, 0}));
+        assertThrows(IllegalArgumentException.class, () -> STANDARD.batch(5, new int[]{3, 0, 0, 0}, new int[]{3, 0, 0, 0}));
+        Chsh.Batch batch = STANDARD.batch(1);
+        batch.record(2, true);
+        assertThrows(IllegalStateException.class, () -> batch.record(2, true));
+        assertEquals(1, batch.measured());
+    }
+
+    @Test
     void rejectInvalidAnglesBatchSizesAndRegisters() {
         assertThrows(IllegalArgumentException.class, () -> new Chsh(0, Double.NaN, 0, 0));
         assertThrows(IllegalArgumentException.class, () -> new Chsh(0, 0, 0, Double.POSITIVE_INFINITY));

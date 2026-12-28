@@ -14,7 +14,8 @@ The Entanglement Source turns two empty Qubit Cells into an entangled pair: two 
 measuring one decides what the other will show. It is built into the wall of a
 [Dilution Refrigerator](dilution_refrigerator.md), because entangling only works at millikelvin.
 
-See also: [Helium cooling and shielding](../theory/cooling.md)
+See also: [Helium cooling and shielding](../theory/cooling.md) and
+[Entanglement and Bell's inequality](../theory/entanglement.md)
 
 <ResearchLocked research="qmech:superposition">
 
@@ -42,7 +43,7 @@ entangled. It depends only on the temperature inside the refrigerator.
 | 130 mK | 71 % |
 | 4 K | 0.3 % |
 
-Pairs made above 130 mK are too noisy for a Bell test, however many of them you measure. The panel says when it's cold
+Pairs made above 130 mK are too noisy for a [Bell test](bell_test_apparatus.md), however many of them you measure. The panel says when it's cold
 enough. A refrigerator that has just started precooling makes useless pairs, so wait for it to get below 130 mK
 before feeding cells in.
 

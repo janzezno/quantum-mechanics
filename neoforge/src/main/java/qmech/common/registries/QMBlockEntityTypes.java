@@ -27,6 +27,7 @@ import qmech.common.environment.CryostatPortBlockEntity;
 import qmech.common.environment.DilutionRefrigeratorBlockEntity;
 import qmech.common.laboratory.LaboratoryWorkbenchBlockEntity;
 import qmech.common.materials.MineralDigesterBlockEntity;
+import qmech.common.qubit.BellTestApparatusBlockEntity;
 import qmech.common.qubit.BlochViewerBlockEntity;
 import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.GateStationBlockEntity;
@@ -128,6 +129,8 @@ public final class QMBlockEntityTypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EntanglementSourceBlockEntity>> ENTANGLEMENT_SOURCE = BLOCK_ENTITY_TYPES.register(
             "entanglement_source", () -> BlockEntityType.Builder.of(EntanglementSourceBlockEntity::new, QMBlocks.ENTANGLEMENT_SOURCE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BellTestApparatusBlockEntity>> BELL_TEST_APPARATUS = BLOCK_ENTITY_TYPES.register(
+            "bell_test_apparatus", () -> BlockEntityType.Builder.of(BellTestApparatusBlockEntity::new, QMBlocks.BELL_TEST_APPARATUS.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhotonicGeneratorBlockEntity>> PHOTONIC_GENERATOR = BLOCK_ENTITY_TYPES.register(
             "photonic_generator", () -> BlockEntityType.Builder.of(PhotonicGeneratorBlockEntity::new, QMBlocks.PHOTONIC_GENERATOR.get()).build(null));

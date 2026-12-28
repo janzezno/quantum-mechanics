@@ -654,6 +654,9 @@
     "qmech:basic_generator": {
       "noise": 1.0
     },
+    "qmech:bell_test_apparatus": {
+      "noise": 1.0
+    },
     "qmech:bloch_viewer": {
       "noise": 1.0
     },

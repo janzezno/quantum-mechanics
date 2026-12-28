@@ -28,5 +28,6 @@ whenever you like. Each topic ends with a link to the part of the lab where you 
 
 - [Qubits and gates](qubits.md)
 - [Superposition and measurement](measurement.md)
+- [Entanglement and Bell's inequality](entanglement.md)
 - [Decoherence](decoherence.md)
 - [Ramsey sensing](scanner.md)

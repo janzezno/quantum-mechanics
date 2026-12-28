@@ -38,6 +38,7 @@ import qmech.common.environment.DilutionRefrigeratorBlock;
 import qmech.common.laboratory.LaboratoryWorkbenchBlock;
 import qmech.common.machine.MachineBlock;
 import qmech.common.materials.MineralDigesterBlock;
+import qmech.common.qubit.BellTestApparatusBlock;
 import qmech.common.qubit.BlochViewerBlock;
 import qmech.common.qubit.EntanglementSourceBlock;
 import qmech.common.qubit.GateStationBlock;
@@ -156,6 +157,8 @@ public final class QMBlocks {
 
     public static final DeferredBlock<EntanglementSourceBlock> ENTANGLEMENT_SOURCE = BLOCKS.registerBlock("entanglement_source",
             EntanglementSourceBlock::new, machineProperties());
+    public static final DeferredBlock<BellTestApparatusBlock> BELL_TEST_APPARATUS = BLOCKS.registerBlock("bell_test_apparatus",
+            BellTestApparatusBlock::new, machineProperties());
 
     public static final DeferredBlock<PhotonicGeneratorBlock> PHOTONIC_GENERATOR = BLOCKS.registerBlock("photonic_generator", PhotonicGeneratorBlock::new,
             machineProperties());

@@ -52,6 +52,7 @@ public final class QMItems {
     public static final DeferredItem<BlockItem> MIXING_CHAMBER = ITEMS.registerSimpleBlockItem(QMBlocks.MIXING_CHAMBER);
     public static final DeferredItem<BlockItem> DILUTION_REFRIGERATOR = ITEMS.registerSimpleBlockItem(QMBlocks.DILUTION_REFRIGERATOR);
     public static final DeferredItem<BlockItem> ENTANGLEMENT_SOURCE = ITEMS.registerSimpleBlockItem(QMBlocks.ENTANGLEMENT_SOURCE);
+    public static final DeferredItem<BlockItem> BELL_TEST_APPARATUS = ITEMS.registerSimpleBlockItem(QMBlocks.BELL_TEST_APPARATUS);
     public static final DeferredItem<BlockItem> PHOTONIC_GENERATOR = ITEMS.registerSimpleBlockItem(QMBlocks.PHOTONIC_GENERATOR);
     public static final DeferredItem<BlockItem> POWER_LASER = ITEMS.registerSimpleBlockItem(QMBlocks.POWER_LASER);
     public static final DeferredItem<BlockItem> COPPER_CABLE = ITEMS.registerSimpleBlockItem(QMBlocks.COPPER_CABLE);

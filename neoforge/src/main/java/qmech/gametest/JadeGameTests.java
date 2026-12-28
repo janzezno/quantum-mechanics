@@ -26,6 +26,7 @@ import qmech.common.laboratory.LaboratoryWorkbenchBlockEntity;
 import qmech.common.machine.MachineBlockEntity;
 import qmech.common.materials.MineralDigesterBlockEntity;
 import qmech.common.materials.MineralDigestingRecipe;
+import qmech.common.qubit.BellTestApparatusBlockEntity;
 import qmech.common.qubit.QubitMachineBlockEntity;
 import qmech.common.qubit.QubitState;
 import qmech.common.qubit.QubitStorageBlockEntity;
@@ -115,6 +116,18 @@ public class JadeGameTests {
         CompoundTag expected = number(JadeReading.PREPARED, 3);
         expected.putLong(JadeReading.EMPTY.name(), 10);
         check(helper, CENTER, expected);
+        helper.succeed();
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void theBellTestShowsHowFarItsBatchIs(GameTestHelper helper) {
+        helper.setBlock(CENTER, QMBlocks.BELL_TEST_APPARATUS.get());
+        BellTestApparatusBlockEntity apparatus = helper.getBlockEntity(CENTER);
+        CompoundTag saved = apparatus.saveWithoutMetadata(helper.getLevel().registryAccess());
+        saved.putIntArray("equal", new int[]{30, 20, 10, 0});
+        saved.putIntArray("different", new int[]{0, 10, 20, 10});
+        apparatus.loadWithComponents(saved, helper.getLevel().registryAccess());
+        check(helper, CENTER, number(JadeReading.PROGRESS, 25));
         helper.succeed();
     }
 

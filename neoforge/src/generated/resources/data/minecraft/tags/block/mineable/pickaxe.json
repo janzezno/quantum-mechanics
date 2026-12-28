@@ -35,6 +35,7 @@
     "qmech:mixing_chamber",
     "qmech:dilution_refrigerator",
     "qmech:entanglement_source",
+    "qmech:bell_test_apparatus",
     "qmech:photonic_generator",
     "qmech:power_laser",
     "qmech:copper_cable",

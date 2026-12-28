@@ -81,6 +81,7 @@ public class QMBlockStateProvider extends BlockStateProvider {
         machine(QMBlocks.QUBIT_GENERATOR.get(), "qubit_generator", tier2);
         machine(QMBlocks.GATE_STATION.get(), "gate_station", tier2);
         machine(QMBlocks.MEASUREMENT_CHAMBER.get(), "measurement_chamber", tier2);
+        machine(QMBlocks.BELL_TEST_APPARATUS.get(), "bell_test_apparatus", tier2);
         machine(QMBlocks.BLOCH_VIEWER.get(), "bloch_viewer", tier2);
         machine(QMBlocks.QUBIT_STORAGE.get(), "qubit_storage", tier2);
         machine(QMBlocks.SCANNER_DOCK.get(), "scanner_dock", tier2);

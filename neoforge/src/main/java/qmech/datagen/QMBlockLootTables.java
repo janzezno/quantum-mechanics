@@ -43,6 +43,7 @@ public class QMBlockLootTables extends BlockLootSubProvider {
         dropSelf(QMBlocks.MIXING_CHAMBER.get());
         dropSelf(QMBlocks.DILUTION_REFRIGERATOR.get());
         dropSelf(QMBlocks.ENTANGLEMENT_SOURCE.get());
+        dropSelf(QMBlocks.BELL_TEST_APPARATUS.get());
         dropSelf(QMBlocks.PHOTOELECTRIC_CELL.get());
         dropSelf(QMBlocks.SLIT_PLATE.get());
         dropSelf(QMBlocks.WHICH_PATH_DETECTOR.get());

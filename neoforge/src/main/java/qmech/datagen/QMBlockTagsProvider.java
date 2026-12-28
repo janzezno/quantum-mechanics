@@ -57,6 +57,7 @@ public class QMBlockTagsProvider extends BlockTagsProvider {
                 QMBlocks.MIXING_CHAMBER.get(),
                 QMBlocks.DILUTION_REFRIGERATOR.get(),
                 QMBlocks.ENTANGLEMENT_SOURCE.get(),
+                QMBlocks.BELL_TEST_APPARATUS.get(),
                 QMBlocks.PHOTONIC_GENERATOR.get(),
                 QMBlocks.POWER_LASER.get(),
                 QMBlocks.COPPER_CABLE.get(),

@@ -27,6 +27,7 @@ import qmech.common.environment.CryocoolerMenu;
 import qmech.common.environment.DilutionRefrigeratorMenu;
 import qmech.common.laboratory.LaboratoryWorkbenchMenu;
 import qmech.common.materials.MineralDigesterMenu;
+import qmech.common.qubit.BellTestApparatusMenu;
 import qmech.common.qubit.BlochViewerMenu;
 import qmech.common.qubit.EntanglementSourceMenu;
 import qmech.common.qubit.GateStationMenu;
@@ -124,6 +125,8 @@ public final class QMMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<EntanglementSourceMenu>> ENTANGLEMENT_SOURCE = MENU_TYPES.register("entanglement_source",
             () -> IMenuTypeExtension.create(EntanglementSourceMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<BellTestApparatusMenu>> BELL_TEST_APPARATUS = MENU_TYPES.register("bell_test_apparatus",
+            () -> IMenuTypeExtension.create(BellTestApparatusMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<PhotonicGeneratorMenu>> PHOTONIC_GENERATOR = MENU_TYPES.register("photonic_generator",
             () -> IMenuTypeExtension.create(PhotonicGeneratorMenu::new));

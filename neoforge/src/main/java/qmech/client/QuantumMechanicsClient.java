@@ -21,6 +21,7 @@ import qmech.client.render.BeamRenderer;
 import qmech.client.render.BlochViewerRenderer;
 import qmech.client.render.DetectionScreenRenderer;
 import qmech.client.render.DetectionScreenTextures;
+import qmech.client.screen.BellTestApparatusScreen;
 import qmech.client.screen.AtomOvenScreen;
 import qmech.client.screen.BasicGeneratorScreen;
 import qmech.client.screen.BeamSourceScreen;
@@ -103,6 +104,7 @@ public class QuantumMechanicsClient {
         event.register(QMMenuTypes.CRYOCOOLER.get(), CryocoolerScreen::new);
         event.register(QMMenuTypes.DILUTION_REFRIGERATOR.get(), DilutionRefrigeratorScreen::new);
         event.register(QMMenuTypes.ENTANGLEMENT_SOURCE.get(), EntanglementSourceScreen::new);
+        event.register(QMMenuTypes.BELL_TEST_APPARATUS.get(), BellTestApparatusScreen::new);
         event.register(QMMenuTypes.PHOTONIC_GENERATOR.get(), PhotonicGeneratorScreen::new);
         event.register(QMMenuTypes.POWER_LASER.get(), PowerLaserScreen::new);
         event.register(QMMenuTypes.QUANTUM_SCANNER.get(), QuantumScannerScreen::new);

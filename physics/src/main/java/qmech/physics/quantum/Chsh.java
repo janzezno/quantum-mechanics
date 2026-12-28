@@ -8,6 +8,10 @@ import java.util.random.RandomGenerator;
  */
 public final class Chsh {
 
+    /** The largest S that outcomes fixed in advance can reach. */
+    public static final double CLASSICAL_LIMIT = 2;
+    public static final int SETTINGS = 4;
+
     private final Axis[] alice;
     private final Axis[] bob;
 
@@ -28,7 +32,17 @@ public final class Chsh {
     }
 
     public Batch batch(int pairsPerSetting) {
-        return new Batch(pairsPerSetting);
+        return new Batch(pairsPerSetting, new int[SETTINGS], new int[SETTINGS]);
+    }
+
+    /** Carries on a batch from the outcomes counted so far at each setting. */
+    public Batch batch(int pairsPerSetting, int[] equal, int[] different) {
+        return new Batch(pairsPerSetting, equal, different);
+    }
+
+    /** Turns the axis that {@code qubit} is measured along at a batch's {@code setting} onto Z. */
+    public Gate toZ(int qubit, int setting) {
+        return (qubit == 0 ? alice[setting / 2] : bob[setting % 2]).toZ;
     }
 
     private static void requirePair(DensityMatrix pair) {
@@ -64,51 +78,104 @@ public final class Chsh {
         public double s() {
             return Math.abs(e00 + e01 + e10 - e11);
         }
+
+        /** Of S, for a sample of {@code pairsPerSetting} pairs behind each correlation. */
+        public double standardError(int pairsPerSetting) {
+            return Math.sqrt((4 - e00 * e00 - e01 * e01 - e10 * e10 - e11 * e11) / pairsPerSetting);
+        }
     }
 
     /** An equal number of fresh pairs for each of the four setting combinations, in random order without replacement. */
     public final class Batch {
 
         private final int pairsPerSetting;
-        private final int[] remaining;
-        private final int[] sums = new int[4];
-        private long pairsLeft;
+        private final int[] equal;
+        private final int[] different;
+        private int measured;
 
-        private Batch(int pairsPerSetting) {
+        private Batch(int pairsPerSetting, int[] equal, int[] different) {
             if (pairsPerSetting <= 0) {
                 throw new IllegalArgumentException("Need at least one pair per setting, got " + pairsPerSetting);
             }
+            if (equal.length != SETTINGS || different.length != SETTINGS) {
+                throw new IllegalArgumentException("A CHSH batch counts " + SETTINGS + " settings");
+            }
+            for (int i = 0; i < SETTINGS; i++) {
+                if (equal[i] < 0 || different[i] < 0 || (long) equal[i] + different[i] > pairsPerSetting) {
+                    throw new IllegalArgumentException("Impossible counts at setting " + i + ": " + equal[i] + " and " + different[i]);
+                }
+                measured += equal[i] + different[i];
+            }
             this.pairsPerSetting = pairsPerSetting;
-            remaining = new int[]{pairsPerSetting, pairsPerSetting, pairsPerSetting, pairsPerSetting};
-            pairsLeft = 4L * pairsPerSetting;
+            this.equal = equal.clone();
+            this.different = different.clone();
         }
 
         /** Consumes one trial and leaves both qubits collapsed in their measured bases. */
         public void measure(DensityMatrix pair, RandomGenerator random) {
-            if (pairsLeft == 0) {
-                throw new IllegalStateException("The CHSH batch is complete");
-            }
             requirePair(pair);
-            long draw = random.nextLong(pairsLeft);
-            int setting = 0;
-            while (draw >= remaining[setting]) {
-                draw -= remaining[setting];
-                setting++;
-            }
+            int setting = drawSetting(random);
             int a = alice[setting / 2].measure(pair, 0, random);
             int b = bob[setting % 2].measure(pair, 1, random);
-            sums[setting] += a == b ? 1 : -1;
-            remaining[setting]--;
-            pairsLeft--;
+            record(setting, a == b);
+        }
+
+        /** The next pair's setting, 2i + j for aᵢ and bⱼ. {@link #record} then counts its outcomes. */
+        public int drawSetting(RandomGenerator random) {
+            if (isComplete()) {
+                throw new IllegalStateException("The CHSH batch is complete");
+            }
+            long draw = random.nextLong(pairs() - measured);
+            int setting = 0;
+            while (draw >= remaining(setting)) {
+                draw -= remaining(setting);
+                setting++;
+            }
+            return setting;
+        }
+
+        public void record(int setting, boolean equalOutcomes) {
+            if (remaining(setting) == 0) {
+                throw new IllegalStateException("Setting " + setting + " already has its " + pairsPerSetting + " pairs");
+            }
+            (equalOutcomes ? equal : different)[setting]++;
+            measured++;
+        }
+
+        private int remaining(int setting) {
+            return pairsPerSetting - equal[setting] - different[setting];
+        }
+
+        public long pairs() {
+            return (long) SETTINGS * pairsPerSetting;
+        }
+
+        public int measured() {
+            return measured;
+        }
+
+        public boolean isComplete() {
+            return measured == pairs();
+        }
+
+        public int[] equalCounts() {
+            return equal.clone();
+        }
+
+        public int[] differentCounts() {
+            return different.clone();
         }
 
         /** Available only after all four samples are complete. */
         public Correlations result() {
-            if (pairsLeft != 0) {
-                throw new IllegalStateException("The CHSH batch still needs " + pairsLeft + " pairs");
+            if (!isComplete()) {
+                throw new IllegalStateException("The CHSH batch still needs " + (pairs() - measured) + " pairs");
             }
-            double n = pairsPerSetting;
-            return new Correlations(sums[0] / n, sums[1] / n, sums[2] / n, sums[3] / n);
+            return new Correlations(correlation(0), correlation(1), correlation(2), correlation(3));
+        }
+
+        private double correlation(int setting) {
+            return (double) (equal[setting] - different[setting]) / pairsPerSetting;
         }
     }
 }

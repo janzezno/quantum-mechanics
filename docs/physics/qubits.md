@@ -267,6 +267,19 @@ even though concurrence is already positive above $1/3$.
 
 For a sampled test, `Chsh.Batch` fixes the number of pairs per setting before the first measurement.
 It draws settings without replacement from those four quotas. Each trial measures one fresh pair,
-leaves both qubits collapsed along their chosen axes and adds the product to that setting's sum.
-Only a complete batch returns the four means. Sampling fluctuates, so even a value above 2 needs
-a statistical check before it counts as evidence of a violation.
+leaves both qubits collapsed along their chosen axes and counts whether the two outcomes agreed.
+Only a complete batch returns the four means.
+
+Each mean of $n$ outcomes $\pm 1$ has variance $(1-E_{ij}^2)/n$, and the four samples are independent,
+so the standard error of S is
+
+$$\sigma_S = \sqrt{\frac{4 - \sum E_{ij}^2}{n}}.$$
+
+At the best angles a perfect pair has $E_{ij}^2 = 1/2$, so $\sigma_S = \sqrt{2/n}$. The Bell Test
+Apparatus counts S as a violation when it lies at least $3\sigma_S$ above 2.
+
+The apparatus measures halves of a stored pair, so it takes the steps one at a time:
+`Batch.drawSetting` picks the angles, `Chsh.toZ` gives the rotation for each side, and
+`Batch.record` counts the outcome. It shows no correlation before the batch is complete. If a player
+could watch S build up and restart an unlucky batch, the batches that finished would no longer be a
+fair sample.

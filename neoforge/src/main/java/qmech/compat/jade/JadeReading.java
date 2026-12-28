@@ -18,6 +18,7 @@ import qmech.common.laboratory.LaboratoryWorkbenchBlockEntity;
 import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory;
 import qmech.common.materials.MineralDigesterBlockEntity;
+import qmech.common.qubit.BellTestApparatusBlockEntity;
 import qmech.common.qubit.BlochViewerBlockEntity;
 import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.MeasurementChamberBlockEntity;
@@ -87,6 +88,7 @@ public enum JadeReading {
             // The chamber's draw counter includes repeat measurements, which don't count towards research.
             case MeasurementChamberBlockEntity chamber -> MEASUREMENTS.put(data, chamber.count(0) + chamber.count(1));
             case BlochViewerBlockEntity viewer -> MEASUREMENTS.put(data, viewer.counted());
+            case BellTestApparatusBlockEntity apparatus -> PROGRESS.percent(data, apparatus.measured(), apparatus.pairs());
             case EntanglementSourceBlockEntity source -> {
                 PROGRESS.percent(data, source.progress(), EntanglementSourceBlockEntity.TICKS_PER_PAIR);
                 if (!Double.isNaN(source.visibility())) {
