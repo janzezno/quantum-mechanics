@@ -87,6 +87,7 @@ public class QubitGameTests {
             states.add(new QubitState(vector, true, QubitState.UNSTAMPED));
             states.add(new QubitState(vector, false, 123_456_789_012L));
         }
+        states.add(QubitState.half(new QubitState.PairHalf(new UUID(0x0123_4567_89AB_CDEFL, 0x7EDC_BA98_7654_3210L), 1, 7)));
         for (QubitState state : states) {
             ItemStack cell = QMItems.QUBIT_CELL.toStack();
             cell.set(QMDataComponents.QUBIT_STATE, state);
@@ -102,6 +103,8 @@ public class QubitGameTests {
             ByteBuffer plain = ByteBuffer.allocate(Double.BYTES + Long.BYTES).putDouble(state.vector().z()).putLong(state.time());
             helper.assertTrue(state.vector().z() == 0 || !contains(first, Arrays.copyOfRange(plain.array(), 0, Double.BYTES)), "a packet shows z of " + state);
             helper.assertTrue(!contains(first, Arrays.copyOfRange(plain.array(), Double.BYTES, plain.capacity())), "a packet shows the clock of " + state);
+            helper.assertTrue(state.pair() == null || !contains(first, ByteBuffer.allocate(Long.BYTES).putLong(state.pair().id().getMostSignificantBits()).array()),
+                    "a packet shows the pair of " + state);
             RegistryFriendlyByteBuf buffer = buffer(level);
             try {
                 buffer.writeBytes(first);
@@ -111,7 +114,8 @@ public class QubitGameTests {
             }
             // A client without the key holds a placeholder and sends the seal back unchanged.
             QubitState view = QubitSeal.clientView(state);
-            helper.assertTrue(view.seal() != null && view.vector().equals(BlochVector.MIXED) && !view.measured() && view.time() == QubitState.UNSTAMPED,
+            helper.assertTrue(view.seal() != null && view.vector().equals(BlochVector.MIXED) && !view.measured() && view.time() == QubitState.UNSTAMPED
+                            && view.pair() == null,
                     "a client could read " + state + " as " + view);
             ItemStack client = QMItems.QUBIT_CELL.toStack();
             client.set(QMDataComponents.QUBIT_STATE, view);

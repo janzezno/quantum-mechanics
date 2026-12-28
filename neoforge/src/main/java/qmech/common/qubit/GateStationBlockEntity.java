@@ -4,6 +4,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -36,8 +37,8 @@ public class GateStationBlockEntity extends QubitMachineBlockEntity {
     }
 
     @Override
-    protected QubitState process(ItemStack cell) {
-        return cell.get(QMDataComponents.QUBIT_STATE).apply(gate.operation(angle));
+    protected QubitState process(ServerLevel level, ItemStack cell) {
+        return Qubits.apply(level.getServer(), cell.get(QMDataComponents.QUBIT_STATE), gate.operation(angle));
     }
 
     public void stepGate(int steps) {

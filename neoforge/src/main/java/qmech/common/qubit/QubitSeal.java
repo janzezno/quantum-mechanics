@@ -5,6 +5,7 @@ import java.nio.ByteBuffer;
 import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
 import java.util.Arrays;
+import java.util.UUID;
 import java.util.function.Supplier;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -27,8 +28,8 @@ public final class QubitSeal {
 
     private static final int NONCE_BYTES = 12;
     private static final int TAG_BITS = 128;
-    /** Three coordinates, the measured flag and the clock. */
-    private static final int PLAIN_BYTES = 3 * Double.BYTES + 1 + Long.BYTES;
+    /** Three coordinates, the measured flag, the clock, then a pair flag, the pair's id, the half and its custody. */
+    private static final int PLAIN_BYTES = 3 * Double.BYTES + 1 + Long.BYTES + 1 + 2 * Long.BYTES + 1 + Integer.BYTES;
     private static final int SEALED_BYTES = NONCE_BYTES + PLAIN_BYTES + TAG_BITS / 8;
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -61,6 +62,11 @@ public final class QubitSeal {
         ByteBuffer plain = ByteBuffer.allocate(PLAIN_BYTES);
         plain.putDouble(state.vector().x()).putDouble(state.vector().y()).putDouble(state.vector().z());
         plain.put((byte) (state.measured() ? 1 : 0)).putLong(state.time());
+        QubitState.PairHalf pair = state.pair();
+        if (pair != null) {
+            plain.put((byte) 1).putLong(pair.id().getMostSignificantBits()).putLong(pair.id().getLeastSignificantBits()).put((byte) pair.half())
+                    .putInt(pair.custody());
+        }
         byte[] sealed = new byte[SEALED_BYTES];
         byte[] nonce = new byte[NONCE_BYTES];
         RANDOM.nextBytes(nonce);
@@ -86,7 +92,11 @@ public final class QubitSeal {
             Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
             cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, bytes, 0, NONCE_BYTES));
             ByteBuffer plain = ByteBuffer.wrap(cipher.doFinal(bytes, NONCE_BYTES, bytes.length - NONCE_BYTES));
-            return new QubitState(new BlochVector(plain.getDouble(), plain.getDouble(), plain.getDouble()), plain.get() != 0, plain.getLong());
+            BlochVector vector = new BlochVector(plain.getDouble(), plain.getDouble(), plain.getDouble());
+            boolean measured = plain.get() != 0;
+            long time = plain.getLong();
+            QubitState.PairHalf pair = plain.get() != 0 ? new QubitState.PairHalf(new UUID(plain.getLong(), plain.getLong()), plain.get(), plain.getInt()) : null;
+            return new QubitState(vector, measured, time, pair, null);
         } catch (GeneralSecurityException | IllegalArgumentException exception) {
             // Sealed by an earlier run, or altered.
             return QubitState.HIDDEN;

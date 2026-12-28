@@ -18,6 +18,7 @@ import qmech.common.guide.LaboratoryManualItem;
 import qmech.common.machine.MachineCapabilities;
 import qmech.common.network.QMPayloads;
 import qmech.common.qubit.QubitSeal;
+import qmech.common.qubit.Qubits;
 import qmech.common.registries.QMAttachmentTypes;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.common.registries.QMBlocks;
@@ -80,6 +81,7 @@ public class QuantumMechanics {
         NeoForge.EVENT_BUS.addListener(Environments::onServerStopped);
         NeoForge.EVENT_BUS.addListener(QubitSeal::onServerAboutToStart);
         NeoForge.EVENT_BUS.addListener(QubitSeal::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(Qubits::onEntityLeaveLevel);
         NeoForge.EVENT_BUS.addListener(Environments::onDataMapsUpdated);
         NeoForge.EVENT_BUS.addListener(Research::onServerStarted);
         NeoForge.EVENT_BUS.addListener(Research::onPlayerLoggedIn);

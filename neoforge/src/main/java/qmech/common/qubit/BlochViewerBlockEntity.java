@@ -5,8 +5,9 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -19,7 +20,6 @@ import qmech.common.registries.QMBlockEntityTypes;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMSoundEvents;
 import qmech.physics.quantum.BlochVector;
-import qmech.physics.quantum.QubitMeasurement;
 
 /**
  * Measures one axis per cell, cycling X, Y, Z on fresh preparations only: a used cell still collapses but counts for no
@@ -69,14 +69,14 @@ public class BlochViewerBlockEntity extends QubitMachineBlockEntity {
     }
 
     @Override
-    protected QubitState process(ItemStack cell) {
+    protected QubitState process(ServerLevel level, ItemStack cell) {
         QubitState state = cell.get(QMDataComponents.QUBIT_STATE);
         if (counted == 0 && notCounted == 0) {
-            seed = nextSeed != null ? nextSeed : level != null ? level.getRandom().nextLong() : 0;
+            seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
             nextSeed = null;
         }
         int axis = (int) (counted % CYCLE.length);
-        QubitMeasurement measurement = state.measure(CYCLE[axis], seed, counted + notCounted);
+        Qubits.Measurement measurement = Qubits.measure(level.getServer(), state, CYCLE[axis].physics(), QubitState.draw(seed, counted + notCounted));
         if (state.measured()) {
             notCounted++;
         } else {
@@ -84,11 +84,11 @@ public class BlochViewerBlockEntity extends QubitMachineBlockEntity {
             counted++;
             updateEstimate();
             // Scheduled ticks coalesce a burst and deliver its last sample even if the input goes idle.
-            if (estimate != null && level != null) {
+            if (estimate != null) {
                 level.scheduleTick(worldPosition, getBlockState().getBlock(), SYNC_TICKS);
             }
         }
-        return state.collapse(measurement.state());
+        return measurement.state();
     }
 
     private long samples(int axis) {

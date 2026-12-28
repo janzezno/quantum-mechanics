@@ -171,6 +171,27 @@ has rank one, so a zero pivot is expected once the first column accounts for the
 remaining entries must then vanish to within rounding error. The register keeps the original entries
 so that repeated saves never introduce a new rounding step.
 
+### A half in a cell
+
+A Qubit Cell can hold one half of a saved pair
+([`Qubits`](../../neoforge/src/main/java/qmech/common/qubit/Qubits.java)). Every machine that reads the cell acts on
+that half's qubit in the shared matrix:
+
+- **Decay** runs from the half's own clock, at the place where it is read. Operations on different qubits commute, so
+  it doesn't matter that one half has caught up to the present and the other hasn't. Charging the partner's time later
+  gives the same matrix as charging both halves together.
+- **A gate** is the single-qubit gate on that qubit of the register.
+- **A measurement** collapses the shared matrix, so the partner's later outcomes follow the
+  [Born rule](#measurement) for the collapsed state, wherever the partner is. The measured half is now in a product
+  state with its partner. The cell keeps the eigenstate as a single qubit, and the pair releases that half.
+- **A half on its own.** When the partner is destroyed or measured, the remaining half's reduced state predicts every
+  measurement that can still be made on it (see [below](#what-survives-when-a-qubit-is-lost)). At its next read the
+  cell holds that state as a single qubit, and the pair is freed.
+
+A cell holds only a reference to its half, and copying the reference doesn't copy the qubit. Every read of a half
+hands the cell a new reference, and an older copy of the reference reads as a lost qubit: maximally mixed and
+already measured.
+
 ## What survives when a qubit is lost?
 
 The partial trace gives the state of the qubits we keep. For each row and column of that state, sum over

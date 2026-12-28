@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -17,7 +18,6 @@ import qmech.common.machine.MachineInventory;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMSoundEvents;
-import qmech.physics.quantum.QubitMeasurement;
 
 /**
  * Measures each prepared cell in its basis by the Born rule; the cell leaves in its outcome's eigenstate, marked as
@@ -67,15 +67,15 @@ public class MeasurementChamberBlockEntity extends QubitMachineBlockEntity {
     }
 
     @Override
-    protected QubitState process(ItemStack cell) {
+    protected QubitState process(ServerLevel level, ItemStack cell) {
         QubitState state = cell.get(QMDataComponents.QUBIT_STATE);
         if (run == 0) {
             startRun();
         }
-        QubitMeasurement measurement = state.measure(basis, seed, measurements());
+        Qubits.Measurement measurement = Qubits.measure(level.getServer(), state, basis.physics(), QubitState.draw(seed, measurements()));
         counts[state.measured() ? NOT_COUNTED : measurement.outcome()]++;
         setLastOutcome(measurement.outcome());
-        return state.collapse(measurement.state());
+        return measurement.state();
     }
 
     /** Another basis starts a new run. */

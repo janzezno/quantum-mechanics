@@ -2,6 +2,7 @@ package qmech.common.qubit;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -9,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import qmech.common.machine.MachineInventory;
 import qmech.common.registries.QMBlockEntityTypes;
+import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
 import qmech.physics.quantum.MeasurementBasis;
 
@@ -25,7 +27,8 @@ public class QubitGeneratorBlockEntity extends QubitMachineBlockEntity {
     }
 
     @Override
-    protected QubitState process(ItemStack cell) {
+    protected QubitState process(ServerLevel level, ItemStack cell) {
+        Qubits.discard(level.getServer(), cell.get(QMDataComponents.QUBIT_STATE));
         return QubitState.prepared(MeasurementBasis.Z.eigenstate(0), level.getGameTime());
     }
 

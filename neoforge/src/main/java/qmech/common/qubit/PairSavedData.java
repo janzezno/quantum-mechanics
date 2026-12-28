@@ -27,6 +27,8 @@ public final class PairSavedData extends SavedData {
     private static final String TAG_LIVE = "live";
     private static final String TAG_FIRST_TIME = "firstTime";
     private static final String TAG_SECOND_TIME = "secondTime";
+    private static final String TAG_FIRST_CUSTODY = "firstCustody";
+    private static final String TAG_SECOND_CUSTODY = "secondCustody";
     private static final String TAG_STATE = "state";
     private static final int BOTH = 3;
 
@@ -52,7 +54,7 @@ public final class PairSavedData extends SavedData {
         do {
             id = UUID.randomUUID();
         } while (pairs.containsKey(id));
-        pairs.put(id, new Entry(state.copy(), time, time, BOTH));
+        pairs.put(id, new Entry(state.copy(), time, time, 0, 0, BOTH));
         setDirty();
         return id;
     }
@@ -65,7 +67,24 @@ public final class PairSavedData extends SavedData {
         if (entry == null || (entry.live & bit) == 0) {
             return null;
         }
-        return new Snapshot(entry.state.copy(), entry.firstTime, entry.secondTime);
+        return new Snapshot(entry.state.copy(), entry.time[0], entry.time[1]);
+    }
+
+    /**
+     * The live entry for an in-place change of {@code half}, or null for a missing pair, a spent half or a stale
+     * reference. Each claim moves the half's custody on, so of two copies of one reference only the first one read
+     * keeps the qubit. A reference newer than the register (saved after it, before a crash) is taken as it is.
+     */
+    @Nullable
+    Entry claim(QubitState.PairHalf reference) {
+        Entry entry = pairs.get(reference.id());
+        int half = reference.half();
+        if (entry == null || (entry.live & bit(half)) == 0 || reference.custody() < entry.custody[half]) {
+            return null;
+        }
+        entry.custody[half] = reference.custody() + 1;
+        setDirty();
+        return entry;
     }
 
     /** Releases a permanently consumed half once. Unloading or moving a half never releases it. */
@@ -75,11 +94,9 @@ public final class PairSavedData extends SavedData {
         if (entry == null || (entry.live & bit) == 0) {
             return false;
         }
-        int remaining = entry.live & ~bit;
-        if (remaining == 0) {
+        entry.live &= ~bit;
+        if (entry.live == 0) {
             pairs.remove(id);
-        } else {
-            pairs.put(id, new Entry(entry.state, entry.firstTime, entry.secondTime, remaining));
         }
         setDirty();
         return true;
@@ -99,8 +116,10 @@ public final class PairSavedData extends SavedData {
             CompoundTag pair = new CompoundTag();
             pair.putUUID(TAG_ID, id);
             pair.putByte(TAG_LIVE, (byte) entry.live);
-            pair.putLong(TAG_FIRST_TIME, entry.firstTime);
-            pair.putLong(TAG_SECOND_TIME, entry.secondTime);
+            pair.putLong(TAG_FIRST_TIME, entry.time[0]);
+            pair.putLong(TAG_SECOND_TIME, entry.time[1]);
+            pair.putInt(TAG_FIRST_CUSTODY, entry.custody[0]);
+            pair.putInt(TAG_SECOND_CUSTODY, entry.custody[1]);
             pair.putLongArray(TAG_STATE, encode(entry.state));
             saved.add(pair);
         });
@@ -124,7 +143,8 @@ public final class PairSavedData extends SavedData {
                 continue;
             }
             try {
-                data.pairs.put(id, new Entry(decode(bits), pair.getLong(TAG_FIRST_TIME), pair.getLong(TAG_SECOND_TIME), live));
+                data.pairs.put(id, new Entry(decode(bits), pair.getLong(TAG_FIRST_TIME), pair.getLong(TAG_SECOND_TIME), pair.getInt(TAG_FIRST_CUSTODY),
+                        pair.getInt(TAG_SECOND_CUSTODY), live));
             } catch (IllegalArgumentException ex) {
                 QuantumMechanics.LOGGER.warn("Invalid state for pair {}: {}", id, ex.getMessage());
             }
@@ -154,7 +174,24 @@ public final class PairSavedData extends SavedData {
         return DensityMatrix.fromPairMatrix(ComplexMatrix.of(4, 4, entries));
     }
 
-    private record Entry(DensityMatrix state, long firstTime, long secondTime, int live) {
+    /** {@code time[h]} is the game tick up to which half h has decayed. */
+    static final class Entry {
+
+        final DensityMatrix state;
+        final long[] time;
+        final int[] custody;
+        private int live;
+
+        private Entry(DensityMatrix state, long firstTime, long secondTime, int firstCustody, int secondCustody, int live) {
+            this.state = state;
+            this.time = new long[] {firstTime, secondTime};
+            this.custody = new int[] {firstCustody, secondCustody};
+            this.live = live;
+        }
+
+        boolean isLive(int half) {
+            return (live & bit(half)) != 0;
+        }
     }
 
     /** Each time is the game tick up to which its qubit has decayed. */

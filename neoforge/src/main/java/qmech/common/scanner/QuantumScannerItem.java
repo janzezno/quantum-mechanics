@@ -37,11 +37,12 @@ import qmech.QuantumMechanics;
 import qmech.common.QMLang;
 import qmech.common.environment.Environments;
 import qmech.common.qubit.QubitState;
+import qmech.common.qubit.Qubits;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
 import qmech.common.registries.QMSoundEvents;
-import qmech.physics.quantum.BlochVector;
 import qmech.physics.quantum.Decoherence;
+import qmech.physics.quantum.Gates;
 import qmech.physics.quantum.RamseySensing;
 
 /**
@@ -130,9 +131,11 @@ public class QuantumScannerItem extends Item {
         long now = level.getGameTime();
         int[] plus = new int[RamseySensing.GROUPS];
         for (int shot = 0; shot < SHOTS; shot++) {
-            BlochVector probe = magazine.prepared().get(shot).settle(decoherence, now).vector();
+            // RamseySensing.shot through Qubits, so a probe that is half of a pair collapses its partner.
+            QubitState probe = Qubits.settle(level.getServer(), magazine.prepared().get(shot), decoherence, now);
             RamseySensing.Probe how = RamseySensing.probe(shot);
-            if (RamseySensing.shot(probe, how.turn(turns), how.basis(), random).outcome() == 0) {
+            probe = Qubits.apply(level.getServer(), probe, Gates.rz(how.turn(turns)));
+            if (Qubits.measure(level.getServer(), probe, how.basis(), random).outcome() == 0) {
                 plus[how.group()]++;
             }
         }

@@ -162,10 +162,10 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
     private void settle(int slot, Decoherence decoherence, long now) {
         ItemStack stack = inventory().getStackInSlot(slot);
         QubitState state = stack.get(QMDataComponents.QUBIT_STATE);
-        if (state == null) {
+        if (state == null || !(level instanceof ServerLevel serverLevel)) {
             return;
         }
-        QubitState settled = state.settle(decoherence, now);
+        QubitState settled = Qubits.settle(serverLevel.getServer(), state, decoherence, now);
         if (!settled.equals(state)) {
             stack.set(QMDataComponents.QUBIT_STATE, settled);
             setChanged();

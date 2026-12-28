@@ -52,9 +52,9 @@ public abstract class QubitMachineBlockEntity extends MachineBlockEntity {
         }
         ItemStack cell = input.copyWithCount(1);
         if (qubit != null) {
-            cell.set(QMDataComponents.QUBIT_STATE, qubit.settle(Environments.decoherence(level, pos), level.getGameTime()));
+            cell.set(QMDataComponents.QUBIT_STATE, Qubits.settle(level.getServer(), qubit, Environments.decoherence(level, pos), level.getGameTime()));
         }
-        QubitState result = process(cell);
+        QubitState result = process(level, cell);
         SoundEvent sound = completionSound();
         if (sound != null) {
             level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -67,7 +67,7 @@ public abstract class QubitMachineBlockEntity extends MachineBlockEntity {
     }
 
     /** The input cell's new state, already settled. Called only when the operation completes. */
-    protected abstract QubitState process(ItemStack cell);
+    protected abstract QubitState process(ServerLevel level, ItemStack cell);
 
     @Nullable
     protected SoundEvent completionSound() {
