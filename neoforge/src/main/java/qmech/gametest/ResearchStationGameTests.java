@@ -429,10 +429,11 @@ public class ResearchStationGameTests {
                 List.of(QMItems.ATOM_OVEN.get(), QMItems.BEAM_SPLITTER.get(), QMItems.MIRROR.get(), QMItems.PHASE_SHIFTER.get(),
                         QMItems.SINGLE_PHOTON_DETECTOR.get(), QMItems.SPIN_DETECTOR.get(), QMItems.STERN_GERLACH_MAGNET.get()), "items Matter Waves unlocks");
         helper.assertValueEqual(Research.unlocks(helper.getLevel().getRecipeManager(), SPIN).stream().map(ItemStack::getItem).toList(),
-                List.of(QMItems.GATE_STATION.get(), QMItems.MEASUREMENT_CHAMBER.get(), QMItems.QUBIT_CELL.get(), QMItems.QUBIT_GENERATOR.get()),
+                List.of(QMItems.BLOCH_VIEWER.get(), QMItems.GATE_STATION.get(), QMItems.MEASUREMENT_CHAMBER.get(),
+                        QMItems.QUBIT_CELL.get(), QMItems.QUBIT_GENERATOR.get()),
                 "items Spin unlocks");
         helper.assertValueEqual(Research.unlocks(helper.getLevel().getRecipeManager(), SUPERPOSITION).stream().map(ItemStack::getItem).toList(),
-                List.of(QMItems.BELL_TEST_APPARATUS.get(), QMItems.BLOCH_VIEWER.get(), QMItems.CRYOCOOLER.get(), QMItems.CRYOSTAT_CASING.get(),
+                List.of(QMItems.BELL_TEST_APPARATUS.get(), QMItems.CRYOCOOLER.get(), QMItems.CRYOSTAT_CASING.get(),
                         QMItems.CRYOSTAT_PORT.get(), QMItems.DECOHERENCE_SHIELD.get(),
                         QMItems.DILUTION_REFRIGERATOR.get(), QMItems.ENTANGLEMENT_SOURCE.get(), QMItems.MIXING_CHAMBER.get(), QMItems.NIOBIUM_CABLE.get(),
                         QMItems.QUANTUM_SCANNER.get(), QMItems.QUBIT_STORAGE.get(), QMItems.SCANNER_DOCK.get()),

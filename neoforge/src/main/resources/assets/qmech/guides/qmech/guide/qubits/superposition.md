@@ -8,8 +8,8 @@ navigation:
 
 # Quantum Sensing: Superposition
 
-Quantum Sensing unlocks the [Quantum Scanner](quantum_scanner.md) and its [Dock](scanner_dock.md), the
-[Bloch Viewer](bloch_viewer.md), cold storage and superconducting cable. The **superposition experiment** for it needs
+Quantum Sensing unlocks the [Quantum Scanner](quantum_scanner.md) and its [Dock](scanner_dock.md), cold storage and
+superconducting cable. The **superposition experiment** for it needs
 two batches of |+⟩ cells.
 
 See also: [Superposition and measurement](../theory/measurement.md)
@@ -44,6 +44,9 @@ Each run needs 300 freshly prepared cells, so you'll want hoppers to carry them 
 
 A chest of 27 cells takes about 25 seconds to get through, so a run of 300 takes around 4½ minutes. Carry the measured
 cells back up to the top chest, or close the loop with droppers, until the chamber has counted 300.
+
+If you want to see the state you're making first, send a few cells through a [Bloch Viewer](bloch_viewer.md) in place
+of the chamber.
 
 ## The two runs
 

@@ -69,10 +69,10 @@ Go through these in order, since each one unlocks the next experiment.
 
 ## Ore scanning
 
-1. [Qubit Control](../spin/stern_gerlach.md) unlocks Qubit Cells, the Qubit Generator, the Gate Station and the
-   Measurement Chamber.
-2. [Quantum Sensing](../qubits/superposition.md) unlocks the Quantum Scanner, Scanner Dock, Bloch Viewer, Qubit
-   Storage, Cryocooler, Decoherence Shield and Niobium Cable.
+1. [Qubit Control](../spin/stern_gerlach.md) unlocks Qubit Cells, the Qubit Generator, the Gate Station, the
+   Measurement Chamber and the Bloch Viewer.
+2. [Quantum Sensing](../qubits/superposition.md) unlocks the Quantum Scanner, Scanner Dock, Qubit Storage,
+   Cryocooler, Decoherence Shield and Niobium Cable.
 
 ## Optics
 

@@ -22,7 +22,7 @@
       "tag": "c:gems/amethyst"
     }
   ],
-  "research": "qmech:superposition",
+  "research": "qmech:spin",
   "result": {
     "count": 1,
     "id": "qmech:bloch_viewer"

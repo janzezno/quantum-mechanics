@@ -217,9 +217,9 @@ public class BlochViewerGameTests {
     }
 
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3, timeoutTicks = 300)
-    public static void superpositionUnlocksTheViewer(GameTestHelper helper) {
+    public static void spinUnlocksTheViewer(GameTestHelper helper) {
         UUID owner = UUID.randomUUID();
-        Research.grant(helper.getLevel().getServer(), owner, QMResearch.SPIN.location());
+        Research.grant(helper.getLevel().getServer(), owner, QMResearch.MATTER_WAVES.location());
         helper.setBlock(VIEWER, QMBlocks.LABORATORY_WORKBENCH.get());
         LaboratoryWorkbenchBlockEntity bench = helper.getBlockEntity(VIEWER);
         bench.setOwner(owner);
@@ -231,9 +231,9 @@ public class BlochViewerGameTests {
         }
         helper.startSequence()
                 .thenExecuteAfter(10, () -> {
-                    helper.assertValueEqual(bench.progress(), 0, "progress before Superposition");
-                    helper.assertTrue(QMResearch.SUPERPOSITION.location().equals(bench.missingResearch()), "wrong research gate");
-                    Research.grant(helper.getLevel().getServer(), owner, QMResearch.SUPERPOSITION.location());
+                    helper.assertValueEqual(bench.progress(), 0, "progress before Spin");
+                    helper.assertTrue(QMResearch.SPIN.location().equals(bench.missingResearch()), "wrong research gate");
+                    Research.grant(helper.getLevel().getServer(), owner, QMResearch.SPIN.location());
                 })
                 .thenWaitUntil(() -> helper.assertTrue(bench.inventory().getStackInSlot(LaboratoryWorkbenchBlockEntity.OUTPUT_SLOT)
                         .is(QMItems.BLOCH_VIEWER.get()), "expected a Bloch Viewer"))

@@ -2,7 +2,7 @@
 navigation:
   title: Bloch Viewer
   parent: qubits/qubits.md
-  position: 60
+  position: 45
   icon: qmech:bloch_viewer
 item_ids:
   - qmech:bloch_viewer
@@ -17,7 +17,7 @@ holographic sphere.
 
 See also: [Superposition and measurement](../theory/measurement.md)
 
-<ResearchLocked research="qmech:superposition">
+<ResearchLocked research="qmech:spin">
 
 It takes prepared cells from a hopper and uses 50 FE per cell. The measured cells come out the bottom, ready to go back
 to the Qubit Generator. Keep the space above the Viewer clear, since that's where the hologram goes.

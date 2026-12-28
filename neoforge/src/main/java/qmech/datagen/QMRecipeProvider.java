@@ -224,7 +224,7 @@ public class QMRecipeProvider extends RecipeProvider {
         laboratory(output, "measurement_chamber", new ItemStack(QMBlocks.MEASUREMENT_CHAMBER.get()), spin,
                 SizedIngredient.of(QMBlocks.QUANTUM_ANALYZER.get(), 1), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 1), SizedIngredient.of(Items.OBSERVER, 1));
-        laboratory(output, "bloch_viewer", new ItemStack(QMBlocks.BLOCH_VIEWER.get()), Optional.of(QMResearch.SUPERPOSITION.location()),
+        laboratory(output, "bloch_viewer", new ItemStack(QMBlocks.BLOCH_VIEWER.get()), spin,
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Tags.Items.GLASS_BLOCKS_COLORLESS, 2), SizedIngredient.of(QMTags.Items.SILICON, 2),
                 SizedIngredient.of(Tags.Items.GEMS_AMETHYST, 1));
