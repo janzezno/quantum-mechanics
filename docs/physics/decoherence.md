@@ -149,7 +149,28 @@ At 5 GHz that is about 1,200 at 288 K, 16 at 4 K, 0.1 at 100 mK and $4 \cdot 10^
 coupler shifts the qubits' phases at random during the operation. It is the same bath as T₁'s: a two-level system in
 it has $z_{eq} = 1/(2\bar n + 1)$.
 
-Code: [`ThermalPhotons`](../../physics/src/main/java/qmech/physics/thermal/ThermalPhotons.java).
+### Entangling through a thermal coupler
+
+The Entanglement Source entangles two qubits through a coupler with two modes at the refrigerator's inside
+temperature. A thermal mode is empty with probability $1/(1+\bar n)$, so both are empty with probability
+
+$$v = \frac{1}{(1+\bar n)^2}$$
+
+The operation makes Φ+ when both are empty. A photon in either mode kicks the qubits' phases and populations at random
+during the operation, which the model takes as fully scrambling the pair: it leaves the maximally mixed state $I/4$.
+The pair is the Werner state $v\,|\Phi^+\rangle\langle\Phi^+| + (1-v)\,I/4$, whose CHSH value is $2\sqrt2\,v$ at
+every choice of angles. It beats 2 only for $v > 1/\sqrt2$, that is $\bar n < 2^{1/4} - 1 = 0.189$, which at 5 GHz is
+below 130.5 mK.
+
+| T | n̄ | v | 2√2 v |
+|---|---|---|---|
+| 10 mK | 4·10⁻¹¹ | 1.000 | 2.83 |
+| 100 mK | 0.100 | 0.826 | 2.34 |
+| 130 mK | 0.188 | 0.709 | 2.005 |
+| 4 K | 16.2 | 0.0034 | 0.01 |
+
+Code: [`ThermalPhotons`](../../physics/src/main/java/qmech/physics/thermal/ThermalPhotons.java),
+[`ThermalCoupler`](../../physics/src/main/java/qmech/physics/thermal/ThermalCoupler.java).
 
 ## Lazy decay
 

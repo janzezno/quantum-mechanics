@@ -49,6 +49,7 @@ public class QMLangProvider extends LanguageProvider {
         addBlock(QMBlocks.CRYOSTAT_PORT, "Cryostat Port");
         addBlock(QMBlocks.MIXING_CHAMBER, "Mixing Chamber");
         addBlock(QMBlocks.DILUTION_REFRIGERATOR, "Dilution Refrigerator");
+        addBlock(QMBlocks.ENTANGLEMENT_SOURCE, "Entanglement Source");
         addBlock(QMBlocks.PHOTONIC_GENERATOR, "Photonic Generator");
         addBlock(QMBlocks.POWER_LASER, "Power Laser");
         addBlock(QMBlocks.COPPER_CABLE, "Copper Cable");

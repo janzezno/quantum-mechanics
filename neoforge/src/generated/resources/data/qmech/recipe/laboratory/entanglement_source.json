@@ -1,0 +1,26 @@
+{
+  "type": "qmech:laboratory",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "qmech:cryostat_casing"
+    },
+    {
+      "count": 1,
+      "item": "qmech:gate_station"
+    },
+    {
+      "count": 2,
+      "tag": "c:ingots/niobium"
+    },
+    {
+      "count": 2,
+      "tag": "c:silicon"
+    }
+  ],
+  "research": "qmech:superposition",
+  "result": {
+    "count": 1,
+    "id": "qmech:entanglement_source"
+  }
+}

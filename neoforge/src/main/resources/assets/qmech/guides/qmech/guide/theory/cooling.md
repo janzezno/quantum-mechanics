@@ -45,5 +45,10 @@ warm. In a 5 GHz mode there are about 1,200 at room temperature, 16 at 4 K, 0.1 
 10 mK. Every stray photon can kick a qubit's phase in the middle of an operation that should entangle them. A single
 stored cell barely notices, but entangling needs millikelvin.
 
+A mode at temperature T is empty with probability 1/(1 + n̄). The coupler in an
+[Entanglement Source](../qubits/entanglement_source.md) has two such modes, and a pair comes out cleanly entangled only
+when both are empty, so its quality is 1/(1 + n̄)². Otherwise the pair is scrambled into noise. A Bell test can tell
+the two apart only while the quality is above 1/√2, about 71 %, which is reached below 130 mK.
+
 To try this in the lab, see the [Cryocooler](../qubits/cryocooler.md) and the
 [Dilution Refrigerator](../qubits/dilution_refrigerator.md).

@@ -86,9 +86,11 @@ public class PairStorageGameTests {
             create(helper, data, source);
         }
         data.setDirty(false);
+        helper.assertTrue(data.isFull(), "a registry at the limit isn't full");
         helper.assertTrue(data.create(source, TIME) == null, "created a pair past the limit");
         helper.assertFalse(data.isDirty(), "refused creation dirtied the registry");
         helper.assertTrue(data.release(first, 0), "oldest pair was evicted");
+        helper.assertTrue(data.isFull(), "a pair with one live half doesn't free its slot");
         helper.assertTrue(data.create(source, TIME) == null, "reused a slot with a live half");
         helper.assertTrue(data.release(first, 1), "lost the remaining half");
         UUID next = create(helper, data, source);

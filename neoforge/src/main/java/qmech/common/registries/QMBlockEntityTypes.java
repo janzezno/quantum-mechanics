@@ -10,10 +10,10 @@ import qmech.common.beamline.DetectionScreenBlockEntity;
 import qmech.common.beamline.ElectronGunBlockEntity;
 import qmech.common.beamline.LaserEmitterBlockEntity;
 import qmech.common.beamline.LightSourceBlockEntity;
-import qmech.common.beamline.PowerLaserBlockEntity;
 import qmech.common.beamline.PhaseShifterBlockEntity;
 import qmech.common.beamline.PhotoelectricCellBlockEntity;
 import qmech.common.beamline.PolarizerBlockEntity;
+import qmech.common.beamline.PowerLaserBlockEntity;
 import qmech.common.beamline.SinglePhotonDetectorBlockEntity;
 import qmech.common.beamline.SlitPlateBlockEntity;
 import qmech.common.beamline.SpinDetectorBlockEntity;
@@ -28,6 +28,7 @@ import qmech.common.environment.DilutionRefrigeratorBlockEntity;
 import qmech.common.laboratory.LaboratoryWorkbenchBlockEntity;
 import qmech.common.materials.MineralDigesterBlockEntity;
 import qmech.common.qubit.BlochViewerBlockEntity;
+import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.GateStationBlockEntity;
 import qmech.common.qubit.MeasurementChamberBlockEntity;
 import qmech.common.qubit.QubitGeneratorBlockEntity;
@@ -124,6 +125,9 @@ public final class QMBlockEntityTypes {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DilutionRefrigeratorBlockEntity>> DILUTION_REFRIGERATOR = BLOCK_ENTITY_TYPES.register(
             "dilution_refrigerator", () -> BlockEntityType.Builder.of(DilutionRefrigeratorBlockEntity::new, QMBlocks.DILUTION_REFRIGERATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EntanglementSourceBlockEntity>> ENTANGLEMENT_SOURCE = BLOCK_ENTITY_TYPES.register(
+            "entanglement_source", () -> BlockEntityType.Builder.of(EntanglementSourceBlockEntity::new, QMBlocks.ENTANGLEMENT_SOURCE.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PhotonicGeneratorBlockEntity>> PHOTONIC_GENERATOR = BLOCK_ENTITY_TYPES.register(
             "photonic_generator", () -> BlockEntityType.Builder.of(PhotonicGeneratorBlockEntity::new, QMBlocks.PHOTONIC_GENERATOR.get()).build(null));

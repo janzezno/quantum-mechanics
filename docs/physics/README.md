@@ -41,7 +41,7 @@ positions, settings, temperatures), calls `:physics`, and applies the result.
 | [`qmech.physics.math`](../../physics/src/main/java/qmech/physics/math) | Complex numbers, small dense matrices, the sine integral |
 | [`qmech.physics.quantum`](../../physics/src/main/java/qmech/physics/quantum) | Bloch vectors, gates, state vectors and density matrices, decoherence, Stern–Gerlach, Ramsey sensing |
 | [`qmech.physics.optics`](../../physics/src/main/java/qmech/physics/optics) | Slit patterns, optical modes, photoelectric effect, photovoltaics |
-| [`qmech.physics.thermal`](../../physics/src/main/java/qmech/physics/thermal) | Cryostat cooling and warming |
+| [`qmech.physics.thermal`](../../physics/src/main/java/qmech/physics/thermal) | Cryostat cooling and warming, thermal photons, entangling through a thermal coupler |
 | [`qmech.physics.electric`](../../physics/src/main/java/qmech/physics/electric) | Cable attenuation, superconducting lines, energy splitting |
 | [`qmech.physics.stats`](../../physics/src/main/java/qmech/physics/stats) | Judging a measurement against a limit |
 | [`qmech.physics.sim`](../../physics/src/main/java/qmech/physics/sim) | Running simulation jobs off the server thread within a time budget |

@@ -260,6 +260,9 @@ public class QMRecipeProvider extends RecipeProvider {
                 SizedIngredient.of(QMItems.HELIUM_CANISTER.get(), 2));
         laboratory(output, "dilution_refrigerator", new ItemStack(QMBlocks.DILUTION_REFRIGERATOR.get()), sensing,
                 SizedIngredient.of(QMBlocks.CRYOCOOLER.get(), 1), SizedIngredient.of(QMTags.Items.SILICON, 2), SizedIngredient.of(Items.COMPARATOR, 1));
+        laboratory(output, "entanglement_source", new ItemStack(QMBlocks.ENTANGLEMENT_SOURCE.get()), sensing,
+                SizedIngredient.of(QMBlocks.CRYOSTAT_CASING.get(), 1), SizedIngredient.of(QMBlocks.GATE_STATION.get(), 1),
+                SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2), SizedIngredient.of(QMTags.Items.SILICON, 2));
     }
 
     private static void sternGerlach(RecipeOutput output) {

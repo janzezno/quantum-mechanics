@@ -2,6 +2,7 @@ package qmech.common.qubit;
 
 import io.netty.buffer.ByteBuf;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import qmech.common.QMLang;
 import qmech.common.registries.QMDataComponents;
+import qmech.common.registries.QMItems;
 
 /** An empty cell has no state component; a prepared one holds a {@link QubitState}. */
 public class QubitCellItem extends Item {
@@ -20,6 +22,7 @@ public class QubitCellItem extends Item {
      */
     public static final StreamCodec<ByteBuf, QubitState> STATE_STREAM_CODEC = QubitSeal.STREAM_CODEC;
     public static final int EMPTY_STACK = 16;
+    public static final int PAIR_TAGS = 1 << 16;
 
     public QubitCellItem(Properties properties) {
         super(properties);
@@ -42,15 +45,37 @@ public class QubitCellItem extends Item {
         return copy;
     }
 
-    /** A prepared cell never stacks: a stack would copy its qubit. */
+    public static boolean isPrepared(ItemStack stack) {
+        return stack.getItem() instanceof QubitCellItem && stack.has(QMDataComponents.QUBIT_STATE);
+    }
+
+    /** A stack would copy a qubit, except a new pair's two cells, which take their halves when first read. */
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        return stack.has(QMDataComponents.QUBIT_STATE) ? 1 : super.getMaxStackSize(stack);
+        if (!stack.has(QMDataComponents.QUBIT_STATE)) {
+            return super.getMaxStackSize(stack);
+        }
+        return stack.has(QMDataComponents.PAIR_TAG) ? 2 : 1;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         QMLang status = stack.has(QMDataComponents.QUBIT_STATE) ? QMLang.CELL_PREPARED : QMLang.CELL_EMPTY;
         tooltip.add(status.translate().withStyle(ChatFormatting.GRAY));
+        Integer tag = stack.get(QMDataComponents.PAIR_TAG);
+        if (tag != null && stack.has(QMDataComponents.QUBIT_STATE)) {
+            tooltip.add(QMLang.CELL_PAIR.translate(pairTag(tag)).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+    }
+
+    public static ItemStack pairOf(QubitState pair) {
+        ItemStack cells = new ItemStack(QMItems.QUBIT_CELL.get(), 2);
+        cells.set(QMDataComponents.QUBIT_STATE, pair);
+        cells.set(QMDataComponents.PAIR_TAG, (int) (pair.pair().id().getMostSignificantBits() >>> 48));
+        return cells;
+    }
+
+    public static String pairTag(int tag) {
+        return String.format(Locale.ROOT, "%04X", tag);
     }
 }

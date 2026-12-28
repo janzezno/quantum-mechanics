@@ -16,7 +16,7 @@ import qmech.common.registries.QMBlockEntityTypes;
  * check and unlinks them when the structure breaks or the controller goes; the link is not saved. The handlers look the
  * link up on every call, so a neighbour's cached handler goes quiet as soon as the port is unlinked.
  */
-public class CryostatPortBlockEntity extends BlockEntity {
+public class CryostatPortBlockEntity extends BlockEntity implements CryostatLink {
 
     private final IEnergyStorage energy = new PortEnergy();
     private final IItemHandler items = new PortItems();
@@ -27,7 +27,7 @@ public class CryostatPortBlockEntity extends BlockEntity {
         super(QMBlockEntityTypes.CRYOSTAT_PORT.get(), pos, state);
     }
 
-    /** The controller of the formed structure this port belongs to, or null when it belongs to none. */
+    @Override
     public void link(@Nullable BlockPos controller) {
         if (Objects.equals(this.controller, controller)) {
             return;
@@ -40,6 +40,7 @@ public class CryostatPortBlockEntity extends BlockEntity {
         }
     }
 
+    @Override
     @Nullable
     public BlockPos controller() {
         return controller;

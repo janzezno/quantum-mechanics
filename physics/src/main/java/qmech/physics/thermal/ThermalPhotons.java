@@ -5,8 +5,8 @@ package qmech.physics.thermal;
  */
 public final class ThermalPhotons {
 
-    private static final double PLANCK_CONSTANT = 6.62607015e-34;
-    private static final double BOLTZMANN_CONSTANT = 1.380649e-23;
+    static final double PLANCK_CONSTANT = 6.62607015e-34;
+    static final double BOLTZMANN_CONSTANT = 1.380649e-23;
 
     private ThermalPhotons() {
     }

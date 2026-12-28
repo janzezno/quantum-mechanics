@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
+import qmech.common.qubit.QubitCellItem;
 
 /**
  * A machine's item slots. This handler is the machine's own view, used by its menu; {@link #automation()} is what pipes
@@ -58,6 +59,12 @@ public class MachineInventory extends ItemStackHandler {
     @Override
     public int getSlotLimit(int slot) {
         return slots.get(slot).limit();
+    }
+
+    /** A machine reads one qubit at a time, so a stack of a new pair's two cells comes in one cell per slot. */
+    @Override
+    public int getStackLimit(int slot, ItemStack stack) {
+        return QubitCellItem.isPrepared(stack) ? 1 : super.getStackLimit(slot, stack);
     }
 
     /**

@@ -6,6 +6,7 @@ import java.util.random.RandomGenerator;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import org.jetbrains.annotations.Nullable;
@@ -37,22 +38,34 @@ public final class Qubits {
         return List.of(QubitState.half(new QubitState.PairHalf(id, 0, 0)), QubitState.half(new QubitState.PairHalf(id, 1, 0)));
     }
 
+    /**
+     * The state both cells of a new pair carry, as one stack of two: the first cell a machine reads takes half 0, the
+     * next half 1. Only for a pair whose state doesn't change under swapping its qubits. Null when the world holds no
+     * more pairs.
+     */
+    @Nullable
+    public static QubitState sharedPair(MinecraftServer server, DensityMatrix pair, long now) {
+        UUID id = PairSavedData.get(server).create(pair, now);
+        return id == null ? null : QubitState.half(new QubitState.PairHalf(id, QubitState.PairHalf.UNASSIGNED, 0));
+    }
+
     /** A half decays alone, from its own clock. */
     public static QubitState settle(MinecraftServer server, QubitState state, Decoherence decoherence, long now) {
         if (!state.entangled()) {
             return state.settle(decoherence, now);
         }
         PairSavedData pairs = PairSavedData.get(server);
-        PairSavedData.Entry entry = pairs.claim(state.pair());
+        QubitState held = assigned(pairs, state);
+        PairSavedData.Entry entry = held == null ? null : pairs.claim(held.pair());
         if (entry == null) {
             return lost(state, now);
         }
-        int half = state.pair().half();
+        int half = held.pair().half();
         if (entry.time[half] < now) {
             entry.state.decohere(half, decoherence, (now - entry.time[half]) / QubitState.TICKS_PER_SECOND);
         }
         entry.time[half] = now;
-        return keep(pairs, entry, state);
+        return keep(pairs, entry, held);
     }
 
     public static QubitState apply(MinecraftServer server, QubitState state, Gate gate) {
@@ -60,12 +73,13 @@ public final class Qubits {
             return state.apply(gate);
         }
         PairSavedData pairs = PairSavedData.get(server);
-        PairSavedData.Entry entry = pairs.claim(state.pair());
+        QubitState held = assigned(pairs, state);
+        PairSavedData.Entry entry = held == null ? null : pairs.claim(held.pair());
         if (entry == null) {
             return lost(state, QubitState.UNSTAMPED).apply(gate);
         }
-        entry.state.apply(gate, state.pair().half());
-        return keep(pairs, entry, state);
+        entry.state.apply(gate, held.pair().half());
+        return keep(pairs, entry, held);
     }
 
     /** A measured half leaves the pair as the eigenstate it gave, and its partner keeps the collapsed rest. */
@@ -75,14 +89,15 @@ public final class Qubits {
             return new Measurement(measurement.outcome(), state.collapse(measurement.state()));
         }
         PairSavedData pairs = PairSavedData.get(server);
-        PairSavedData.Entry entry = pairs.claim(state.pair());
+        QubitState held = assigned(pairs, state);
+        PairSavedData.Entry entry = held == null ? null : pairs.claim(held.pair());
         if (entry == null) {
             return measure(server, lost(state, QubitState.UNSTAMPED), basis, random);
         }
-        int half = state.pair().half();
+        int half = held.pair().half();
         int outcome = entry.state.measure(half, basis, random);
         QubitState single = new QubitState(basis.eigenstate(outcome), true, entry.time[half]);
-        pairs.release(state.pair().id(), half);
+        pairs.release(held.pair().id(), half);
         return new Measurement(outcome, single);
     }
 
@@ -92,8 +107,9 @@ public final class Qubits {
             return;
         }
         PairSavedData pairs = PairSavedData.get(server);
-        if (pairs.claim(state.pair()) != null) {
-            pairs.release(state.pair().id(), state.pair().half());
+        QubitState held = assigned(pairs, state);
+        if (held != null && pairs.claim(held.pair()) != null) {
+            pairs.release(held.pair().id(), held.pair().half());
         }
     }
 
@@ -102,7 +118,10 @@ public final class Qubits {
         Level level = event.getLevel();
         Entity.RemovalReason reason = event.getEntity().getRemovalReason();
         if (event.getEntity() instanceof ItemEntity item && reason != null && reason.shouldDestroy() && level.getServer() != null) {
-            discard(level.getServer(), item.getItem().get(QMDataComponents.QUBIT_STATE));
+            ItemStack stack = item.getItem();
+            for (int i = 0; i < stack.getCount(); i++) {
+                discard(level.getServer(), stack.get(QMDataComponents.QUBIT_STATE));
+            }
         }
     }
 
@@ -117,6 +136,15 @@ public final class Qubits {
         long time = entry.time[half];
         pairs.release(pair.id(), half);
         return new QubitState(reduced, state.measured(), time);
+    }
+
+    @Nullable
+    private static QubitState assigned(PairSavedData pairs, QubitState state) {
+        if (state.pair().half() != QubitState.PairHalf.UNASSIGNED) {
+            return state;
+        }
+        QubitState.PairHalf half = pairs.assign(state.pair().id());
+        return half == null ? null : QubitState.half(half);
     }
 
     private static QubitState lost(QubitState state, long now) {

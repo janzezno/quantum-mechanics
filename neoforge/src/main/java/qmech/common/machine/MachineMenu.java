@@ -47,7 +47,12 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     }
 
     protected void addMachineSlot(int slot, int x, int y) {
-        addSlot(new SlotItemHandler(inventory, slot, x, y));
+        addSlot(new SlotItemHandler(inventory, slot, x, y) {
+            @Override
+            public int getMaxStackSize(ItemStack stack) {
+                return Math.min(inventory.getStackLimit(slot, stack), inventory.getSlotLimit(slot));
+            }
+        });
     }
 
     protected void addPlayerInventory(Inventory playerInventory, int x, int y) {

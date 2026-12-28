@@ -57,7 +57,8 @@ the same way they reach a [Qubit Storage](qubit_storage.md).
 
 The front of the controller is its only open face. To get power and cells in from other sides, build Cryostat Ports
 into the shell instead of casings. A port can go wherever a casing goes. It takes FE and passes cells in and out
-like the controller's own faces, but only while the refrigerator is formed. Right-click any part of the shell to open
+like the controller's own faces, but only while the refrigerator is formed. An [Entanglement Source](entanglement_source.md) can also go wherever
+a casing goes. Right-click any part of the shell to open
 the controller's panel. The formed cryostat shields its inside like a
 [Decoherence Shield](decoherence_shield.md), so in a quiet spot the cells keep T₂ for more than a day.
 

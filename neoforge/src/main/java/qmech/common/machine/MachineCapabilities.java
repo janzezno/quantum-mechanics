@@ -28,6 +28,7 @@ public final class MachineCapabilities {
         registerMachine(event, QMBlockEntityTypes.SCANNER_DOCK.get());
         registerMachine(event, QMBlockEntityTypes.CRYOCOOLER.get());
         registerMachine(event, QMBlockEntityTypes.DILUTION_REFRIGERATOR.get());
+        registerMachine(event, QMBlockEntityTypes.ENTANGLEMENT_SOURCE.get());
         registerMachine(event, QMBlockEntityTypes.PHOTONIC_GENERATOR.get());
         registerMachine(event, QMBlockEntityTypes.POWER_LASER.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, QMBlockEntityTypes.CRYOSTAT_PORT.get(), CryostatPortBlockEntity::energyCapability);

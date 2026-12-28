@@ -288,7 +288,7 @@ public final class DilutionRefrigeratorGameTests {
         return fridge;
     }
 
-    private static void setTemperature(GameTestHelper helper, DilutionRefrigeratorBlockEntity fridge, double temperature) {
+    static void setTemperature(GameTestHelper helper, DilutionRefrigeratorBlockEntity fridge, double temperature) {
         CompoundTag saved = fridge.saveWithoutMetadata(helper.getLevel().registryAccess());
         saved.putDouble("interior_temperature", temperature);
         fridge.loadWithComponents(saved, helper.getLevel().registryAccess());

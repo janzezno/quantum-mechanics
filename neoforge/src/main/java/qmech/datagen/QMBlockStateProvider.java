@@ -91,6 +91,7 @@ public class QMBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(QMBlocks.MIXING_CHAMBER.get(), cubeAll(QMBlocks.MIXING_CHAMBER.get()));
         ResourceLocation casing = modLoc("block/cryostat_casing");
         machine(QMBlocks.DILUTION_REFRIGERATOR.get(), "dilution_refrigerator", new Casing(casing, casing));
+        machine(QMBlocks.ENTANGLEMENT_SOURCE.get(), "entanglement_source", new Casing(casing, casing));
         machine(QMBlocks.PHOTONIC_GENERATOR.get(), "photonic_generator", tier2.withTop(modLoc("block/photonic_generator_top")));
         machine(QMBlocks.POWER_LASER.get(), "power_laser", tier2);
         cable(QMBlocks.COPPER_CABLE.get(), "copper_cable");

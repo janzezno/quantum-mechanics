@@ -22,7 +22,8 @@ A new cell is **Empty**. Run it through the [Qubit Generator](qubit_generator.md
 **Prepared**, meaning it now holds a qubit. From there the [Gate Station](gate_station.md) can change its state.
 
 Empty cells stack up to 16, and one craft gives you four. Prepared cells never stack, because each one holds its own
-qubit. The Qubit Generator takes empty cells off a stack one at a time. Hoppers can feed its left slot and pull the
+qubit. The one exception is a new pair from the [Entanglement Source](entanglement_source.md), which comes out as a
+stack of two. The Qubit Generator takes empty cells off a stack one at a time. Hoppers can feed its left slot and pull the
 finished cell out of its right slot.
 
 ## AE2 and Mekanism QIO

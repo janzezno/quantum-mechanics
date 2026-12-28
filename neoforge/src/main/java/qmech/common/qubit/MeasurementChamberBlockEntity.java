@@ -69,6 +69,7 @@ public class MeasurementChamberBlockEntity extends QubitMachineBlockEntity {
     @Override
     protected QubitState process(ServerLevel level, ItemStack cell) {
         QubitState state = cell.get(QMDataComponents.QUBIT_STATE);
+        cell.remove(QMDataComponents.PAIR_TAG);
         if (run == 0) {
             startRun();
         }

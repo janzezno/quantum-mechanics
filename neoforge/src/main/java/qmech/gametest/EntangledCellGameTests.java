@@ -245,7 +245,7 @@ public class EntangledCellGameTests {
         return pair;
     }
 
-    private static MeasurementChamberBlockEntity chamber(GameTestHelper helper, BlockPos pos, QubitBasis basis, long seed) {
+    static MeasurementChamberBlockEntity chamber(GameTestHelper helper, BlockPos pos, QubitBasis basis, long seed) {
         helper.setBlock(pos, QMBlocks.MEASUREMENT_CHAMBER.get());
         MeasurementChamberBlockEntity chamber = helper.getBlockEntity(pos);
         chamber.selectBasis(basis);
@@ -254,7 +254,7 @@ public class EntangledCellGameTests {
         return chamber;
     }
 
-    private static ItemStack pass(GameTestHelper helper, QubitMachineBlockEntity machine, ItemStack cell) {
+    static ItemStack pass(GameTestHelper helper, QubitMachineBlockEntity machine, ItemStack cell) {
         machine.energy().setEnergy(QubitMachineBlockEntity.CAPACITY);
         machine.inventory().setStackInSlot(QubitMachineBlockEntity.INPUT, cell);
         MachineBlockEntity.serverTick(helper.getLevel(), machine.getBlockPos(), machine.getBlockState(), machine);

@@ -73,17 +73,17 @@ public class DilutionRefrigeratorBlockEntity extends QubitEnclosureBlockEntity {
         return running;
     }
 
-    /** Links the ports in this structure's cells to it, or unlinks the ones linked to it. */
+    /** Links the ports and other linked parts in this structure's cells to it, or unlinks the ones linked to it. */
     void linkPorts(ServerLevel level, boolean link) {
         BlockPos pos = getBlockPos();
         BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
         for (Cell part : DilutionRefrigeratorStructure.PATTERN.cells(facing())) {
             cell.setWithOffset(pos, part.offset());
-            if (level.isLoaded(cell) && level.getBlockEntity(cell) instanceof CryostatPortBlockEntity port) {
+            if (level.isLoaded(cell) && level.getBlockEntity(cell) instanceof CryostatLink linked) {
                 if (link) {
-                    port.link(pos);
-                } else if (pos.equals(port.controller())) {
-                    port.link(null);
+                    linked.link(pos);
+                } else if (pos.equals(linked.controller())) {
+                    linked.link(null);
                 }
             }
         }

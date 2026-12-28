@@ -59,6 +59,10 @@ public final class PairSavedData extends SavedData {
         return id;
     }
 
+    public boolean isFull() {
+        return pairs.size() >= MAX_PAIRS;
+    }
+
     /** A detached read for a live half, or null for a missing pair or a spent half. */
     @Nullable
     public Snapshot snapshot(UUID id, int half) {
@@ -85,6 +89,26 @@ public final class PairSavedData extends SavedData {
         entry.custody[half] = reference.custody() + 1;
         setDirty();
         return entry;
+    }
+
+    /**
+     * Gives an unassigned reference the first live half that no cell has read yet, or null when there is none. The
+     * pair's state must not change under swapping its qubits, since the order of the first reads picks the halves.
+     */
+    @Nullable
+    public QubitState.PairHalf assign(UUID id) {
+        Entry entry = pairs.get(id);
+        if (entry == null) {
+            return null;
+        }
+        for (int half = 0; half < 2; half++) {
+            if (entry.isLive(half) && entry.custody[half] == 0) {
+                entry.custody[half] = 1;
+                setDirty();
+                return new QubitState.PairHalf(id, half, 1);
+            }
+        }
+        return null;
     }
 
     /** Releases a permanently consumed half once. Unloading or moving a half never releases it. */

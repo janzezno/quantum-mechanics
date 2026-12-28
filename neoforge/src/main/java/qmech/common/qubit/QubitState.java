@@ -52,7 +52,7 @@ public record QubitState(BlochVector vector, boolean measured, long time, @Nulla
 
     public static final Codec<PairHalf> PAIR_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             UUIDUtil.CODEC.fieldOf("id").forGetter(PairHalf::id),
-            Codec.intRange(0, 1).fieldOf("half").forGetter(PairHalf::half),
+            Codec.intRange(PairHalf.UNASSIGNED, 1).fieldOf("half").forGetter(PairHalf::half),
             Codec.INT.optionalFieldOf("custody", 0).forGetter(PairHalf::custody)
     ).apply(instance, PairHalf::new));
 
@@ -123,9 +123,12 @@ public record QubitState(BlochVector vector, boolean measured, long time, @Nulla
     }
 
     /**
+     * @param half    0 or 1, or {@link #UNASSIGNED} for a cell of a new pair that no machine has read yet
      * @param custody the register's count of reads of this half when this reference was handed out; a reference older
      *                than the register's is a stale copy
      */
     public record PairHalf(UUID id, int half, int custody) {
+
+        public static final int UNASSIGNED = -1;
     }
 }

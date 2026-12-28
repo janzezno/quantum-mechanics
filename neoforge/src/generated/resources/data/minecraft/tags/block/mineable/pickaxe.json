@@ -34,6 +34,7 @@
     "qmech:cryostat_port",
     "qmech:mixing_chamber",
     "qmech:dilution_refrigerator",
+    "qmech:entanglement_source",
     "qmech:photonic_generator",
     "qmech:power_laser",
     "qmech:copper_cable",

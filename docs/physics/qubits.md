@@ -192,6 +192,16 @@ A cell holds only a reference to its half, and copying the reference doesn't cop
 hands the cell a new reference, and an older copy of the reference reads as a lost qubit: maximally mixed and
 already measured.
 
+A new pair leaves the Entanglement Source as one stack of two cells that carry the same reference, with no half named.
+The first of them that a machine reads takes half 0 and the second half 1; a third copy reads as lost. This is exact
+because the source's pairs (Werner states of Φ+) don't change when the two qubits are swapped, and nothing can act
+on an unnamed half before it is named. Both halves' clocks start when the pair is made, so each is charged for its
+time at the place it is first read, like any cell.
+
+A pair's label, the four hex digits shown on both cells, is visible to the client and set when the pair is made.
+Only an action on that cell itself removes it (its own measurement or a reset); an event at the partner never
+changes it, or a player could read off the label that the far half was measured.
+
 ## What survives when a qubit is lost?
 
 The partial trace gives the state of the qubits we keep. For each row and column of that state, sum over

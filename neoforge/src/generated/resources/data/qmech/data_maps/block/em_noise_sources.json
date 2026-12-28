@@ -669,6 +669,9 @@
     "qmech:electron_gun": {
       "noise": 1.0
     },
+    "qmech:entanglement_source": {
+      "noise": 1.0
+    },
     "qmech:gate_station": {
       "noise": 1.0
     },

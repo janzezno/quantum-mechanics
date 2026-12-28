@@ -71,6 +71,7 @@ public class BlochViewerBlockEntity extends QubitMachineBlockEntity {
     @Override
     protected QubitState process(ServerLevel level, ItemStack cell) {
         QubitState state = cell.get(QMDataComponents.QUBIT_STATE);
+        cell.remove(QMDataComponents.PAIR_TAG);
         if (counted == 0 && notCounted == 0) {
             seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
             nextSeed = null;

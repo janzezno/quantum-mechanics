@@ -10,10 +10,10 @@ import qmech.common.beamline.AtomOvenMenu;
 import qmech.common.beamline.BeamParticle;
 import qmech.common.beamline.BeamSourceMenu;
 import qmech.common.beamline.LightSourceMenu;
-import qmech.common.beamline.PowerLaserMenu;
 import qmech.common.beamline.PhaseShifterMenu;
 import qmech.common.beamline.PhotoelectricCellMenu;
 import qmech.common.beamline.PolarizerMenu;
+import qmech.common.beamline.PowerLaserMenu;
 import qmech.common.beamline.QuantumAnalyzerMenu;
 import qmech.common.beamline.SinglePhotonDetectorMenu;
 import qmech.common.beamline.SlitPlateMenu;
@@ -28,6 +28,7 @@ import qmech.common.environment.DilutionRefrigeratorMenu;
 import qmech.common.laboratory.LaboratoryWorkbenchMenu;
 import qmech.common.materials.MineralDigesterMenu;
 import qmech.common.qubit.BlochViewerMenu;
+import qmech.common.qubit.EntanglementSourceMenu;
 import qmech.common.qubit.GateStationMenu;
 import qmech.common.qubit.MeasurementChamberMenu;
 import qmech.common.qubit.QubitGeneratorMenu;
@@ -120,6 +121,9 @@ public final class QMMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<DilutionRefrigeratorMenu>> DILUTION_REFRIGERATOR = MENU_TYPES.register("dilution_refrigerator",
             () -> IMenuTypeExtension.create(DilutionRefrigeratorMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<EntanglementSourceMenu>> ENTANGLEMENT_SOURCE = MENU_TYPES.register("entanglement_source",
+            () -> IMenuTypeExtension.create(EntanglementSourceMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<PhotonicGeneratorMenu>> PHOTONIC_GENERATOR = MENU_TYPES.register("photonic_generator",
             () -> IMenuTypeExtension.create(PhotonicGeneratorMenu::new));

@@ -29,6 +29,7 @@ public class QubitGeneratorBlockEntity extends QubitMachineBlockEntity {
     @Override
     protected QubitState process(ServerLevel level, ItemStack cell) {
         Qubits.discard(level.getServer(), cell.get(QMDataComponents.QUBIT_STATE));
+        cell.remove(QMDataComponents.PAIR_TAG);
         return QubitState.prepared(MeasurementBasis.Z.eigenstate(0), level.getGameTime());
     }
 

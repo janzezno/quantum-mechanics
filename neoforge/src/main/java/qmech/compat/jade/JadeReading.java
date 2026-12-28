@@ -19,6 +19,7 @@ import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory;
 import qmech.common.materials.MineralDigesterBlockEntity;
 import qmech.common.qubit.BlochViewerBlockEntity;
+import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.MeasurementChamberBlockEntity;
 import qmech.common.registries.QMBlocks;
 import qmech.common.registries.QMDataComponents;
@@ -36,6 +37,7 @@ public enum JadeReading {
     ELECTRONS(QMLang.CELL_ELECTRONS),
     ATOMS(QMLang.SPIN_ATOMS),
     MEASUREMENTS(QMLang.MEASUREMENT_COUNTED),
+    PAIR_QUALITY(QMLang.JADE_PAIR_QUALITY),
     PREPARED(QMLang.JADE_PREPARED),
     EMPTY(QMLang.JADE_EMPTY);
 
@@ -85,6 +87,12 @@ public enum JadeReading {
             // The chamber's draw counter includes repeat measurements, which don't count towards research.
             case MeasurementChamberBlockEntity chamber -> MEASUREMENTS.put(data, chamber.count(0) + chamber.count(1));
             case BlochViewerBlockEntity viewer -> MEASUREMENTS.put(data, viewer.counted());
+            case EntanglementSourceBlockEntity source -> {
+                PROGRESS.percent(data, source.progress(), EntanglementSourceBlockEntity.TICKS_PER_PAIR);
+                if (!Double.isNaN(source.visibility())) {
+                    PAIR_QUALITY.put(data, Math.round(100 * source.visibility()));
+                }
+            }
             case null, default -> {
             }
         }

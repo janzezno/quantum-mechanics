@@ -1,7 +1,9 @@
 package qmech.common.registries;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import qmech.QuantumMechanics;
@@ -21,6 +23,10 @@ public final class QMDataComponents {
     /** Only its presence is visible to the client. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<QubitState>> QUBIT_STATE = DATA_COMPONENTS.registerComponentType(
             "qubit_state", builder -> builder.persistent(QubitState.CODEC).networkSynchronized(QubitCellItem.STATE_STREAM_CODEC));
+
+    /** A pair's label, shared by both cells and visible to the client; set when the pair is made, never by the partner. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> PAIR_TAG = DATA_COMPONENTS.registerComponentType(
+            "pair_tag", builder -> builder.persistent(Codec.intRange(0, QubitCellItem.PAIR_TAGS - 1)).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResearchData>> RESEARCH_DATA = DATA_COMPONENTS.registerComponentType(
             "research_data", builder -> builder.persistent(ResearchData.CODEC).networkSynchronized(ResearchData.STREAM_CODEC));

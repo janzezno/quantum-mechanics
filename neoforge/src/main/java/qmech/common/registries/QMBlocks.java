@@ -15,10 +15,10 @@ import qmech.common.beamline.DetectionScreenBlock;
 import qmech.common.beamline.ElectronGunBlock;
 import qmech.common.beamline.LaserEmitterBlock;
 import qmech.common.beamline.LightSourceBlock;
-import qmech.common.beamline.PowerLaserBlock;
 import qmech.common.beamline.PhaseShifterBlock;
 import qmech.common.beamline.PhotoelectricCellBlock;
 import qmech.common.beamline.PolarizerBlock;
+import qmech.common.beamline.PowerLaserBlock;
 import qmech.common.beamline.QuantumAnalyzerBlock;
 import qmech.common.beamline.ReflectorBlock;
 import qmech.common.beamline.SinglePhotonDetectorBlock;
@@ -39,6 +39,7 @@ import qmech.common.laboratory.LaboratoryWorkbenchBlock;
 import qmech.common.machine.MachineBlock;
 import qmech.common.materials.MineralDigesterBlock;
 import qmech.common.qubit.BlochViewerBlock;
+import qmech.common.qubit.EntanglementSourceBlock;
 import qmech.common.qubit.GateStationBlock;
 import qmech.common.qubit.MeasurementChamberBlock;
 import qmech.common.qubit.QubitGeneratorBlock;
@@ -152,6 +153,9 @@ public final class QMBlocks {
 
     public static final DeferredBlock<DilutionRefrigeratorBlock> DILUTION_REFRIGERATOR = BLOCKS.registerBlock("dilution_refrigerator",
             DilutionRefrigeratorBlock::new, machineProperties());
+
+    public static final DeferredBlock<EntanglementSourceBlock> ENTANGLEMENT_SOURCE = BLOCKS.registerBlock("entanglement_source",
+            EntanglementSourceBlock::new, machineProperties());
 
     public static final DeferredBlock<PhotonicGeneratorBlock> PHOTONIC_GENERATOR = BLOCKS.registerBlock("photonic_generator", PhotonicGeneratorBlock::new,
             machineProperties());

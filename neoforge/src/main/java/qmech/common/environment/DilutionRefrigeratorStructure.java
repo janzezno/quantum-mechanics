@@ -26,7 +26,7 @@ public final class DilutionRefrigeratorStructure {
             } else if (offset.equals(BlockPos.ZERO.south())) {
                 parts.add(new Cell(offset, Blocks.AIR));
             } else {
-                parts.add(new Cell(offset, QMBlocks.CRYOSTAT_CASING.get()).or(QMBlocks.CRYOSTAT_PORT.get()));
+                parts.add(new Cell(offset, QMBlocks.CRYOSTAT_CASING.get()).or(QMBlocks.CRYOSTAT_PORT.get()).or(QMBlocks.ENTANGLEMENT_SOURCE.get()));
             }
         }
         return new MultiblockPattern(QMBlocks.DILUTION_REFRIGERATOR.get(), parts);
