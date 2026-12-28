@@ -23,7 +23,6 @@ import qmech.physics.optics.BinnedPattern;
 import qmech.physics.optics.HitDistribution;
 import qmech.physics.optics.VisibilityEstimate;
 import qmech.physics.optics.VisibilityEstimator;
-import qmech.physics.sim.ResumableRandom;
 
 /**
  * A Detection Screen and the run it records. A run is one {@link BeamSetup}: a new setup clears the screen and starts a
@@ -43,19 +42,15 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     private static final int MAX_PENDING = 256;
 
     private static final String TAG_SETUP = "setup";
-    private static final String TAG_RUN = "run";
     private static final String TAG_HITS = "hits";
-    private static final String TAG_SEED = "seed";
     private static final String TAG_HISTOGRAM = "histogram";
     private static final String TAG_IMAGE = "image";
     private static final String TAG_PREVIOUS_HISTOGRAM = "previous_histogram";
 
     @Nullable
     private BeamSetup setup;
-    private int run;
+    private final DetectorRun run = new DetectorRun();
     private long hits;
-    private long seed;
-    private long draws;
     private final int[] histogram = new int[BINS];
     private final int[] previousHistogram = new int[BINS];
     private final byte[] image = new byte[BINS * ROWS];
@@ -64,8 +59,6 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     private BinnedPattern pattern;
     @Nullable
     private HitDistribution distribution;
-    @Nullable
-    private Long nextSeed;
     private final int[] pending = new int[MAX_PENDING];
     private int pendingCount;
     private long pendingFirstHit;
@@ -91,13 +84,11 @@ public class DetectionScreenBlockEntity extends BlockEntity {
             startRun(level, beam);
         }
         prepareSimulation();
-        ResumableRandom random = new ResumableRandom(seed, draws);
         for (int i = 0; i < count; i++) {
-            int bin = distribution.sample(random);
-            int row = random.nextInt(ROWS);
+            int bin = distribution.sample(run.random());
+            int row = run.random().nextInt(ROWS);
             record(level, bin, row);
         }
-        draws = random.position();
         if (count > 0) {
             level.playSound(null, worldPosition, QMSoundEvents.DETECTOR_CLICK.get(), SoundSource.BLOCKS, 1.0F, 0.9F + 0.2F * level.getRandom().nextFloat());
         }
@@ -111,7 +102,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     }
 
     public void seedNextRun(long seed) {
-        this.nextSeed = seed;
+        run.seedNext(seed);
     }
 
     private void startRun(ServerLevel level, BeamSetup beam) {
@@ -119,11 +110,8 @@ public class DetectionScreenBlockEntity extends BlockEntity {
             System.arraycopy(histogram, 0, previousHistogram, 0, BINS);
         }
         setup = beam;
-        run++;
+        run.start(level.getRandom());
         hits = 0;
-        seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
-        nextSeed = null;
-        draws = 0;
         Arrays.fill(histogram, 0);
         Arrays.fill(image, (byte) 0);
         pattern = null;
@@ -161,19 +149,19 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     }
 
     private void flush(ServerLevel level) {
-        DetectionScreenHitsPayload payload = new DetectionScreenHitsPayload(worldPosition, run, pendingFirstHit, Arrays.copyOf(pending, pendingCount));
+        DetectionScreenHitsPayload payload = new DetectionScreenHitsPayload(worldPosition, run.number(), pendingFirstHit, Arrays.copyOf(pending, pendingCount));
         pendingCount = 0;
         PacketDistributor.sendToPlayersTrackingChunk(level, new ChunkPos(worldPosition), payload);
     }
 
     /** Client side. Hits of an older run, and hits the update tag already carried, are skipped. */
     public void applyHits(int hitRun, long firstHit, int[] pixels) {
-        if (hitRun < run) {
+        if (hitRun < run.number()) {
             return;
         }
-        if (hitRun > run) {
+        if (hitRun > run.number()) {
             // The new run's hits arrived before its update tag.
-            run = hitRun;
+            run.setNumber(hitRun);
             hits = firstHit;
             Arrays.fill(image, (byte) 0);
         }
@@ -190,13 +178,13 @@ public class DetectionScreenBlockEntity extends BlockEntity {
         if (setup == null) {
             return new VisibilityEstimate(Double.NaN, Double.POSITIVE_INFINITY, 0);
         }
-        if (estimate == null || estimateHits != hits || estimateRun != run) {
+        if (estimate == null || estimateHits != hits || estimateRun != run.number()) {
             if (pattern == null) {
                 pattern = setup.experiment().pattern();
             }
             estimate = VisibilityEstimator.estimate(pattern, histogram);
             estimateHits = hits;
-            estimateRun = run;
+            estimateRun = run.number();
         }
         return estimate;
     }
@@ -207,7 +195,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     }
 
     public int run() {
-        return run;
+        return run.number();
     }
 
     public long hits() {
@@ -240,8 +228,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         writeDisplay(tag);
-        tag.putLong(TAG_SEED, seed);
-        tag.putLong(RunSeeds.TAG_DRAWS, draws);
+        run.save(tag);
         tag.putIntArray(TAG_HISTOGRAM, histogram);
         tag.putIntArray(TAG_PREVIOUS_HISTOGRAM, previousHistogram);
     }
@@ -249,18 +236,14 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains(TAG_RUN)) {
-            run = tag.getInt(TAG_RUN);
+        if (tag.contains(TAG_IMAGE)) {
+            run.loadNumber(tag);
             hits = tag.getLong(TAG_HITS);
             setup = tag.contains(TAG_SETUP) ? BeamSetup.load(tag.getCompound(TAG_SETUP)) : null;
             copyInto(tag.getByteArray(TAG_IMAGE), image);
         }
-        if (tag.contains(TAG_SEED)) {
-            seed = tag.getLong(TAG_SEED);
-            draws = tag.getLong(RunSeeds.TAG_DRAWS);
-            if (!tag.contains(RunSeeds.TAG_DRAWS)) {
-                seed = RunSeeds.legacySeed(seed, hits);
-            }
+        if (tag.contains(TAG_HISTOGRAM)) {
+            run.load(tag, hits);
             copyInto(tag.getIntArray(TAG_HISTOGRAM), histogram);
             copyInto(tag.getIntArray(TAG_PREVIOUS_HISTOGRAM), previousHistogram);
         }
@@ -270,7 +253,7 @@ public class DetectionScreenBlockEntity extends BlockEntity {
     }
 
     private void writeDisplay(CompoundTag tag) {
-        tag.putInt(TAG_RUN, run);
+        run.saveNumber(tag);
         tag.putLong(TAG_HITS, hits);
         if (setup != null) {
             tag.put(TAG_SETUP, setup.save());

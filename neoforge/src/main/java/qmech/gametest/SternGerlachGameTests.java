@@ -67,7 +67,9 @@ import qmech.common.research.ResearchDefinition;
 import qmech.common.research.ResearchStationBlockEntity;
 import qmech.common.research.SternGerlachCriterion;
 import qmech.common.research.SternGerlachResult;
+import qmech.physics.quantum.SternGerlachSequence;
 import qmech.physics.quantum.SternGerlachSequence.Outcome;
+import qmech.physics.sim.ResumableRandom;
 
 /**
  * The standard line runs south along x = 1, y = 1: the oven at z = 0, magnets at z = 2, 4 and 6 as a test needs them,
@@ -257,6 +259,29 @@ public class SternGerlachGameTests {
                     "the magnet loads as " + magnetCopy);
             helper.succeed();
         });
+    }
+
+    @GameTest(template = QMGameTestTemplates.EMPTY_3X3X3)
+    public static void aRunSavedWithoutItsDrawsCarriesOnFromItsCount(GameTestHelper helper) {
+        SpinDetectorBlockEntity detector = detectorAt(helper);
+        SpinSetup setup = new SpinSetup(List.of(Z_UP, X_SPLIT));
+        detector.receive(helper.getLevel(), setup, 500);
+        CompoundTag saved = detector.saveWithFullMetadata(helper.getLevel().registryAccess());
+        saved.remove("draws");
+        SpinDetectorBlockEntity reloaded = load(helper, detector, saved);
+        reloaded.receive(helper.getLevel(), setup, 1000);
+
+        long[] expected = Arrays.stream(Outcome.values()).mapToLong(detector::count).toArray();
+        ResumableRandom random = new ResumableRandom(SEED ^ (500 * 0x9E3779B97F4A7C15L));
+        SternGerlachSequence sequence = setup.sequence();
+        for (int i = 0; i < 1000; i++) {
+            expected[sequence.sendAtom(random).ordinal()]++;
+        }
+        for (Outcome outcome : Outcome.values()) {
+            helper.assertValueEqual(reloaded.count(outcome), expected[outcome.ordinal()], outcome + " atoms");
+        }
+        helper.assertValueEqual(reloaded.run(), detector.run(), "run");
+        helper.succeed();
     }
 
     @GameTest(template = QMGameTestTemplates.EMPTY_3X3X34)

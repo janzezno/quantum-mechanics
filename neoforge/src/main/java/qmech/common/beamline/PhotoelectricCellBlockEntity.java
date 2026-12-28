@@ -17,7 +17,6 @@ import qmech.QuantumMechanics;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.physics.optics.PhotoelectricCell;
 import qmech.physics.optics.PhotoelectricEffect;
-import qmech.physics.sim.ResumableRandom;
 
 /**
  * A Photoelectric Cell and the run its electrometer records. The anode settles at the stopping voltage {@code hf − φ}
@@ -48,20 +47,14 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
 
 
     private static final String TAG_SETUP = "setup";
-    private static final String TAG_RUN = "run";
-    private static final String TAG_SEED = "seed";
     private static final String TAG_PHOTONS = "photons";
     private static final String TAG_ELECTRONS = "electrons";
     private static final String TAG_VOLTAGE = "voltage";
 
     @Nullable
     private LightSetup setup;
-    private int run;
-    private long seed;
-    private long draws;
+    private final DetectorRun run = new DetectorRun();
     private PhotoelectricCell cell = newCell();
-    @Nullable
-    private Long nextSeed;
     private final ContainerData menuData = new MenuData();
 
     public PhotoelectricCellBlockEntity(BlockPos pos, BlockState state) {
@@ -76,9 +69,7 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
         if (!light.equals(setup)) {
             startRun(level, light);
         }
-        ResumableRandom random = new ResumableRandom(seed, draws);
-        cell.illuminate(light.filter().sharedPhotonEnergiesEv(), photons, random);
-        draws = random.position();
+        cell.illuminate(light.filter().sharedPhotonEnergiesEv(), photons, run.random());
         setChanged();
     }
 
@@ -89,15 +80,12 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
     }
 
     public void seedNextRun(long seed) {
-        this.nextSeed = seed;
+        run.seedNext(seed);
     }
 
     private void startRun(ServerLevel level, LightSetup light) {
         setup = light;
-        run++;
-        seed = nextSeed != null ? nextSeed : level.getRandom().nextLong();
-        nextSeed = null;
-        draws = 0;
+        run.start(level.getRandom());
         cell = newCell();
         setChanged();
     }
@@ -108,7 +96,7 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
     }
 
     public int run() {
-        return run;
+        return run.number();
     }
 
     public long photons() {
@@ -144,9 +132,7 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
         if (setup != null) {
             tag.put(TAG_SETUP, setup.save());
         }
-        tag.putInt(TAG_RUN, run);
-        tag.putLong(TAG_SEED, seed);
-        tag.putLong(RunSeeds.TAG_DRAWS, draws);
+        run.save(tag);
         tag.putLong(TAG_PHOTONS, cell.photons());
         tag.putLong(TAG_ELECTRONS, cell.electrons());
         tag.putDouble(TAG_VOLTAGE, cell.voltage());
@@ -156,8 +142,6 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         setup = tag.contains(TAG_SETUP) ? LightSetup.load(tag.getCompound(TAG_SETUP)) : null;
-        run = tag.getInt(TAG_RUN);
-        seed = tag.getLong(TAG_SEED);
         try {
             cell = new PhotoelectricCell(WORK_FUNCTION_EV, QUANTUM_EFFICIENCY, VOLTAGE_STEP, tag.getLong(TAG_PHOTONS), tag.getLong(TAG_ELECTRONS),
                     tag.getDouble(TAG_VOLTAGE));
@@ -165,10 +149,7 @@ public class PhotoelectricCellBlockEntity extends BlockEntity implements MenuPro
             QuantumMechanics.LOGGER.warn("Discharging a Photoelectric Cell with an impossible saved run {}: {}", tag, e.getMessage());
             cell = newCell();
         }
-        draws = tag.getLong(RunSeeds.TAG_DRAWS);
-        if (!tag.contains(RunSeeds.TAG_DRAWS)) {
-            seed = RunSeeds.legacySeed(seed, cell.photons());
-        }
+        run.load(tag, cell.photons());
     }
 
     private final class MenuData implements ContainerData {
