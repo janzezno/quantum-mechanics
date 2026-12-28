@@ -28,7 +28,8 @@ A single probe is basically a coin toss. Lots of probes together give you an ave
 field around manages about once in 265 scans.
 
 To say "none", all six contrast probes have to read 0. Near ore each of them only reads 0 about half the time, so all
-six together is unlikely. Stale cells rarely pass this check either. A cell with half its coherence only gives half
+six together is unlikely. Slightly aged cells often lose one of the six by chance, so five are enough if no more than
+half of the strength probes read 0 either, which means they saw no hint of ore. Stale cells rarely pass this check either. A cell with half its coherence only gives half
 the signal, and making up for that would take four times as many probes.
 
 Splitting the probes up like this is what makes 36 enough. If each probe watched just one axis, ore along a diagonal

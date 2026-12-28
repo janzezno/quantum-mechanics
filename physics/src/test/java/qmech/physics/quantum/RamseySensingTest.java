@@ -13,6 +13,7 @@ class RamseySensingTest {
     private static final double EPS = 1e-12;
     private static final RamseySensing SENSOR = new RamseySensing(4, 0.025, 1.5, 20);
     private static final int SHOTS = 36;
+    private static final double FIVE_MINUTES_WARM = Math.exp(-0.25);
     private static final double TEN_MINUTES_WARM = Math.exp(-0.5);
     private static final double TWENTY_MINUTES_WARM = Math.exp(-1);
     /** A 5-block vein of strength 1 at the edge of the range: what a "nothing" rules out. */
@@ -157,11 +158,18 @@ class RamseySensingTest {
     void warmCellsFindLessOftenAndOnceStaleBlameTheirCoherence() {
         assertEquals(0.512, ScanOdds.verdict(SHOTS, TEN_MINUTES_WARM, REFERENCE, REFERENCE, RamseySensing.Verdict.DETECTED), 0.0005);
         assertEquals(0.131, ScanOdds.verdict(SHOTS, TWENTY_MINUTES_WARM, REFERENCE, REFERENCE, RamseySensing.Verdict.DETECTED), 0.0005);
-        assertTrue(ScanOdds.verdict(SHOTS, TWENTY_MINUTES_WARM, 0, REFERENCE, RamseySensing.Verdict.LOW_COHERENCE) > 0.85);
-        for (double contrast : new double[] {1, TEN_MINUTES_WARM, TWENTY_MINUTES_WARM, 0}) {
+        assertTrue(ScanOdds.verdict(SHOTS, TWENTY_MINUTES_WARM, 0, REFERENCE, RamseySensing.Verdict.LOW_COHERENCE) > 0.7);
+    }
+
+    @Test
+    void slightlyWarmCellsStillRuleOreOutWithoutMissingMore() {
+        assertEquals(0.711, ScanOdds.verdict(SHOTS, FIVE_MINUTES_WARM, 0, REFERENCE, RamseySensing.Verdict.NOTHING), 0.0005);
+        assertEquals(0.500, ScanOdds.verdict(SHOTS, TEN_MINUTES_WARM, 0, REFERENCE, RamseySensing.Verdict.NOTHING), 0.0005);
+        double[][] limits = {{1, 0.0001}, {FIVE_MINUTES_WARM, 0.006}, {TEN_MINUTES_WARM, 0.016}, {TWENTY_MINUTES_WARM, 0.031}, {0, 0.071}};
+        for (double[] limit : limits) {
             for (double size : new double[] {ONE_BLOCK, REFERENCE}) {
-                double falseNothing = ScanOdds.verdict(SHOTS, contrast, size, REFERENCE, RamseySensing.Verdict.NOTHING);
-                assertTrue(falseNothing <= 0.025, "C = " + contrast + ": nothing " + falseNothing + " with the vein there");
+                double falseNothing = ScanOdds.verdict(SHOTS, limit[0], size, REFERENCE, RamseySensing.Verdict.NOTHING);
+                assertTrue(falseNothing <= limit[1], "C = " + limit[0] + ": nothing " + falseNothing + " with the vein there");
             }
         }
     }
@@ -182,7 +190,7 @@ class RamseySensingTest {
         assertTrue(ScanOdds.verdict(SHOTS, -1, REFERENCE, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) > 0.98);
         assertTrue(ScanOdds.verdict(SHOTS, -1, 0, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) > 0.99);
         assertTrue(ScanOdds.verdict(SHOTS, 0, REFERENCE, REFERENCE, RamseySensing.Verdict.LOW_COHERENCE)
-                + ScanOdds.verdict(SHOTS, 0, REFERENCE, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) > 0.97);
+                + ScanOdds.verdict(SHOTS, 0, REFERENCE, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) > 0.92);
         assertTrue(ScanOdds.verdict(SHOTS, 1, 1.5, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) < 1e-6);
         assertTrue(ScanOdds.verdict(SHOTS, TEN_MINUTES_WARM, 1.5, REFERENCE, RamseySensing.Verdict.PROBE_FAULT) < 0.01);
     }
@@ -302,7 +310,10 @@ class RamseySensingTest {
         assertEquals(RamseySensing.Verdict.DETECTED, new RamseySensing.Reading(SHOTS, 15, 0, 4, 2, 2).verdict(REFERENCE));
         assertEquals(RamseySensing.Verdict.NOTHING, new RamseySensing.Reading(SHOTS, 14, 6, 2, 2, 2).verdict(REFERENCE));
         assertEquals(RamseySensing.Verdict.NOTHING, new RamseySensing.Reading(SHOTS, 3, 6, 2, 2, 2).verdict(REFERENCE));
-        assertEquals(RamseySensing.Verdict.LOW_COHERENCE, new RamseySensing.Reading(SHOTS, 14, 5, 2, 2, 2).verdict(REFERENCE));
+        assertEquals(RamseySensing.Verdict.LOW_COHERENCE, new RamseySensing.Reading(SHOTS, 10, 5, 2, 2, 2).verdict(REFERENCE));
+        assertEquals(RamseySensing.Verdict.NOTHING, new RamseySensing.Reading(SHOTS, 9, 5, 2, 2, 2).verdict(REFERENCE));
+        assertEquals(RamseySensing.Verdict.NOTHING, new RamseySensing.Reading(SHOTS, 4, 5, 2, 2, 2).verdict(REFERENCE));
+        assertEquals(RamseySensing.Verdict.LOW_COHERENCE, new RamseySensing.Reading(SHOTS, 9, 4, 2, 2, 2).verdict(REFERENCE));
         assertEquals(RamseySensing.Verdict.LOW_COHERENCE, new RamseySensing.Reading(SHOTS, 4, 1, 2, 2, 2).verdict(REFERENCE));
         assertEquals(RamseySensing.Verdict.PROBE_FAULT, new RamseySensing.Reading(SHOTS, 3, 5, 2, 2, 2).verdict(REFERENCE));
         assertEquals(RamseySensing.Verdict.PROBE_FAULT, new RamseySensing.Reading(SHOTS, 9, 0, 2, 2, 2).verdict(REFERENCE));

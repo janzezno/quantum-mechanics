@@ -271,8 +271,8 @@ public final class RamseySensing {
         }
 
         /**
-         * Judged once on the whole batch. Only a full contrast readout rules a target out: a probe in a target's field reads x
-         * up just {@code (1 + C cos φ)/2} of the time, so tired probes can't pass for a "nothing".
+         * Judged once on the whole batch. A probe in a target's field reads x up just {@code (1 + C cos φ)/2} of the time, so a
+         * full contrast readout rules a target out. With one contrast probe down, the strength probes must also show no signal.
          */
         public Verdict verdict(double referencePhase) {
             int strengthShots = groupShots(shots, STRENGTH_GROUP);
@@ -281,7 +281,8 @@ public final class RamseySensing {
             if (strengthPlus >= threshold) {
                 return Verdict.DETECTED;
             }
-            boolean coherent = contrastPlus == contrastShots;
+            boolean noSignal = 2 * strengthPlus <= strengthShots && strengthPlus > strengthShots - threshold;
+            boolean coherent = contrastPlus == contrastShots || contrastPlus > 0 && contrastPlus == contrastShots - 1 && noSignal;
             if (coherent && findable(strengthShots, threshold, referencePhase)) {
                 return Verdict.NOTHING;
             }

@@ -78,19 +78,20 @@ the 10-minute row applies after 20 minutes instead.
 | Cells | A single ore block within 20 blocks | Over bare rock |
 |---|---|---|
 | Fresh | found about 49,999 times in 50,000 | "none" 996 scans in 1,000 |
-| 10 minutes warm | found about 1 scan in 2 | mostly "lost coherence" |
+| 5 minutes warm | found about 5 scans in 6 | "none" about 7 scans in 10 |
+| 10 minutes warm | found about 1 scan in 2 | "none" about 1 scan in 2 |
 | 20 minutes warm | found about 1 scan in 8 | mostly "lost coherence" |
 
 Over bare rock, about one scan in 265 claims there's ore when there isn't. Scanning again sorts it out, since a false
 find rarely happens twice in a row. Going the other way, a scan almost never says "none" when there is ore in range,
-even with warm cells: at most 3 scans in 100.
+even with warm cells: about 3 scans in 100 after 20 minutes, and fewer before that.
 
 ## Keeping the cells fresh
 
 A cell you carry around in plains loses its coherence over about 20 minutes, the same as one left warm in a Qubit
 Storage. After 20 minutes, scans mostly come back saying the cells have lost coherence. Cells kept in a
 [Qubit Storage](qubit_storage.md) with a [Cryocooler](cryocooler.md) and a [Decoherence Shield](decoherence_shield.md)
-stay fresh for hours, so load them right before you head out. Once they're in the scanner, they decohere according to
+stay fresh for hours, and so does a scanner waiting in a cooled and shielded [Scanner Dock](scanner_dock.md). Once they're in the scanner, they decohere according to
 wherever you're standing.
 
 ## Recipe

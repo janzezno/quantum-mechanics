@@ -75,12 +75,15 @@ The batch is judged once, as a whole:
    probes a find 99.998 % of the time.
 2. **Nothing** when every contrast probe reads up and fresh probes would find a reference vein (5 blocks at the edge of
    the range) at least 95 % of the time. A probe in a target's field reads x up only $(1 + C\cos\varphi)/2$ of the time,
-   about half near a strong target, so a full contrast readout rules a target out. Tired probes read x down more often,
-   so they can't claim "nothing".
+   about half near a strong target, so a full contrast readout rules a target out. One contrast probe may read down if at
+   most half the strength probes read up (and more than a probe fault has), since a target pulls that count well above
+   half. Over bare rock this lifts "nothing" from 49 % to 71 % at $C = e^{-1/4}$, while a target there is still missed as
+   "nothing" 0.5 % of the time; at $C = e^{-1}$ that is 3 %, and 7 % at $C = 0$. Tired probes read x down more often,
+   so they rarely claim "nothing".
 3. **Probe fault** when the strength readout lies as far below an even split as a find lies above it, or every contrast
    probe reads down. A $|+\rangle$ probe turned by less than $\pi/2$ reads neither below zero; a $|-\rangle$ probe turns
    both round.
-4. **Too faint** when every contrast probe reads up but the reference is too faint for the batch to rule out.
+4. **Too faint** when the contrast readout passes the same test but the reference is too faint for the batch to rule out.
 5. Otherwise **low coherence**: undecided, and fresher probes would tell.
 
 **Measured contrast.** Strength and contrast probes turn by the same $\varphi$ and read $C\sin\varphi$ and
