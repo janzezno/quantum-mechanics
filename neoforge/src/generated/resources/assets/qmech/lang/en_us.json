@@ -544,6 +544,8 @@
   "item.qmech.quantum_scanner.range": "Range: %s blocks, %s cells per scan",
   "item.qmech.quantum_scanner.target": "Target: %s",
   "item.qmech.quantum_scanner.use_hint": "Use: scan around you. Sneak + use: target and cells",
+  "item.qmech.qubit_cartridge": "Qubit Cartridge",
+  "item.qmech.qubit_cartridge.cells": "Holds %s cells",
   "item.qmech.qubit_cell": "Qubit Cell",
   "item.qmech.qubit_cell.empty": "Empty",
   "item.qmech.qubit_cell.pair": "Entangled pair %s",

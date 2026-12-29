@@ -16,6 +16,7 @@ public enum QMLang {
     CELL_EMPTY("item.qmech.qubit_cell.empty", "Empty"),
     CELL_PREPARED("item.qmech.qubit_cell.prepared", "Prepared"),
     CELL_PAIR("item.qmech.qubit_cell.pair", "Entangled pair %s"),
+    CARTRIDGE_CELLS("item.qmech.qubit_cartridge.cells", "Holds %s cells"),
     CELL_INPUT("gui.qmech.qubit.input", "Insert a Qubit Cell"),
     CELL_RESET("gui.qmech.qubit.reset", "Prepares |0⟩ and erases any previous state"),
     CELL_PREPARE("gui.qmech.qubit.prepare", "Reset to |0⟩"),

@@ -20,12 +20,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.registries.DeferredItem;
 import qmech.QuantumMechanics;
 import qmech.common.QMTags;
 import qmech.common.laboratory.LaboratoryRecipe;
 import qmech.common.materials.MineralDigestingRecipe;
+import qmech.common.qubit.QubitCartridgeItem;
+import qmech.common.qubit.QubitCellItem;
 import qmech.common.registries.QMBlocks;
 import qmech.common.registries.QMItems;
 import qmech.common.registries.QMResearch;
@@ -240,6 +243,13 @@ public class QMRecipeProvider extends RecipeProvider {
                 SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 1));
         laboratory(output, "niobium_cable", new ItemStack(QMBlocks.NIOBIUM_CABLE.get(), 6), Optional.of(QMResearch.SUPERPOSITION.location()),
                 SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 3));
+        // Empty cells only: a plain ingredient ignores components and would use up prepared cells. Split by stack, so
+        // that each ingredient fits the one slot a recipe viewer's transfer gives it.
+        Ingredient emptyCells = DataComponentIngredient.of(true, QMItems.QUBIT_CELL.toStack());
+        laboratory(output, "qubit_cartridge", new ItemStack(QMItems.QUBIT_CARTRIDGE.get()), Optional.of(QMResearch.SUPERPOSITION.location()),
+                new SizedIngredient(emptyCells, QubitCellItem.EMPTY_STACK), new SizedIngredient(emptyCells, QubitCellItem.EMPTY_STACK),
+                new SizedIngredient(emptyCells, QubitCartridgeItem.CELLS - 2 * QubitCellItem.EMPTY_STACK),
+                SizedIngredient.of(Tags.Items.INGOTS_IRON, 2));
         laboratory(output, "quantum_scanner", new ItemStack(QMItems.QUANTUM_SCANNER.get()), Optional.of(QMResearch.SUPERPOSITION.location()),
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 3), SizedIngredient.of(QMTags.Items.INGOTS_NIOBIUM, 2),
                 SizedIngredient.of(Items.COMPASS, 1), SizedIngredient.of(Tags.Items.DUSTS_REDSTONE, 4));

@@ -22,6 +22,7 @@ import qmech.common.qubit.BellTestApparatusBlockEntity;
 import qmech.common.qubit.BlochViewerBlockEntity;
 import qmech.common.qubit.EntanglementSourceBlockEntity;
 import qmech.common.qubit.MeasurementChamberBlockEntity;
+import qmech.common.qubit.QubitCellItem;
 import qmech.common.registries.QMBlocks;
 import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
@@ -109,11 +110,11 @@ public enum JadeReading {
         int empty = 0;
         for (int slot = 0; slot < inventory.getSlots(); slot++) {
             ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.is(QMItems.QUBIT_CELL.get())) {
+            if (stack.getItem() instanceof QubitCellItem item) {
                 if (stack.has(QMDataComponents.QUBIT_STATE)) {
-                    prepared += stack.getCount();
+                    prepared += stack.getCount() * item.cells();
                 } else {
-                    empty += stack.getCount();
+                    empty += stack.getCount() * item.cells();
                 }
             } else if (stack.is(QMItems.QUANTUM_SCANNER.get())) {
                 ProbeMagazine magazine = stack.getOrDefault(QMDataComponents.PROBE_MAGAZINE, ProbeMagazine.EMPTY);

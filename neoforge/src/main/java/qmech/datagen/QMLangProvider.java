@@ -78,6 +78,7 @@ public class QMLangProvider extends LanguageProvider {
         addItem(QMItems.SELENIUM_SOLAR_CELL, "Selenium Solar Cell");
         addItem(QMItems.RESEARCH_DATA, "Research Data");
         addItem(QMItems.QUBIT_CELL, "Qubit Cell");
+        addItem(QMItems.QUBIT_CARTRIDGE, "Qubit Cartridge");
         addItem(QMItems.QUANTUM_SCANNER, "Quantum Scanner");
         addItem(QMItems.RESEARCH_PAPER, "Research Paper");
 

@@ -77,16 +77,22 @@ public class ProgressionGameTests {
             }
             // Check the declared values. A tag might expand to just one stack until another mod adds its own.
             for (Ingredient ingredient : holder.value().getIngredients()) {
-                for (Ingredient.Value value : ingredient.getValues()) {
-                    if (value instanceof Ingredient.TagValue common && common.tag().location().getNamespace().equals("c")) {
-                        continue;
+                List<ItemStack> declared = new ArrayList<>();
+                if (ingredient.isCustom()) {
+                    // A custom ingredient, such as one that checks components, has no values to read.
+                    declared.addAll(List.of(ingredient.getItems()));
+                } else {
+                    for (Ingredient.Value value : ingredient.getValues()) {
+                        if (!(value instanceof Ingredient.TagValue common && common.tag().location().getNamespace().equals("c"))) {
+                            declared.addAll(value.getItems());
+                        }
                     }
-                    for (ItemStack stack : value.getItems()) {
-                        // A cauldron is a job site and a compass is enchantable. Neither category supplies substitutes.
-                        stack.getTags().filter(tag -> tag.location().getNamespace().equals("c"))
-                                .filter(tag -> !tag.equals(Tags.Items.VILLAGER_JOB_SITES) && !tag.equals(Tags.Items.ENCHANTABLES))
-                                .forEach(tag -> missing.add(holder.id() + " uses " + stack + " without a common tag despite #" + tag.location()));
-                    }
+                }
+                for (ItemStack stack : declared) {
+                    // A cauldron is a job site and a compass is enchantable. Neither category supplies substitutes.
+                    stack.getTags().filter(tag -> tag.location().getNamespace().equals("c"))
+                            .filter(tag -> !tag.equals(Tags.Items.VILLAGER_JOB_SITES) && !tag.equals(Tags.Items.ENCHANTABLES))
+                            .forEach(tag -> missing.add(holder.id() + " uses " + stack + " without a common tag despite #" + tag.location()));
                 }
             }
         }

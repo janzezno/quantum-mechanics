@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import qmech.common.machine.MachineInventory;
 import qmech.common.registries.QMBlockEntityTypes;
 import qmech.common.registries.QMDataComponents;
-import qmech.common.registries.QMItems;
 import qmech.physics.quantum.MeasurementBasis;
 
 /** Prepares |0⟩, discarding any previous state; the cell counts as unmeasured and its clock starts now. */
@@ -19,7 +18,7 @@ public class QubitGeneratorBlockEntity extends QubitMachineBlockEntity {
 
     public static final int ENERGY_PER_CELL = 100;
     public static final List<MachineInventory.SlotSpec> SLOTS = List.of(
-            MachineInventory.SlotSpec.input(stack -> stack.is(QMItems.QUBIT_CELL.get())),
+            MachineInventory.SlotSpec.input(stack -> stack.getItem() instanceof QubitCellItem),
             MachineInventory.SlotSpec.output());
 
     public QubitGeneratorBlockEntity(BlockPos pos, BlockState state) {

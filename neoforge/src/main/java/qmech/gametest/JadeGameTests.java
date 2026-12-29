@@ -95,9 +95,12 @@ public class JadeGameTests {
         storage.inventory().setStackInSlot(0, first);
         storage.inventory().setStackInSlot(1, prepared());
         storage.inventory().setStackInSlot(2, prepared());
+        ItemStack cartridge = QMItems.QUBIT_CARTRIDGE.toStack();
+        cartridge.set(QMDataComponents.QUBIT_STATE, QubitState.prepared(BlochVector.MIXED, 1));
+        storage.inventory().setStackInSlot(3, cartridge);
         QubitState state = first.get(QMDataComponents.QUBIT_STATE);
         helper.runAfterDelay(3, () -> {
-            check(helper, CENTER, number(JadeReading.PREPARED, 3));
+            check(helper, CENTER, number(JadeReading.PREPARED, 39));
             helper.assertTrue(storage.inventory().getStackInSlot(0).get(QMDataComponents.QUBIT_STATE) == state, "looking settled or replaced a cell");
             helper.succeed();
         });

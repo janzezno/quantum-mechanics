@@ -34,6 +34,7 @@ public class QMItemModelProvider extends ItemModelProvider {
         basicItem(QMItems.SELENIUM_SOLAR_CELL.get());
         basicItem(QMItems.RESEARCH_DATA.get());
         basicItem(QMItems.QUBIT_CELL.get());
+        basicItem(QMItems.QUBIT_CARTRIDGE.get());
         quantumScanner();
         basicItem(QMItems.RESEARCH_PAPER.get());
     }

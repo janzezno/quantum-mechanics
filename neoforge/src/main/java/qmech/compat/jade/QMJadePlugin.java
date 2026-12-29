@@ -15,6 +15,7 @@ import qmech.common.beamline.SpinDetectorBlock;
 import qmech.common.machine.MachineBlock;
 import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory;
+import qmech.common.qubit.QubitCellItem;
 import qmech.common.qubit.QubitStorageBlockEntity;
 import qmech.common.registries.QMItems;
 import qmech.common.scanner.ScannerDockBlockEntity;
@@ -98,7 +99,7 @@ public final class QMJadePlugin implements IWailaPlugin {
                 MachineInventory inventory = machine.inventory();
                 for (int slot = 0; slot < inventory.getSlots(); slot++) {
                     ItemStack stack = inventory.getStackInSlot(slot);
-                    if (stack.is(QMItems.QUBIT_CELL.get()) || stack.is(QMItems.QUANTUM_SCANNER.get())) {
+                    if (stack.getItem() instanceof QubitCellItem || stack.is(QMItems.QUANTUM_SCANNER.get())) {
                         return List.of();
                     }
                 }

@@ -20,7 +20,9 @@ public class GateStationBlockEntity extends QubitMachineBlockEntity {
 
     public static final int ENERGY_PER_CELL = 50;
     public static final SettingScale ANGLES = SettingScale.linear(0, 345, 15);
-    public static final List<MachineInventory.SlotSpec> SLOTS = PREPARED_SLOTS;
+    public static final List<MachineInventory.SlotSpec> SLOTS = List.of(
+            MachineInventory.SlotSpec.input(QubitCellItem::isPrepared),
+            MachineInventory.SlotSpec.output());
 
     public static final int DATA_GATE = BASE_DATA_COUNT;
     public static final int DATA_ANGLE = BASE_DATA_COUNT + 1;

@@ -45,6 +45,11 @@ public class QubitCellItem extends Item {
         return copy;
     }
 
+    /** How many qubits one item holds, all in the item's one state. */
+    public int cells() {
+        return 1;
+    }
+
     public static boolean isPrepared(ItemStack stack) {
         return stack.getItem() instanceof QubitCellItem && stack.has(QMDataComponents.QUBIT_STATE);
     }

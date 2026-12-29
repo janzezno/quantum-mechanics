@@ -436,7 +436,7 @@ public class ResearchStationGameTests {
                 List.of(QMItems.BELL_TEST_APPARATUS.get(), QMItems.CRYOCOOLER.get(), QMItems.CRYOSTAT_CASING.get(),
                         QMItems.CRYOSTAT_PORT.get(), QMItems.DECOHERENCE_SHIELD.get(),
                         QMItems.DILUTION_REFRIGERATOR.get(), QMItems.ENTANGLEMENT_SOURCE.get(), QMItems.MIXING_CHAMBER.get(), QMItems.NIOBIUM_CABLE.get(),
-                        QMItems.QUANTUM_SCANNER.get(), QMItems.QUBIT_STORAGE.get(), QMItems.SCANNER_DOCK.get()),
+                        QMItems.QUANTUM_SCANNER.get(), QMItems.QUBIT_CARTRIDGE.get(), QMItems.QUBIT_STORAGE.get(), QMItems.SCANNER_DOCK.get()),
                 "items Superposition unlocks");
         helper.assertValueEqual(Research.unlocks(helper.getLevel().getRecipeManager(), MACH_ZEHNDER).stream().map(ItemStack::getItem).toList(),
                 List.of(QMItems.POLARIZER.get(), QMItems.WAVE_PLATE.get()), "items Mach–Zehnder unlocks");

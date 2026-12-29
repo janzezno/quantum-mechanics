@@ -16,7 +16,6 @@ import qmech.common.machine.MachineBlockEntity;
 import qmech.common.machine.MachineInventory;
 import qmech.common.machine.MachineInventory.SlotSpec;
 import qmech.common.registries.QMDataComponents;
-import qmech.common.registries.QMItems;
 import qmech.physics.quantum.Decoherence;
 import qmech.physics.quantum.Environment;
 
@@ -33,7 +32,7 @@ public abstract class QubitEnclosureBlockEntity extends MachineBlockEntity {
     public static final int SLOT_COUNT = 9;
     public static final int SAMPLE_INTERVAL = 10;
     public static final List<MachineInventory.SlotSpec> SLOTS = Collections.nCopies(SLOT_COUNT,
-            MachineInventory.SlotSpec.storage(stack -> stack.is(QMItems.QUBIT_CELL.get()) && stack.has(QMDataComponents.QUBIT_STATE)));
+            MachineInventory.SlotSpec.storage(QubitCellItem::isPrepared));
 
     /** The interior temperature in millikelvin. */
     public static final int DATA_TEMPERATURE = BASE_DATA_COUNT;

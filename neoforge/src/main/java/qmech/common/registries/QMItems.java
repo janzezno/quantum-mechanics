@@ -6,6 +6,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import qmech.QuantumMechanics;
 import qmech.common.guide.LaboratoryManualItem;
+import qmech.common.qubit.QubitCartridgeItem;
 import qmech.common.qubit.QubitCellItem;
 import qmech.common.research.ResearchDataItem;
 import qmech.common.research.ResearchPaperItem;
@@ -80,6 +81,8 @@ public final class QMItems {
     public static final DeferredItem<Item> SELENIUM_SOLAR_CELL = ITEMS.registerSimpleItem("selenium_solar_cell");
 
     public static final DeferredItem<QubitCellItem> QUBIT_CELL = ITEMS.registerItem("qubit_cell", QubitCellItem::new, new Item.Properties().stacksTo(QubitCellItem.EMPTY_STACK));
+    public static final DeferredItem<QubitCartridgeItem> QUBIT_CARTRIDGE = ITEMS.registerItem("qubit_cartridge", QubitCartridgeItem::new,
+            new Item.Properties().stacksTo(QubitCellItem.EMPTY_STACK));
     public static final DeferredItem<QuantumScannerItem> QUANTUM_SCANNER = ITEMS.registerItem("quantum_scanner", QuantumScannerItem::new,
             new Item.Properties().stacksTo(1));
 

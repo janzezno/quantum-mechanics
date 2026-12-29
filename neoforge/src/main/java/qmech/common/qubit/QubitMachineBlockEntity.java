@@ -16,7 +16,7 @@ import qmech.common.registries.QMDataComponents;
 import qmech.common.registries.QMItems;
 
 /**
- * A machine that acts on one cell per tick, moving it from input to output with only its quantum state changed. The
+ * A machine that acts on one cell or cartridge per tick, moving it from input to output with only its quantum state changed. The
  * state is first {@link QubitState#settle settled} to now in the environment here, so time spent in a chest is charged
  * where the cell is next read.
  */
@@ -27,6 +27,7 @@ public abstract class QubitMachineBlockEntity extends MachineBlockEntity {
     public static final int CAPACITY = 10_000;
     public static final int MAX_RECEIVE = 200;
 
+    /** For machines that measure one qubit at a time, so no cartridges. */
     protected static final List<MachineInventory.SlotSpec> PREPARED_SLOTS = List.of(
             MachineInventory.SlotSpec.input(stack -> stack.is(QMItems.QUBIT_CELL.get()) && stack.has(QMDataComponents.QUBIT_STATE)),
             MachineInventory.SlotSpec.output());
@@ -40,14 +41,18 @@ public abstract class QubitMachineBlockEntity extends MachineBlockEntity {
 
     @Override
     protected final boolean tickMachine(ServerLevel level, BlockPos pos, BlockState state, boolean mayWork) {
-        if (!mayWork || energy().getEnergyStored() < energyPerCell || !inventory().getStackInSlot(OUTPUT).isEmpty()) {
+        if (!mayWork || !inventory().getStackInSlot(OUTPUT).isEmpty()) {
             return false;
         }
         ItemStack input = inventory().getStackInSlot(INPUT);
         QubitState qubit = input.get(QMDataComponents.QUBIT_STATE);
         // Empty cells stack, and the machine takes one of them. Loaded inventories can bypass the slot filter, so a
         // stack carrying a single state is refused rather than split.
-        if (input.isEmpty() || qubit != null && input.getCount() != 1 || !inventory().isItemValid(INPUT, input)) {
+        if (!(input.getItem() instanceof QubitCellItem item) || qubit != null && input.getCount() != 1 || !inventory().isItemValid(INPUT, input)) {
+            return false;
+        }
+        int cost = energyPerCell * item.cells();
+        if (energy().getEnergyStored() < cost) {
             return false;
         }
         ItemStack cell = input.copyWithCount(1);
@@ -62,7 +67,7 @@ public abstract class QubitMachineBlockEntity extends MachineBlockEntity {
         inventory().setStackInSlot(INPUT, input.copyWithCount(input.getCount() - 1));
         cell.set(QMDataComponents.QUBIT_STATE, result);
         inventory().setStackInSlot(OUTPUT, cell);
-        energy().consume(energyPerCell);
+        energy().consume(cost);
         return true;
     }
 
