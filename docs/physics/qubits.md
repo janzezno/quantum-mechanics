@@ -9,6 +9,7 @@ Code: [`BlochVector`](../../physics/src/main/java/qmech/physics/quantum/BlochVec
 [`MeasurementBasis`](../../physics/src/main/java/qmech/physics/quantum/MeasurementBasis.java),
 [`StateVector`](../../physics/src/main/java/qmech/physics/quantum/StateVector.java),
 [`GateKernels`](../../physics/src/main/java/qmech/physics/quantum/GateKernels.java),
+[`Circuit`](../../physics/src/main/java/qmech/physics/quantum/Circuit.java),
 [`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java),
 [`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java),
 [`Concurrence`](../../physics/src/main/java/qmech/physics/quantum/Concurrence.java),
@@ -118,6 +119,26 @@ out, gives its Bloch vector, which is shorter than 1 exactly when that qubit is 
 
 `StateVector` allows up to 30 qubits, the most whose index still fits an `int`. Memory doubles with every qubit, so the
 server config caps machines far lower: `maxQubits` is 16 by default (1 MiB) and at most 20 (16 MiB).
+
+## Circuits
+
+A [`Circuit`](../../physics/src/main/java/qmech/physics/quantum/Circuit.java) is a list of gates on numbered qubits,
+run in order on a state vector or a density matrix. It takes the gates of the table above plus CNOT, CZ, SWAP and
+Toffoli, on up to 20 qubits and with at most 1024 gates.
+
+A circuit is saved as text, with gate names from [OpenQASM](https://openqasm.com/):
+
+```
+qubits 2; h 0; cx 0 1
+```
+
+The names are `id x y z h s t`, then `rx ry rz p` with an angle, as in `rx(90) 0`, then `cx cz swap ccx`. Controls come
+first and the target last. Angles are whole degrees from 0 to 359, so two equal circuits also compare equal. A turn by
+360° is the identity up to a global phase, which can't be observed because no gate here controls a rotation.
+
+Gates that share no qubit can run at the same time. `Circuit.layers` puts each gate in the earliest step in which all
+its qubits are free. The number of steps is the circuit's depth. A register has to stay coherent for the whole depth,
+so for the same number of gates a shallower circuit loses less to decoherence.
 
 ## Bell states
 
