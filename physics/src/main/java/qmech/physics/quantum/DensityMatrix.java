@@ -109,6 +109,22 @@ public final class DensityMatrix {
         return rho;
     }
 
+    /** Two independent registers as one: {@code low} keeps its qubit numbers, those of {@code high} follow. */
+    public static DensityMatrix tensor(DensityMatrix low, DensityMatrix high) {
+        DensityMatrix rho = new DensityMatrix(low.qubitCount + high.qubitCount);
+        int lowMask = low.dimension - 1;
+        for (int r = 0; r < rho.dimension; r++) {
+            for (int c = 0; c < rho.dimension; c++) {
+                int a = low.index(r & lowMask, c & lowMask);
+                int b = high.index(r >> low.qubitCount, c >> low.qubitCount);
+                int i = rho.index(r, c);
+                rho.re[i] = low.re[a] * high.re[b] - low.im[a] * high.im[b];
+                rho.im[i] = low.re[a] * high.im[b] + low.im[a] * high.re[b];
+            }
+        }
+        return rho;
+    }
+
     /** {@code w·a + (1 − w)·b}: state {@code a} with probability {@code w}, else {@code b}. */
     public static DensityMatrix mixture(double weight, DensityMatrix a, DensityMatrix b) {
         if (!(weight >= 0 && weight <= 1)) {

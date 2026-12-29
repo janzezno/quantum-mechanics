@@ -75,6 +75,23 @@ class DensityMatrixTest {
     }
 
     @Test
+    void aTensorProductNumbersTheLowRegisterFirst() {
+        BlochVector a = new BlochVector(0, 1, 0);
+        BlochVector b = new BlochVector(0.3, -0.5, 0.6);
+        BlochVector c = new BlochVector(-0.2, 0.7, 0.1);
+        DensityMatrix joined = DensityMatrix.tensor(DensityMatrix.product(a), DensityMatrix.product(b, c));
+        assertTrue(joined.approxEquals(DensityMatrix.product(a, b, c), EPS));
+
+        DensityMatrix low = DensityMatrix.of(StateVectorTest.randomState(2, new SplittableRandom(71)));
+        DensityMatrix high = DensityMatrix.of(StateVectorTest.randomState(3, new SplittableRandom(72)));
+        DensityMatrix entangled = DensityMatrix.tensor(low, high);
+        assertTrue(entangled.reducedState(0, 1).approxEquals(low, EPS));
+        assertTrue(entangled.reducedState(2, 3, 4).approxEquals(high, EPS));
+        assertEquals(1, entangled.purity(), EPS);
+        assertThrows(IllegalArgumentException.class, () -> DensityMatrix.tensor(entangled, low));
+    }
+
+    @Test
     void aPartialTraceKeepsTheRequestedOrderAndComplexCoherences() {
         BlochVector a = new BlochVector(0, 1, 0);
         BlochVector b = new BlochVector(0.3, -0.5, 0.6);

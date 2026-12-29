@@ -12,7 +12,8 @@ Code: [`BlochVector`](../../physics/src/main/java/qmech/physics/quantum/BlochVec
 [`DensityMatrix`](../../physics/src/main/java/qmech/physics/quantum/DensityMatrix.java),
 [`BellState`](../../physics/src/main/java/qmech/physics/quantum/BellState.java),
 [`Concurrence`](../../physics/src/main/java/qmech/physics/quantum/Concurrence.java),
-[`Chsh`](../../physics/src/main/java/qmech/physics/quantum/Chsh.java).
+[`Chsh`](../../physics/src/main/java/qmech/physics/quantum/Chsh.java),
+[`Teleportation`](../../physics/src/main/java/qmech/physics/quantum/Teleportation.java).
 
 ## The Bloch ball
 
@@ -283,3 +284,31 @@ The apparatus measures halves of a stored pair, so it takes the steps one at a t
 `Batch.record` counts the outcome. It shows no correlation before the batch is complete. If a player
 could watch S build up and restart an unlucky batch, the batches that finished would no longer be a
 fair sample.
+
+## Teleportation
+
+A shared $|\Phi^+\rangle$ pair and two classical bits move a qubit's state to another place. Call the qubit to send
+the source, and the halves of the pair near and far. With the source in $|\psi\rangle$, the same three-qubit state can
+be written in the Bell basis of the source and the near half:
+
+$$|\psi\rangle|\Phi^+\rangle = \tfrac12\big(|\Phi^+\rangle|\psi\rangle + |\Phi^-\rangle Z|\psi\rangle
++ |\Psi^+\rangle X|\psi\rangle + |\Psi^-\rangle XZ|\psi\rangle\big)$$
+
+`Teleportation.measure` makes a Bell measurement on those two qubits. Each of the four results has probability 1/4
+whatever the source was, so the bits say nothing about the state. The far half is left in $|\psi\rangle$ up to a known
+gate, and `Teleportation.correction` undoes it: I, Z, X or Y in the order above ($Y = iXZ$, and a global phase can't be
+observed).
+
+- **Nothing is copied.** The source and the near half end in the Z eigenstates that the two bits name, and the pair is
+  spent.
+- **Nothing outruns the bits.** Averaged over the four results, the uncorrected far half has the same density matrix as
+  before the measurement. It carries the state only once the bits have arrived and the gate is applied.
+
+A noisy pair sends a noisy state. A Werner pair of visibility $v$ shrinks the Bloch vector to $v$ times its length. In
+general, if $F = \langle\Phi^+|\rho|\Phi^+\rangle$ is the fidelity of the pair, the received state's fidelity averaged
+over all pure sources is [$(2F + 1)/3$](https://arxiv.org/abs/quant-ph/9807091). Measuring the source and sending only the
+result reaches at most $2/3$, so the pair helps once $F > 1/2$. For a Werner pair that is $v > 1/3$, the same point where
+it becomes entangled.
+
+The source may itself be half of another pair. Its partner then ends up entangled with the far half, although the two
+never met. This is entanglement swapping, and the visibilities of two Werner pairs multiply.
